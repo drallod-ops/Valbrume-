@@ -15,7 +15,10 @@ RPG mobile multi-générationnel, en français, jouable dans le navigateur (un s
 - Carte et voyages, avec embuscades et événements de route.
 - 4 chapitres dont l’histoire varie selon les Chroniques des lignées précédentes (légendes, âmes errantes, tombes, état du monde, village).
 - 5 classes (guerrier, mage, clerc, rôdeur, gardien), compétences débloquées avec l’expérience, résistances simplifiées.
-- Combat tour par tour avec mode automatique ; rencontres adaptées au niveau du groupe.
+- Combat tour par tour : parade à toucher au bon moment, jauge d’élan et coups de maître, mode automatique.
+- Équipement : 10 formes d’armes, 4 armures, 23 propriétés, 18 objets légendaires, forge (renforcer, élever, retremper, baptiser) et mémoire des armes transmises.
+- Campagnes de 12 jours : almanach, météo, trois pistes chaque matin, bivouac chaque soir, chasses de nuit, primes à délai.
+- Défi du jour : une descente tirée de la date, identique pour tous, sans serveur ; résultat à partager.
 - Lignée : mariage, enfants aux talents révélés en grandissant, héritage des traits, vieillissement, retraite, succession.
 - Compagnons uniques qui se lient à la famille, lames à louer à la taverne.
 - Carnet de souvenirs pour chaque personnage.
@@ -31,8 +34,17 @@ RPG mobile multi-générationnel, en français, jouable dans le navigateur (un s
 
 La partie est enregistrée dans le navigateur (localStorage). Utilisez l’export de sauvegarde pour la transférer d’un appareil à l’autre.
 
-
 ## Mises à jour
+
+### 3.0 : Le fer et la mémoire
+
+- Équipement refait de zéro : objets trouvés, achetés, renforcés, visibles sur les personnages. Les ennemis se règlent désormais sur un groupe type, et non plus sur l’équipement du joueur.
+- Les armes se souviennent de leurs victoires et se renforcent à chaque transmission.
+- Les jours : almanach, six types de météo, voyage au jour le jour, lever du soleil, bivouac, pleine lune ; possibilité de laisser passer plusieurs années.
+- Combat : parade manuelle (désactivable), élan, coups de maître, élites, effets visuels.
+- Primes, défi du jour, armurerie des légendes, 10 exploits de plus.
+- Fosse et Puits des Brumes : ils rapportent aussi de l’équipement.
+- Correction : la barre de vie des ennemis était invisible.
 
 ### 2.0 : Le roi sans tombeau
 

@@ -58,7 +58,7 @@ Les peintures du dossier `art/` ont été générées pour ce jeu avec un modèl
 - Trois cicatrices : une défaite en laisse une (deux face à un boss), la troisième tue. L’héritier d’un héros retraité commence bien plus fort que celui d’un héros tombé.
 - Campagnes de 8 jours, une route par jour.
 - Moins d’écrans et de texte : village regroupé en six portes, victoires en une ligne, équipement résumé, fiches repliables, bouton « Équiper au mieux ».
-- Les lieux et les mécaniques s’ouvrent un par un, au fil des deux premiers chapitres.
+- Les lieux et les mécaniques s’ouvrent un par un, au fil des trois premiers chapitres.
 
 ### 4.0 : La Cour de la Brume
 

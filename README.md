@@ -2,7 +2,7 @@
 
 # La Lignée de Valbrume
 
-RPG mobile multi-générationnel, en français, jouable dans le navigateur (un seul fichier HTML, aucune dépendance à installer).
+RPG mobile multi-générationnel, en français, jouable dans le navigateur (un fichier HTML et un dossier d’images, aucune dépendance à installer).
 
 ## Jouer
 
@@ -16,15 +16,16 @@ RPG mobile multi-générationnel, en français, jouable dans le navigateur (un s
 - 4 chapitres dont l’histoire varie selon les Chroniques des lignées précédentes (légendes, âmes errantes, tombes, état du monde, village).
 - 5 classes (guerrier, mage, clerc, rôdeur, gardien), compétences débloquées avec l’expérience, résistances simplifiées.
 - Combat tour par tour : intentions des ennemis visibles, garde à briser, parade à toucher au bon moment, jauge d’élan et coups de maître, mode automatique.
-- Braises : une carte sur trois après chaque victoire (45 cartes, 7 familles, résonances et alliances) ; une par an se grave dans le sang de la famille.
+- Braises : une carte sur trois, deux soirs par campagne et après les grandes victoires (45 cartes, 7 familles, résonances et alliances) ; à la retraite du héros, l’une d’elles passe dans le sang de la famille.
 - La Cour de la Brume : des ennemis nommés, avec un rang et de la mémoire, qui se déplacent sur la carte, volent les armes et reviennent se venger.
 - La Longue Nuit : tous les trois ou quatre ans, défense du village en temps réel, au doigt.
 - Familiers : œufs à couver, 12 espèces en 3 couleurs, qui grandissent et passent de génération en génération.
 - Équipement : 10 formes d’armes, 4 armures, 23 propriétés, 18 objets légendaires, forge (renforcer, élever, retremper, baptiser) et mémoire des armes transmises.
-- Campagnes de 12 jours : almanach, météo, trois pistes chaque matin, bivouac chaque soir, chasses de nuit, primes à délai.
+- Campagnes de 8 jours : almanach, météo, trois pistes chaque matin, bivouac chaque soir, chasses de nuit, primes à délai.
 - Défi du jour : une descente tirée de la date, identique pour tous, sans serveur ; résultat à partager.
-- Lignée : mariage, enfants aux talents révélés en grandissant, héritage des traits, vieillissement, retraite, succession.
-- Compagnons uniques qui se lient à la famille, lames à louer à la taverne.
+- Lignée : mariage, enfants aux talents révélés en grandissant, héritage des traits, vieillissement, retraite, succession. Une défaite laisse une cicatrice, la troisième tue : mieux vaut passer le flambeau à temps.
+- Difficulté au choix (Douce, Normale, Rude), réglée sur la puissance réelle du groupe.
+- Compagnons uniques qui se lient à la famille, lames à louer à l’auberge.
 - Carnet de souvenirs pour chaque personnage.
 - Arène : duels et paris, entraînement, tournoi.
 - Chantiers du village persistants d’une lignée à l’autre.
@@ -38,7 +39,26 @@ RPG mobile multi-générationnel, en français, jouable dans le navigateur (un s
 
 La partie est enregistrée dans le navigateur (localStorage). Utilisez l’export de sauvegarde pour la transférer d’un appareil à l’autre.
 
+## Les images
+
+Les peintures du dossier `art/` ont été générées pour ce jeu avec un modèle ouvert de Hugging Face, `Lykon/dreamshaper-xl-lightning` (licence OpenRAIL++), puis détourées avec `ZhengPeng7/BiRefNet_lite` (licence MIT). Si une image manque, le jeu affiche à la place son ancien dessin.
+
 ## Mises à jour
+
+### 5.0 : Huile et ténèbres
+
+- Refonte graphique complète, en fantasy sombre peinte : lieux, créatures, boss, seigneurs, personnages, équipement, familiers et braises.
+- Portraits de famille qui vieillissent, même visage de l’enfance à la vieillesse.
+- En combat, l’arme et le niveau d’armure de chaque personnage se voient ; une arme rare luit.
+- Entrées en scène des boss, des seigneurs et des élites.
+- Thème sombre permanent, nouvelle icône.
+- Les images sont gardées dans le téléphone : une mise à jour ne les retélécharge pas.
+- Difficulté refaite : les ennemis suivent la puissance réelle du groupe (équipement, braises, familier, parades). Être bien équipé avantage toujours, sans rendre les combats gagnés d’avance. Trois niveaux au choix.
+- Braises plus rares et plus fortes : deux soirs par campagne, plus les grandes victoires. Trois au plus dans le sang de la famille, transmises à la retraite.
+- Trois cicatrices : une défaite en laisse une (deux face à un boss), la troisième tue. L’héritier d’un héros retraité commence bien plus fort que celui d’un héros tombé.
+- Campagnes de 8 jours, une route par jour.
+- Moins d’écrans et de texte : village regroupé en six portes, victoires en une ligne, équipement résumé, fiches repliables, bouton « Équiper au mieux ».
+- Les lieux et les mécaniques s’ouvrent un par un, au fil des deux premiers chapitres.
 
 ### 4.0 : La Cour de la Brume
 

@@ -1080,7 +1080,7 @@ const EVENTS=[
     {l:"L’ouvrir",f:L=>{if(Math.random()<.35){hurtParty(.25);return "Un piège ! Une volée de fléchettes empoisonnées jaillit du couvercle. Le coffre était vide.";}const v=10*L+15;G.gold+=v;return `Il contient ${v} pièces d’or.`;}},
     {l:"Le laisser",f:()=>"Mieux vaut ne pas tenter le sort."}]},
   {t:"Un colporteur t’interpelle : « Deux potions pour le prix d’une, l’ami ! »",c:[
-    {l:()=>`Acheter 2 potions (${potionPrice()} 🪙)`,need:()=>G.gold>=potionPrice(),f:()=>{G.gold-=potionPrice();G.potions+=2;return "Tu ranges deux fioles dans ton sac.";}},
+    {l:()=>`Acheter 2 potions (${potionPrice()} 🪙)`,need:()=>G.gold>=potionPrice()&&G.potions<potMax(),f:()=>{G.gold-=potionPrice();G.potions=Math.min(potMax(),G.potions+2);return "Tu ranges deux fioles dans ton sac.";}},
     {l:"Refuser",f:()=>"Le colporteur hausse les épaules."}]},
   {t:"Le pont a été emporté par la crue.",c:[
     {l:"Traverser à gué",f:()=>{hurtParty(.25);const p=G.potions>0;if(p)G.potions--;return `L’eau glacée vous monte jusqu’à la poitrine. Le groupe est épuisé${p?" et une potion a été emportée par le courant":""}.`;}},
@@ -1148,11 +1148,11 @@ const TRAITS={
 const GOOD_TRAITS=Object.keys(TRAITS).filter(k=>TRAITS[k].good);
 const BUILDINGS={
   palissade:{n:"Palissade",ic:"🪵",lv:[{c:300,d:"Les embuscades sur les routes sont moins fréquentes."},{c:900,d:"Les embuscades deviennent rares."}]},
-  temple:{n:"Temple de l’Aube",ic:"🔔",lv:[{c:250,d:"Le repos à l’auberge devient gratuit."},{c:800,d:"Les potions soignent 70 % au lieu de 50 %."}]},
+  temple:{n:"Temple de l’Aube",ic:"🔔",lv:[{c:250,d:"Le repos à l’auberge devient gratuit."},{c:800,d:"Les potions soignent 85 % au lieu de 60 %."}]},
   forge:{n:"Grande forge",ic:"⚒️",lv:[{c:400,d:"La forge coûte 20 % moins cher."},{c:1200,d:"Le forgeron travaille un rang au-dessus du chapitre."}]},
   bibliotheque:{n:"Bibliothèque",ic:"📚",lv:[{c:350,d:"+15 % d’expérience pour la famille."},{c:1000,d:"+30 % d’expérience pour la famille."}]},
   salle:{n:"Salle d’armes",ic:"🗡️",lv:[{c:300,d:"L’entraînement des enfants coûte 30 % moins cher."},{c:900,d:"Les mercenaires recrutés ont un niveau de plus."}]},
-  marche:{n:"Marché",ic:"🧺",lv:[{c:250,d:"Les potions coûtent 30 % moins cher."},{c:800,d:"+10 % d’or ramassé en combat."}]}
+  marche:{n:"Marché",ic:"🧺",lv:[{c:250,d:"Une potion de plus dans la besace."},{c:800,d:"+10 % d’or ramassé en combat."}]}
 };
 const MALE=["Aldric","Tristan","Gauvain","Bertrand","Roland","Perceval","Léon","Baudouin","Enguerrand","Jehan","Arthur","Thibaut","Godefroy","Amaury","Raoul","Hugues"];
 const FEMALE=["Maëlle","Ysolde","Iseult","Aliénor","Mélisande","Clémence","Ombeline","Garance","Héloïse","Blanche","Mahaut","Aude","Bérangère","Jehanne","Isabeau","Sibylle"];
@@ -1201,6 +1201,7 @@ const TAL={
 };
 const FX_TXT={hp:p=>`+${p} % PV`,atk:p=>`+${p} % attaque`,def:p=>`+${p} % défense`,gold:p=>`+${p} % d’or en combat`,crit:p=>`+${p} % de coups critiques`,vamp:p=>`rend ${p} % des dégâts infligés en PV`,thorns:p=>`renvoie ${p} % des coups reçus`,shield:p=>`protection de ${p} % des PV au début de chaque combat`,regen:p=>`rend ${p} % des PV à chaque tour`,phx:()=>"fait renaître son porteur une fois par combat"};
 const EXPLOITS={
+  tete3:{ic:"🏅",n:"La première famille",d:"Devancer les Corbeval trois années de suite",ok:()=>!!(CHR.stat&&CHR.stat.tete3)},
   flambeau:{ic:"🪑",n:"Passer la main",d:"Prendre sa retraite avant que la guerre ne décide",ok:()=>!!(CHR.stat&&CHR.stat.ret)},
   indemne:{ic:"🛡️",n:"Pas une égratignure",d:"Prendre sa retraite après 35 ans sans une cicatrice",ok:()=>!!(CHR.stat&&CHR.stat.ret0)},
   boss1:{ic:"🔥",n:"Les cendres vengées",d:"Terminer le chapitre I",ok:()=>G.ch>=1},
@@ -1271,7 +1272,7 @@ const MERC_PERKS={
   pillard:{n:["Ancien pillard","Ancienne pillarde"],d:"+15 % d’or après chaque combat.",fl:["a rendu ses armes à Grukk… enfin, presque toutes","sait toujours où chercher les bourses"]},
   herboriste:{n:["Herboriste","Herboriste"],d:"Soigne le groupe de 10 % après chaque victoire.",fl:["porte un sac d’herbes qui sent la menthe","panse les plaies en chantonnant"]},
   garde:{n:["Garde du corps","Garde du corps"],d:"Attire les coups au premier tour de chaque combat.",fl:["a protégé un baron pendant dix ans","se jette devant toi sans réfléchir"]},
-  alchimiste:{n:["Alchimiste","Alchimiste"],d:"Prépare une potion tous les 5 jours.",fl:["fait bouillir des choses étranges le soir","a les doigts tachés de vert"]},
+  alchimiste:{n:["Alchimiste","Alchimiste"],d:"Prépare une potion tous les 3 jours.",fl:["fait bouillir des choses étranges le soir","a les doigts tachés de vert"]},
   conteur:{n:["Conteur","Conteuse"],d:"+10 % d’expérience pour le groupe.",fl:["connaît mille histoires de batailles","tire une leçon de chaque combat"]}};
 const EP_M=["le Borgne","Deux-Doigts","le Taciturne","Belle-Lame","le Rouquin","Pied-Léger","le Vieux","Main-de-Fer"],EP_F=["la Balafrée","Deux-Doigts","la Taciturne","Belle-Lame","la Rousse","Pied-Léger","la Vieille","Main-de-Fer"];
 const perkName=c=>MERC_PERKS[c.perk].n[c.g==="f"?1:0];
@@ -1415,7 +1416,12 @@ function newChar(name,cls,kind,lvl=1){
   const c={id:Math.random().toString(36).slice(2,9),name,g:genderOf(name),cls,kind,lvl,xp:0,hp:0,wT:0,aT:0,grow:100,parent:null,hc:pick(HAIR),sk:pick(SKINS),bc:pick(TUNICS)};
   if(cls)c.hp=charStats(c).hp;return c;
 }
-const rank=()=>Math.min(6,Math.floor((G?G.honor:0)/10));
+/* Les titres demandent de plus en plus d’honneur. */
+const RANGS=[10,25,45,70,100,140];
+const rank=()=>{const h=G?G.honor:0;let r=0;while(r<6&&h>=RANGS[r])r++;return r;};
+/* La première famille de l’année paie moins cher au village ; l’autre paie plus. */
+const prixV=()=>!G||DAILY||!G.rival||G.rival.allied||!G.rival.tete?1:G.rival.tete>0?.8:1.2;
+const prixTag=()=>{const k=prixV();return k===1?"":` · 🏅 <span class="${k<1?"pos":"neg"}">prix ${k<1?"−":"+"}20 %</span>`;};
 const ef=c=>c&&c.g==="f"?"e":"";
 const hasT=(c,t)=>!!(c&&c.traits&&c.traits.includes(t));
 const trM=(c,k)=>(c&&c.traits||[]).reduce((m,t)=>m*((TRAITS[t]&&TRAITS[t][k])||1),1);
@@ -1453,12 +1459,16 @@ const partyChars=()=>[hero(),...G.party.map(id=>G.chars[id]).filter(Boolean)];
 const kids=()=>Object.values(G.chars).filter(c=>c.kind==="child");
 const mercs=()=>Object.values(G.chars).filter(c=>c.kind==="merc");
 const xpNeed=l=>Math.round(30*Math.pow(l,1.6));
-const potionPrice=()=>Math.round((8+2*hero().lvl)*(bld("marche")?.7:1)*(modOn("caravane")?.6:1));
-const restPrice=()=>bld("temple")?0:2*hero().lvl*(modOn("fievre")?2:1);
-const mercPrice=l=>Math.round((15+11*l)*(hasT(hero(),"charisme")?.8:1)*(G&&G.rival&&G.rival.allied?.8:1));
+const potionPrice=()=>Math.round((8+2*hero().lvl)*prixV());
+/* La besace : trois fioles, remplie chaque printemps et à chaque nuit à l’auberge. Le surplus se revend. */
+const potMax=()=>DAILY?9:3+(bld("marche")?1:0)+(maison().some(p=>PJOB[p.k]==="cueille")?1:0);
+const POT=()=>bld("temple")>=2?.85:.6;
+function besace(){if(!G||DAILY||!hero())return;const x=G.potions-potMax();if(x<=0)return;const g=x*Math.max(4,Math.round(potionPrice()/3));G.potions=potMax();G.gold+=g;if(x>4)G.pot5={n:x,g};else if($("#title")&&$("#title").hidden!==false)toast(`🧪 Besace pleine : le surplus se revend ${g} 🪙.`);}
+const restPrice=()=>bld("temple")?0:Math.round(2*hero().lvl*(modOn("fievre")?2:1)*prixV());
+const mercPrice=l=>Math.round((15+11*l)*prixV()*(hasT(hero(),"charisme")?.8:1)*(G&&G.rival&&G.rival.allied?.8:1));
 const trainPrice=c=>Math.round(12*Math.pow(c.lvl,1.6)*(hasElder()?.5:1)*(bld("salle")?.7:1)*(hasT(hero(),"charisme")?.8:1));
 const maxTier=()=>Math.min(5,G.ch+1+(bld("forge")>=2?1:0));
-const fcost=t=>Math.round(t.cost*(bld("forge")?.8:1));
+const fcost=t=>Math.round(t.cost*prixV()*(bld("forge")?.8:1));
 function healParty(f){for(const c of partyChars()){const m=charStats(c).hp;c.hp=Math.min(m,Math.round(c.hp+m*f));}}
 function hurtParty(f){for(const c of partyChars()){const m=charStats(c).hp;c.hp=Math.max(1,Math.round(c.hp-m*f));}}
 function gainXp(c,x){x=Math.round(x*trM(c,"xp")*(isFam(c)?[1,1.15,1.3][bld("bibliotheque")]:1)*(1+(gearFx(c).xp||0)));c.xp+=x;const from=c.lvl;let up=0;while(c.xp>=xpNeed(c.lvl)){c.xp-=xpNeed(c.lvl);c.lvl++;up++;}if(up){sfx("level");c.hp=charStats(c).hp;noteSkills(c,from);
@@ -1484,6 +1494,7 @@ async function announceSkills(){
 function addHonor(n){
   const before=rank();G.honor=Math.max(0,G.honor+n);
   if(n>0)toast(`🏅 +${n} honneur`);else if(n<0)toast(`🏅 ${n} honneur`);
+  meneur();
   if(rank()>before)setTimeout(()=>toast(`Ta lignée est désormais ${TITLES[Math.min(rank(),TITLES.length-1)]} : +5 % de puissance !`),2500);
 }
 
@@ -1630,14 +1641,32 @@ function news(t){G.news=G.news||[];G.newsN=(G.newsN||0)+1;G.news.unshift({d:date
 const CORB_SWAP={body:"#2a2230",armor:"#4a4458",plume:"#7a3aa0",cape:"#3a1a4a",headColor:"#4a4458",shieldColor:"#4a2a5a"};
 function rival(){if(!CHR.rival){CHR.rival={gen:1,heir:"Ysmaël",g:"m"};saveChr();}if(!G.rival)G.rival={honor:Math.min(25,3+4*CHR.lineages.length),beaten:0,met:false,allied:false,challenge:0};return G.rival;}
 const RIVAL_BRAGS=["{n} a remporté trois duels à l’arène et s’en vante dans toute l’auberge.","Les Corbeval ont offert une cloche neuve au temple : le village les acclame.","{n} raconte à qui veut l’entendre que ta lignée ne finira jamais rien.","Les Corbeval ont escorté une caravane jusqu’au marais sans perdre un seul chariot.","On dit que {n} s’entraîne chaque nuit, à la lueur des torches."];
-function rivalNews(){
+const course=()=>({moi:Math.max(0,G.honor-(G.honA===undefined?G.honor:G.honA)),eux:G.rival?G.rival.pas||0:0});
+const enCourse=()=>!!(G&&!DAILY&&G.rival&&G.rival.met&&!G.rival.allied);
+/* Au printemps, les Corbeval se fixent un but : ce que ta lignée gagne d’ordinaire, à peu de chose près. */
+function rivAn(){const r=rival(),h=G.honH||[],m=h.length?h.reduce((a,b)=>a+b,0)/h.length:4+G.ch;
+  G.honA=G.honor;r.pas=0;r.base=0;r.lead=0;r.but=Math.round(Math.max(3+G.ch,m)*rnd(.55,1)*({d:.8,r:1.2}[SND.d]||1));r.jd=ri(2,4);r.bd=ri(5,7);r.duAn=0;}
+function meneur(){if(!enCourse()||G.phase!=="campagne")return;const r=G.rival,{moi,eux}=course(),l=moi>eux?1:eux>moi?-1:0;
+  if(l&&r.lead&&l!==r.lead)toast(l>0?"🏅 Tu passes devant les Corbeval cette année.":"🏅 Les Corbeval te passent devant cette année.");if(l)r.lead=l;}
+function rivGain(n){const r=rival();r.honor=Math.max(0,r.honor+n);r.pas=Math.max(0,(r.pas||0)+n);meneur();}
+function rivJour(d){const dire=t=>{if(t){news(t);toast(t);}};
+  if(!rival().met){if(G.ch>=1&&d>=3)dire(rivalNews());return;}
+  if(!enCourse())return;const r=G.rival;if(r.but===undefined)rivAn();const v=Math.round(r.but*d/CAMPAGNE);if(v>r.base){const n=v-r.base;r.base=v;rivGain(n);}
+  if(d===r.jd&&placeOpen("arena")&&!r.challenge&&r.duAn!==G.an)dire(rivalNews(1));else if(d===r.bd)dire(rivalNews(2));}
+function rivalNews(q){
   const r=rival();if(r.allied)return null;const R=CHR.rival,nm=`${R.heir} Corbeval`,il=R.g==="f"?"Elle":"Il";
-  if(!r.met){r.met=true;r.honor++;return `Les Corbeval, l’autre grande famille de Valbrume, font beaucoup parler d’eux. ${nm} jure que sa lignée fera mieux que la tienne.`;}
-  if(!r.challenge&&G.phase==="campagne"&&G.jours>=3&&Math.random()<.45){const n=Math.min(6,G.jours);r.challenge=G.day+n;return `${nm} te défie en duel à l’arène de Valbrume. ${il} t’y attendra pendant ${jTxt(n)}.`;}
-  r.honor+=ri(1,3);return pick(RIVAL_BRAGS).replace("{n}",nm);
+  if(!r.met){r.met=true;rivAn();return `Les Corbeval, l’autre grande famille de Valbrume, jurent de faire mieux que la tienne. Chaque hiver, le village désigne la première famille de l’année : elle paie tout moins cher.`;}
+  if(q===1||!q&&!r.challenge&&r.duAn!==G.an&&placeOpen("arena")&&G.phase==="campagne"&&G.jours>=3&&Math.random()<.45){const n=Math.min(4,G.jours);r.duAn=G.an;r.challenge=G.day+n;return `⚔️ ${nm} te défie en duel à l’arène de Valbrume. ${il} t’y attendra pendant ${jTxt(n)}.`;}
+  const o=G.phase==="campagne"?(G.primes||[]).filter(p=>p.st==="open"):[];if(o.length&&r.vol!==G.an&&Math.random()<.65){const p=pick(o);p.st="pris";r.vol=G.an;rivGain(1);return `📌 ${nm} a décroché une prime avant toi.`;}
+  return pick(RIVAL_BRAGS).replace("{n}",nm);
 }
+/* L’hiver venu, le village choisit. */
+function verdict(){const r=G.rival;if(!enCourse()||r.but===undefined)return[];if(r.base<r.but){const n=r.but-r.base;r.base=r.but;rivGain(n);}
+  const {moi,eux}=course(),g=moi>=eux&&moi>0;(G.honH=G.honH||[]).push(moi);if(G.honH.length>3)G.honH.shift();r.tete=g?1:-1;r.serie=g?(r.serie||0)+1:0;if(r.serie>=3){CHR.stat=CHR.stat||{};CHR.stat.tete3=1;saveChr();}
+  return[g?`🏅 Première famille de l’année : les ${G.family.name} ! (+${moi} d’honneur, contre +${eux} pour les Corbeval.) L’an prochain, le village te fait 20 % de remise.`:`🏅 Première famille de l’année : les Corbeval. (+${eux} d’honneur, contre +${moi} pour toi.) L’an prochain, tout te coûtera 20 % de plus au village.`];}
+function rivAbsent(y){if(!enCourse())return[];const r=G.rival;r.honor+=Math.round(y*(3+G.ch));r.tete=-1;r.serie=0;return["🏅 Pendant ce temps, les Corbeval ont occupé le terrain : au village, ils passent avant toi cette année."];}
 const WORLD_EVENTS=[
-  {w:2,f:()=>{G.mods.caravane=G.day+4;return "Une caravane de marchands s’est installée à Valbrume : les potions coûtent bien moins cher pendant quelques jours.";}},
+  {w:2,f:()=>{G.potions=potMax();return "Une caravane croise ta route et partage ses remèdes : ta besace est pleine.";}},
   {w:1,f:()=>{G.mods.fievre=G.day+4;return "Une fièvre court au village : l’auberge, débordée, double ses prix pendant quelques jours.";}},
   {w:1.5,f:()=>{if(bld("palissade")){addHonor(1);return "Des pillards ont tenté un coup de main sur Valbrume, mais la palissade a tenu. Le village te remercie : +1 honneur.";}
     if(G.loc==="village")return "Des pillards rôdaient autour du village, mais ta présence les a fait fuir.";
@@ -1677,7 +1706,7 @@ async function fest(s0,forced){
   if(v===null||v===undefined)return;G.fest[festKey(s)]=true;mem(hero(),`Célèbre ${F.a}.`);const out=[];
   if(s===0){if(v===0){healParty(1);out.push("La fatigue s’envole et les enfants rient aux éclats.");for(const k of kids())if(!k.cls&&Math.random()<.5){const t=revealTrait(k);if(t)out.push(`✨ ${t}`);}}else{G.gold+=12*L;addHonor(1);out.push(`Les paysans te glissent ${12*L} pièces et ne tarissent pas d’éloges.`);}}
   if(s===1){if(v===0){save();renderAll();const en=foes(["gladiateur"],1,{n:"Jouteur du Solstice",r:2},.6),sn={};for(const c of partyChars())sn[c.id]=c.hp;await startCombat(en,{type:"arena",bg:ARENA_BG,honor:2});for(const c of partyChars())if(sn[c.id]!==undefined)c.hp=Math.max(sn[c.id],Math.min(c.hp,charStats(c).hp));save();renderAll();return;}healParty(1);G.potions++;out.push("Musique, danses et cidre frais : le groupe repart d’un bon pied, une potion en poche.");}
-  if(s===2){if(v===0){healParty(1);G.potions+=3;out.push("Tu repars le ventre plein, avec trois fioles offertes par Mère Odile.");}else{addHonor(2);out.push("Les familles pauvres n’oublieront pas ton geste.");}}
+  if(s===2){if(v===0){healParty(1);G.potions=potMax();out.push("Tu repars le ventre plein, la besace remplie par Mère Odile.");}else{addHonor(2);out.push("Les familles pauvres n’oublieront pas ton geste.");}}
   if(s===3){if(v===0){const n=Math.min(3,1+CHR.lineages.length);addHonor(n);out.push(`Tu allumes une bougie pour chaque lignée tombée avant la tienne. +${n} honneur.`);}
     else{const left=Object.keys(FRAGS).filter(k=>!(CHR.fragments||{})[k]);if(left.length){save();renderAll();await revealFrag(pick(left),"Une vieille femme te prend la main. « Écoute bien, c’est ma grand-mère qui me l’a raconté… »");return;}
       const x=20*L;partyChars().forEach(c=>gainXp(c,x));out.push(`Les anciens racontent les batailles d’autrefois : +${x} XP pour le groupe.`);}}
@@ -1689,16 +1718,16 @@ async function fest(s0,forced){
 function passDays(n){
   if(G.phase!=="campagne")return;
   for(let i=0;i<n&&G.jours>0;i++){
-    G.day++;G.jours--;eggDay(1);courDay();if(G.jours<=0)break;const d=campDay();primeDay();
+    G.day++;G.jours--;eggDay(1);courDay();if(G.jours<=0)break;const d=campDay();primeDay();rivJour(d);
     if(d===ETE_J+1){const S=SEASONS[2];news(`${S.ic} ${S.le} arrive : ${S.d}. Plus que ${jTxt(G.jours)} avant l’hiver.`);toast(`${S.ic} ${S.n} : ${S.d}.`);}
-    if(d===JOUTES[0]){const F=SEASONS[1].fest;news(`${F.ic} Au village, place à ${F.a}, pendant deux jours !`);toast(`${F.ic} Au village, place à ${F.a} !`);}
-    for(const m of mercs())if(m.perk==="alchimiste"&&m.hired&&G.day>m.hired&&(G.day-m.hired)%5===0){G.potions++;toast(`🧪 ${m.name} a préparé une potion.`);}
+    if(d===JOUTES[0]){const F=SEASONS[1].fest;news(`${F.ic} Au village, voici ${F.a}, pendant deux jours !`);toast(`${F.ic} Au village, voici ${F.a} !`);}
+    for(const m of mercs())if(m.perk==="alchimiste"&&m.hired&&G.day>m.hired&&(G.day-m.hired)%3===0&&G.potions<potMax()){G.potions++;toast(`🧪 ${m.name} a préparé une potion.`);}
     if(G.rival&&G.rival.challenge&&G.day>G.rival.challenge)rivalNoShow();
     if(G.day-(G.lastWorld||0)>=3&&Math.random()<.22)worldEvent();
     if(G.married&&!G.expecting&&myKids().length<MAX_KIDS&&hero()&&(hero().age||25)<50&&Math.random()<.01){G.expecting=true;toast("💛 Une heureuse surprise : un enfant naîtra cet hiver !");}
   }
 }
-function rivalNoShow(){const R=CHR.rival;G.rival.challenge=0;G.rival.honor+=3;addHonor(-1);news(`Tu ne t’es pas présenté${ef(hero())} au duel de ${R.heir} Corbeval : les Corbeval se moquent de ta lignée (−1 honneur).`);}
+function rivalNoShow(){const R=CHR.rival;G.rival.challenge=0;rivGain(2);addHonor(-1);news(`Tu ne t’es pas présenté${ef(hero())} au duel de ${R.heir} Corbeval : les Corbeval se moquent de ta lignée (−1 honneur).`);}
 function startCampagne(){
   if(G.phase!=="printemps")return;G.phase="campagne";G.jours=CAMPAGNE;
   news(`${SEASONS[1].ic} L’été de l’an ${G.an} commence : la campagne est lancée, ${CAMPAGNE} jours avant l’hiver.`);
@@ -1734,7 +1763,7 @@ async function hiver(){
   lines.push(...ageFamily(1));
   for(const c of Object.values(G.chars)){c.injury=0;if(c.cls)c.hp=charStats(c).hp;}
   if(G.expecting){G.expecting=false;const k=birth(false);lines.push(`👶 ${k.name} naît au cœur de l’hiver.`);}
-  lines.push(...courHiver());
+  lines.push(...verdict(),...petHiver(),...courHiver());
   if(risks.length)lines.push(`🕯️ Le grand âge pèse sur ${risks.join(", ")}.`);
   save();renderAll();
   await modal(`<h3>${SEASONS[3].ic} L’hiver de l’an ${G.an}</h3>${famRow(before)}<div class="story">${lines.map(t=>`<p>${esc(t)}</p>`).join("")}</div>`,[{l:"Continuer",cls:"primary"}],{dismiss:false,after:ageAnim});
@@ -1885,7 +1914,7 @@ function renderLoc(){
     acts+=((CHR.coffres||[]).length?bt("coffres",`🎁 Ouvrir ${CHR.coffres.length>1?`tes ${CHR.coffres.length} coffres`:"ton coffre"} du défi`,"",""+" primary wide"):"")
       +(op("fest")&&isFest()&&!G.fest[festKey()]?bt("fest",`${season().fest.ic} ${season().fest.n}`,"La fête bat son plein"," primary wide"):"")
       +bt("elder","🧓 L’Ancien",cs&&cs.k==="flag"&&/^elder/.test(cs.v)?"Il t’attend":"conseils et rumeurs",cs&&cs.k==="flag"&&/^elder/.test(cs.v)?" primary":"")
-      +bt("inn","🍺 Auberge",hurt?"ton groupe a besoin de soins":op("primes")&&np?`soins, renforts, ${np} prime${np>1?"s":""}`:op("tavern")?"soins, potions, renforts":"soins et potions",hurt?" primary":"",(op("tavern")&&nb("tavern"))||(op("primes")&&nb("primes"))||"")
+      +bt("inn","🍺 Auberge",hurt?"ton groupe a besoin de soins":op("primes")&&np?`soins, renforts, ${np} prime${np>1?"s":""}`:op("tavern")?"soins et renforts":"soins complets",hurt?" primary":"",(op("tavern")&&nb("tavern"))||(op("primes")&&nb("primes"))||"")
       +(op("forge")?bt("forge","⚒️ Forge","renforcer, acheter","",nb("forge")):"")
       +(op("home")?bt("home","🏠 Foyer",G.married?"ta famille":"fonder une famille",cs&&cs.v==="family"?" primary":""):"")
       +(op("arena")||op("puits")||op("defi")?bt("trials","⚔️ Épreuves",[op("arena")?"arène":"",op("puits")?"Puits":"",op("defi")?"défi":""].filter(Boolean).join(", "),"",(op("arena")&&nb("arena"))||(op("puits")&&nb("puits"))||""):"")
@@ -1974,14 +2003,14 @@ function renderJournal(){
     cal+=`<ul class="cal-steps">${steps.map(([k,t])=>`<li class="${k===cur&&!done(k)?"now":passed(k)?"past":""}">${t}${done(k)?" · célébrée":k===cur?" · c’est maintenant !":""}</li>`).join("")}</ul>`;
     html+=`<h2>${S.ic} ${S.n} de l’an ${G.an}</h2><div class="card">${cal}
       ${G.news&&G.news.length?`<ul class="carnet">${G.news.slice(0,5).map(n=>`<li><span class="cd">${esc(String(n.d))}</span>${esc(n.t)}</li>`).join("")}</ul>`:`<p class="hp-txt">Aucune nouvelle de la vallée pour l’instant.</p>`}</div>`;}
-  if(G.rival&&G.rival.met){const R=CHR.rival,r=G.rival,mx=Math.max(1,G.honor,r.honor);
+  if(G.rival&&G.rival.met){const R=CHR.rival,r=G.rival,{moi,eux}=course(),mx=Math.max(1,moi,eux);
     html+=`<h2>${r.allied?"Alliés":"Rivaux"} : les Corbeval</h2><div class="card"><div class="card-h">${img("chevalier",CORB_SWAP,48)}<div><div class="nm">${esc(R.heir)} Corbeval</div><div class="sb">${R.gen>1?`${R.gen}ᵉ génération · `:""}${r.allied?"unis à ta famille par le mariage":r.beaten?`battu${R.g==="f"?"e":""} ${r.beaten} fois en duel`:"pas encore affronté"}</div></div></div>
-      ${r.allied?`<p class="pc">L’alliance a mis fin à la rivalité. Grâce aux relations des Corbeval, les lames à louer coûtent 20 % de moins.</p>`:`<div class="hp-txt" style="margin-top:6px">Réputation des ${esc(G.family.name)} : ${G.honor}</div><div class="bar gold"><i style="width:${G.honor/mx*100}%"></i></div><div class="hp-txt" style="margin-top:4px">Réputation des Corbeval : ${r.honor}</div><div class="bar"><i style="width:${r.honor/mx*100}%;background:#7a3aa0"></i></div><p class="pc muted">${r.honor>G.honor?"Pour l’instant, c’est d’eux que parle le village.":"Pour l’instant, c’est de ta lignée que parle le village."}${r.challenge?` Un défi t’attend à l’arène pendant encore ${jTxt(Math.max(1,r.challenge-G.day))}.`:""}</p>`}</div>`;}
+      ${r.allied?`<p class="pc">L’alliance suspend la rivalité, le temps de cette génération. Les renforts coûtent 20 % de moins.</p>`:`<div class="hp-txt" style="margin-top:6px">Cette année · les ${esc(G.family.name)} : +${moi}</div><div class="bar gold"><i style="width:${moi/mx*100}%"></i></div><div class="hp-txt" style="margin-top:4px">Cette année · les Corbeval : +${eux}</div><div class="bar"><i style="width:${eux/mx*100}%;background:#7a3aa0"></i></div><p class="pc muted">${r.challenge?`⚔️ Un duel t’attend à l’arène pendant encore ${jTxt(Math.max(1,r.challenge-G.day))}. `:""}L’hiver venu, la famille qui a gagné le plus d’honneur devient la première du village.${r.tete?` <b class="${r.tete>0?"pos":"neg"}">En ce moment : ${r.tete>0?"c’est la tienne, tout coûte 20 % de moins":"les Corbeval, tout te coûte 20 % de plus"}.</b>`:""}</p>`}</div>`;}
   {const fk=Object.keys(FRAGS),fd=CHR.fragments||{};
     html+=`<h2>Secrets d’Aldor <span class="muted" style="font-size:.9rem">(${fk.filter(k=>fd[k]).length} / ${fk.length})</span></h2><div class="card">${fk.filter(k=>fd[k]).map(k=>`<div style="margin-bottom:8px"><b>📜 ${esc(FRAGS[k].t)}</b> <span class="muted" style="font-size:.85rem">· trouvé par les ${esc(fd[k].by)}</span><div class="hp-txt">${esc(FRAGS[k].d)}</div></div>`).join("")||`<p class="hp-txt">Chaque lieu sauvage cache un fragment de l’histoire du royaume d’Aldor. Explore, reviens, écoute les anciens.</p>`}${CHR.aldorDone?`<p class="pos">Le secret a été percé par la lignée ${esc(CHR.aldorDone)}.</p>`:""}</div>`;}
   const r=rank(),t=TITLES[Math.min(r,TITLES.length-1)];
-  html+=`<h2>Honneur de la lignée</h2><div class="card"><div class="nm sc">Lignée ${t}</div><div class="bar gold" style="margin:6px 0"><i style="width:${(G.honor%10)*10}%"></i></div>
-    <div class="hp-txt">${G.honor} points · ${10-G.honor%10} avant le prochain rang · bonus actuel : +${r*5} % de puissance pour la famille</div>
+  html+=`<h2>Honneur de la lignée</h2><div class="card"><div class="nm sc">Lignée ${t}</div><div class="bar gold" style="margin:6px 0"><i style="width:${r>5?100:(G.honor-(RANGS[r-1]||0))/(RANGS[r]-(RANGS[r-1]||0))*100}%"></i></div>
+    <div class="hp-txt">${G.honor} points${r>5?"":` · ${RANGS[r]-G.honor} avant le prochain rang`} · bonus actuel : +${r*5} % de puissance pour la famille</div>
     <p class="pc muted">On gagne de l’honneur en accomplissant des quêtes, en abattant des champions, en vengeant les siens, en remportant des tournois et par ses choix sur la route. Certains choix en font perdre.</p></div>`;
   const qa=Object.entries(G.quests).filter(([k,s])=>s.st==="active"),qd=Object.entries(G.quests).filter(([k,s])=>s.st==="done");
   html+=`<h2>Quêtes secondaires</h2>`;
@@ -2014,7 +2043,7 @@ function badges(){
   document.querySelector('.tabs [data-tab="family"]').classList.toggle("dot",fam&&!$("#tab-family").classList.contains("active"));
   document.querySelector('.tabs [data-tab="journal"]').classList.toggle("dot",jr&&!$("#tab-journal").classList.contains("active"));
 }
-function renderAll(){if(!hero()||DAILY)return;applyLocs();ensureYear();ensureGear();renderTop();renderGoal();renderDays();renderBr();renderMap();renderStrip();renderLoc();badges();
+function renderAll(){if(!hero()||DAILY)return;applyLocs();ensureYear();ensureGear();besace();renderTop();renderGoal();renderDays();renderBr();renderMap();renderStrip();renderLoc();badges();
   if($("#tab-family").classList.contains("active"))renderFamily();
   if($("#tab-journal").classList.contains("active"))renderJournal();}
 
@@ -2112,7 +2141,7 @@ async function locAction(a){
       await story("L’Ancien de Valbrume",(G.ch===0&&first?txt(chap(0).intro).concat([goal]):[goal]).concat(G.ch===3&&CHR.aldorDone&&G.step===0?["« Attends. Ce sceau que ta famille garde… C’est celui des rois. S’il le voit, il hésitera. »"]:[]).concat(elderNudge()).concat(rumors()));}
     else await story("L’Ancien de Valbrume",["« La vallée respire enfin. Repose-toi, entraîne tes enfants. Et si tu t’ennuies… le Puits, lui, n’a pas fini de parler. »"].concat(rumors()));
     checkProgress();
-  }else if(a==="rest"){if(G.gold<restPrice())return toast("Pas assez d’or.");G.gold-=restPrice();healParty(1);passDays(1);save();toast("Le groupe est entièrement soigné.");renderAll();await aube();checkProgress();}
+  }else if(a==="rest"){if(G.gold<restPrice())return toast("Pas assez d’or.");G.gold-=restPrice();healParty(1);G.potions=Math.max(G.potions,potMax());passDays(1);save();toast("Le groupe est soigné, la besace est pleine.");renderAll();await aube();checkProgress();}
   else if(a==="shop"){if(G.gold<potionPrice())return toast("Pas assez d’or.");G.gold-=potionPrice();G.potions++;save();toast("Potion achetée.");renderAll();}
   else if(a==="forge")await forge();
   else if(a==="inn")await innPage();
@@ -2148,9 +2177,8 @@ async function locAction(a){
 async function lieuPage(t,l){const L=l.filter(([a])=>a==="cour"||a==="exo"?!!G.cour:placeOpen(a)||a==="defi"&&tipSeen("defi"));
   const v=await modal(`<h3>${t}</h3>`,[...L.map(([a,n,s])=>({l:`${n}<br><small>${s}</small>${PLACE_INTRO[a]?nb(a):""}`,v:a})),{l:"Sortir",v:null}],{dismiss:false});if(v)await locAction(v);}
 async function innPage(){for(;;){const hurt=partyChars().some(c=>c.hp<charStats(c).hp),L=G.primes||[],o=L.filter(p=>p.st==="on").length,f=L.filter(p=>p.st==="open").length,lp=mercPrice(Math.max(1,hero().lvl-1)+(bld("salle")>=2?1:0));
-  const v=await modal(`<h3>🍺 L’auberge</h3><p class="pc">🪙 <b>${G.gold}</b> · 🧪 <b>${G.potions}</b> potion${G.potions>1?"s":""}</p>`,[
-    {l:`🛏️ Se reposer · ${restPrice()} 🪙<br><small>${hurt?`Soins complets${G.phase==="campagne"?" · 1 jour":""}`:"Tout le monde est en pleine forme"}</small>`,cls:hurt?"primary":"",v:"rest",dis:!hurt||G.gold<restPrice()},
-    {l:`🧪 Une potion · ${potionPrice()} 🪙`,v:"shop",dis:G.gold<potionPrice()},
+  const v=await modal(`<h3>🍺 L’auberge</h3><p class="pc">🪙 <b>${G.gold}</b> · 🧪 <b>${G.potions}</b> / ${potMax()}${prixTag()}</p>`,[
+    {l:`🛏️ Se reposer · ${restPrice()} 🪙<br><small>${hurt||G.potions<potMax()?`Soins complets et besace remplie${G.phase==="campagne"?" · 1 jour":""}`:"Tout le monde est en pleine forme"}</small>`,cls:hurt?"primary":"",v:"rest",dis:!(hurt||G.potions<potMax())||G.gold<restPrice()},
     ...(placeOpen("tavern")?[{l:`🗡️ Engager un renfort · ${lp} 🪙<br><small>${G.party.length>=2?"Ton groupe est complet":"Se bat à tes côtés jusqu’à l’hiver"}</small>${nb("tavern")}`,v:"tavern",dis:G.party.length>=2}]:[]),
     ...(placeOpen("primes")?[{l:`📌 Le tableau des primes<br><small>${o?`${o} en cours`:f?`${f} affiche${f>1?"s":""}`:"plus rien cette année"}</small>${nb("primes")}`,v:"primes"}]:[]),
     {l:"Sortir",v:null}],{dismiss:false});
@@ -2368,7 +2396,7 @@ function foeAct(S,e,mult=1,tgt,pf){
   if(S.met==="brume"&&Math.random()<.08||f.esq&&Math.random()<Math.min(.4,f.esq)){S.fx.dodged(t,e);return 0;}
   const cr=Math.random()<.05;let d=Math.max(1,Math.round(amorti(t,(foeAtk(S,e)*usure(S)*mult*(cr?1.5:1)-t.def*.5)*rnd(.8,1.2),mult)*(t.taunt>0?.6:1)*(S.wall>0?.5:1)*(1-Math.min(.5,f.garde||0))*(t.hero?(pf===undefined?AUTO_P:pf):1)));
   let ab=0;if(t.shield>0){ab=Math.min(t.shield,d);t.shield-=ab;d-=ab;}
-  t.hp=Math.max(0,t.hp-d);const reb=t.hp<=0&&t.phx;if(reb){t.phx=false;t.hp=Math.max(1,Math.round(t.max*.4));}S.fx.foeHit(e,t,d,cr,ab,pf);if(reb){S.fx.heal(t,t.hp);S.fx.log(`🔥 Une flamme s’élève : ${t.n} revient d’entre les morts !`);}if(t.hero&&t.hp<=0)S.killer=e;
+  t.hp=Math.max(0,t.hp-d);const reb=t.hp<=0&&t.phx;if(reb){t.phx=false;t.hp=Math.max(1,Math.round(t.max*.4));}let sv=0;if(t.hp<=0&&t.hero&&S.pet&&!S.petS&&petStage(S.pet)>=2){S.petS=sv=1;t.hp=Math.max(1,Math.round(t.max*(petStage(S.pet)>2?.25:.12)));}S.fx.foeHit(e,t,d,cr,ab,pf);if(sv){S.fx.heal(t,t.hp);S.fx.log(`🐾 ${S.pet.n} se jette devant le coup ! ${t.n} reste debout.`);}if(reb){S.fx.heal(t,t.hp);S.fx.log(`🔥 Une flamme s’élève : ${t.n} revient d’entre les morts !`);}if(t.hero&&t.hp<=0)S.killer=e;
   if(pf===.45)crack(S,t,e,1);
   if(t.hp>0)gainElan(S,t,pf===.45?11:6);
   if(isEl(e,"vampire")&&d>0&&e.hp<e.max)e.hp=Math.min(e.max,e.hp+Math.round(d*ELITES.vampire.vamp));
@@ -2488,7 +2516,9 @@ function mig5(){if(!G||G.v5||DAILY)return;G.v5=1;if(!hero())return;G.opened=G.op
   if(G.br)G.br=G.br.filter(b=>BR[b.k]);G.family.blood=(G.family.blood||[]).filter(b=>BR[b.k]);
   /* Le sang ne garde plus que trois braises au plus : les plus unies restent, les autres deviennent des éclats. */
   const bl=G.family.blood||[];if(bl.length>3){const c={};for(const b of bl)for(const f of brF(b.k))c[f]=(c[f]||0)+1;const s=b=>Math.max(...brF(b.k).map(f=>c[f]));const k=bl.slice().sort((a,b)=>s(b)-s(a)).slice(0,3);G.shards=(G.shards||0)+20*(bl.length-3);G.sang5=bl.length-3;G.family.blood=bl.filter(b=>k.includes(b));if(G.br)G.br=G.br.filter(b=>!b.s||G.family.blood.some(x=>x.k===b.k));}
-  for(const c of Object.values(G.chars))c.injury=0;}
+  for(const c of Object.values(G.chars))c.injury=0;
+  if(G.rival&&G.rival.met){G.rival.honor=Math.max(G.rival.honor,Math.round(G.honor*.92));rivAn();if(G.phase==="campagne")G.rival.base=G.rival.pas=Math.round(G.rival.but*(campDay()-1)/CAMPAGNE);}
+  if((G.pets||[]).length>PANIERS+1){petRange();G.cade5=chezCade().length;}besace();}
 const PLACE_OPEN={forge:"⚒️ Hilda rallume sa forge.",tavern:"🍺 À l’auberge, des lames sont à louer.",braises:"🔥 Deux soirs par campagne, une braise s’allumera dans ton feu de camp. L’almanach te dira quand.",arena:"🏟️ Maître Aubert ouvre l’arène : on s’y bat sans risque.",home:"🏠 Ta maison t’attend : il est temps de fonder une famille.",primes:"📌 À l’auberge, le tableau des primes offre de l’équipement contre du travail bien fait.",nuits:"🌘 Le soir, au camp, tu peux désormais partir chasser de nuit.",betes:"🥚 On a vu des nids abandonnés dans la brume. Garde l’œil ouvert en explorant.",puits:"🌫️ Derrière la chapelle, le vieux puits s’est mis à souffler de la brume… et des voix.",build:"🏗️ Maître Anselin cherche des fonds pour rebâtir Valbrume.",cemetery:"⚱️ Le vieux fossoyeur a dégagé les allées du cimetière.",defi:"🌒 Chaque jour, une descente neuve t’attend aux Épreuves : le défi du jour."};
 const placeOpen=a=>{
   if(a==="cemetery"&&CHR.tombs.length)return true;
@@ -2611,7 +2641,7 @@ async function arena(){
   const L=hero().lvl,done=Object.keys(CHAMPS).filter(k=>G.champs[k]),today=duelsToday();
   const rv=G.rival&&G.rival.challenge&&!G.rival.allied?CHR.rival:null;
   const v=await modal(`<h3>🏟️ L’arène de Valbrume</h3><p class="muted">On s’y bat pour la gloire, et on y parie gros. Personne n’y meurt : les soigneurs veillent.</p>`,[
-    ...(rv?[{l:`⚔️ Relever le défi de ${esc(rv.heir)} Corbeval<br><small>Encore ${jTxt(Math.max(1,G.rival.challenge-G.day))} · +3 honneur en cas de victoire</small>`,cls:"primary",v:"rival"}]:[]),
+    ...(rv?[{l:`⚔️ Relever le défi de ${esc(rv.heir)} Corbeval<br><small>Encore ${jTxt(Math.max(1,G.rival.challenge-G.day))} · +3 honneur pour toi, −3 pour eux</small>`,cls:"primary",v:"rival"}]:[]),
     {l:`🎲 La Fosse de Gros-Louis<br><small>${today>=3?"Plus de duels aujourd’hui":`Paris sur la corde · ${3-today} duel${3-today>1?"s":""} restant${3-today>1?"s":""} aujourd’hui`}</small>`,v:"duel",dis:today>=3||G.gold<5},
     {l:`🏆 Les Lauriers<br><small>Tournoi de lecture : seul ton œil compte</small>`,v:"lau"},
     {l:`🗡️ Entraînement<br><small>Moitié moins d’expérience, pas d’or · tu peux parier sur toi</small>`,v:"train"},
@@ -2931,7 +2961,7 @@ function updCombat(){
   $("#a-pot").textContent=`🧪 ${G.potions}`;$("#a-pot").disabled=b||!alive||G.potions<=0;
   $("#a-flee").disabled=b;$("#a-flee").classList.toggle("warnb",alive&&h.hp<h.max*.3);
 }
-function usePotion(){const t=C.allies.filter(x=>x.hp>0).sort((x,y)=>x.hp/x.max-y.hp/y.max)[0];G.potions--;const v=Math.round(t.max*(bld("temple")>=2?.7:.5));t.hp=Math.min(t.max,t.hp+v);t.dot=null;flo(aEl(t),"+"+v,"h");sfx("heal");clog(`Potion bue par ${t.n} : +${v} PV.`);}
+function usePotion(){const t=C.allies.filter(x=>x.hp>0).sort((x,y)=>x.hp/x.max-y.hp/y.max)[0];G.potions--;const v=Math.round(t.max*POT());t.hp=Math.min(t.max,t.hp+v);t.dot=null;flo(aEl(t),"+"+v,"h");sfx("heal");clog(`Potion bue par ${t.n} : +${v} PV.`);}
 async function round(kind,sid){
   if(!C||C.busy)return;
   const h=C.allies.find(a=>a.hero);
@@ -2980,7 +3010,7 @@ async function endCombat(r){
   if(r==="lose"){
     if(pit){for(const a of c.allies)a.ref.hp=Math.max(1,Math.round(charStats(a.ref).hp*.25));save();renderAll();return c.res("lose");}
     if(arena){for(const a of c.allies)a.ref.hp=Math.max(1,Math.round(a.max*.2));
-      if(c.ctx.rival){const R=CHR.rival,r=rival();r.honor+=2;r.challenge=0;addHonor(-1);news(`${R.heir} Corbeval a battu ${hero().name} ${G.family.name} en duel.`);}
+      if(c.ctx.rival){const R=CHR.rival,r=rival();r.challenge=0;rivGain(2);addHonor(-1);news(`${R.heir} Corbeval a battu ${hero().name} ${G.family.name} en duel.`);}
       save();renderAll();
       await modal(`<h3>Défaite</h3>${c.ctx.rival?`<p class="neg">${esc(CHR.rival.heir)} Corbeval lève les bras sous les vivats. Les Corbeval marquent un point, et ta lignée perd 1 honneur.</p>`:""}<p>Tu poses un genou à terre. Les soigneurs de l’arène t’aident à te relever sous les applaudissements polis du public.</p>${c.ctx.bet&&c.ctx.bet.bet?`<p class="neg">Ta mise de ${c.ctx.bet.bet} 🪙 est perdue.</p>`:""}`,[{l:"Continuer"}],{dismiss:false});return c.res("lose");}
     {const pr=cicPrix(c.ctx,c.enemies);if((hero().cic||0)+pr<CIC){await knockedOut(c,pr);return c.res("lose");}}
@@ -2997,6 +3027,7 @@ async function endCombat(r){
   if(c.ctx.bet&&c.ctx.bet.bet>0){const g=Math.round(c.ctx.bet.bet*c.ctx.bet.odds);G.gold+=g;extra.push(`🎲 Pari gagné : +${g} 🪙 (mise ${c.ctx.bet.bet} 🪙).`);}
   if(c.ctx.honor){addHonor(c.ctx.honor);extra.push(`🏅 +${c.ctx.honor} honneur pour ce combat.`);}
   if(c.ctx.type==="boss"){G.flags["boss_"+c.ctx.id]=true;const bw=BOSS_WORLD[c.ctx.id];if(bw){world(bw[0],bw[1]);deed(bw[2]);}addHonor(5);extra.push("🏅 +5 honneur : toute la vallée parle de ta victoire.");if(G.nemesis&&G.nemesis.boss===c.ctx.id)extra.push(...avenge());}
+  if(c.ctx.elite&&!arena)addHonor(1);
   if(c.ctx.type==="champ"&&!G.champs[c.ctx.id]){G.champs[c.ctx.id]=true;addHonor(3);extra.push(`🏅 ${CHAMPS[c.ctx.id].n} rejoint ton tableau de chasse : +3 honneur.`);}
   if(c.ctx.type==="nemesis")extra.push(...avenge());
   if(c.ctx.type==="lord"){fate=lordFate(c.ctx.id);if(fate){extra.push(...fate.out);if(!fate.esc&&G.nemesis&&G.nemesis.cour===c.ctx.id)extra.push(...avenge());}}
@@ -3015,7 +3046,7 @@ async function endCombat(r){
     else if(x.nuit)drops.push(rollGear({min:Math.random()<.5?1:0,luck:.6}));
     else if(Math.random()<.2*risk+(met==="brume"?.12:0)+(domOf(G.loc)?.08:0))drops.push(rollGear({luck:risk>1?.4:0}));
     for(const p of primeWin(c.enemies,x)){extra.push(p.t);if(p.g)drops.push(p.g);}}
-  if(!arena){const ty=c.ctx.type,min={champ:1,boss:2,nemesis:1,legend:2,soul:1}[ty],eg=c.ctx.elite?.13:c.ctx.lune?.3:ty==="lord"?[.14,.3,.7][c.enemies[0].lord.rk]:{champ:.35,boss:.6,legend:1,nemesis:.3}[ty]||0;if(Math.random()<eg)extra.push(giveEgg({boss:ty==="boss"||ty==="lord"&&c.enemies[0].lord.rk===2}));
+  if(!arena){const ty=c.ctx.type,min={champ:1,boss:2,nemesis:1,legend:2,soul:1}[ty],eg=(G.eggs||[]).length?0:c.ctx.elite?.06:c.ctx.lune?.2:ty==="lord"?[.06,.15,.5][c.enemies[0].lord.rk]:{champ:.2,boss:.6,legend:1,nemesis:.2}[ty]||0;if(Math.random()<eg)extra.push(giveEgg({boss:ty==="boss"||ty==="lord"&&c.enemies[0].lord.rk===2}));
     if(petOn()){const t=petGain(ty==="wild"?1:3);if(t)extra.push(t);if(petOn().k==="rat"){const n=1+petStage(petOn())+Math.floor(G.ch/2);G.shards+=n;extra.push(`🐾 ${petOn().n} a déniché ${n} éclat${n>1?"s":""} de plus.`);}}
     if(min!==undefined?(ty!=="champ"||extra.some(t=>t.includes("tableau de chasse"))):Math.random()<.07*risk)extra.push(talLoot(giveTal(rollTal(min||0))));}
   if(!arena){
@@ -3034,7 +3065,7 @@ async function endCombat(r){
   for(const a of c.allies)if(a.ref.hp<=0)a.ref.hp=Math.round(a.max*.3);
   if(!arena){for(const a of c.allies)if(a.ref.hp>0){const m=charStats(a.ref).hp;a.ref.hp=Math.min(m,a.ref.hp+Math.round(m*ri(10,20)/100));}extra.push("💨 Le groupe reprend son souffle.");}
   if(hasPerk("herboriste")){healParty(.1);extra.push("🌿 Les herbes de ton herboriste soulagent le groupe.");}
-  if(c.ctx.rival){const R=CHR.rival,r=rival();r.honor=Math.max(0,r.honor-2);r.beaten++;r.challenge=0;extra.push(`⚔️ ${R.heir} Corbeval mord la poussière devant tout Valbrume. Les Corbeval perdent de leur superbe.`);mem(hero(),`Bat ${R.heir} Corbeval en duel à l’arène.`);news(`${hero().name} ${G.family.name} a battu ${R.heir} Corbeval en duel.`);}
+  if(c.ctx.rival){const R=CHR.rival,r=rival();rivGain(-3);r.beaten++;r.challenge=0;extra.push(`⚔️ ${R.heir} Corbeval mord la poussière devant tout Valbrume. Les Corbeval perdent de leur superbe.`);mem(hero(),`Bat ${R.heir} Corbeval en duel à l’arène.`);news(`${hero().name} ${G.family.name} a battu ${R.heir} Corbeval en duel.`);}
   save();renderAll();
   if(!(arena&&c.ctx.round&&c.ctx.round<3)||ups.length)
     {/* Ce qui ne vaut rien pour personne part tout seul au creuset. */
@@ -3049,7 +3080,7 @@ async function endCombat(r){
   if(!arena)await checkProgress();
   c.res("win");
 }
-function avenge(){const n=G.nemesis;G.nemesis=null;addHonor(10);return[`⚖️ ${n.n} est vaincu. ${n.victims.join(" et ")} ${n.victims.length>1?"sont vengés":"est vengé·e"}.`,"🏅 +10 honneur pour ta lignée."];}
+function avenge(){const n=G.nemesis;G.nemesis=null;addHonor(6);return[`⚖️ ${n.n} est vaincu. ${n.victims.join(" et ")} ${n.victims.length>1?"sont vengés":"est vengé·e"}.`,"🏅 +6 honneur pour ta lignée."];}
 
 /* ---------- Mort et héritage ---------- */
 function endLineage(end,h){
@@ -3146,7 +3177,7 @@ async function succession(h,o){
   heir.kind="hero";G.heroId=heir.id;heir.lvl=Math.max(heir.lvl,Math.floor(h.lvl*(o.retire?.8:.55)),1);heir.xp=0;
   const gearT=passGear(h,heir);
   const talT=passTal(h,heir);
-  G.party=G.party.filter(x=>x!==heir.id&&G.chars[x]&&G.chars[x].kind!=="elder");for(const cp of comps())mem(cp,`Jure de veiller sur ${heir.name}, comme sur ${h.name} avant ${h.g==="f"?"elle":"lui"}.`);G.married=false;G.partner=null;G.family.gen++;G.loc="village";
+  G.party=G.party.filter(x=>x!==heir.id&&G.chars[x]&&G.chars[x].kind!=="elder");for(const cp of comps())mem(cp,`Jure de veiller sur ${heir.name}, comme sur ${h.name} avant ${h.g==="f"?"elle":"lui"}.`);G.married=false;G.partner=null;if(G.rival&&G.rival.allied){G.rival.allied=false;G.rival.tete=0;rivAn();news("Les Corbeval réclament leur part de l’héritage. L’alliance n’aura duré qu’une génération.");}G.family.gen++;G.loc="village";
   for(const ch of Object.values(G.chars))if(ch.cls)ch.hp=charStats(ch).hp;
   save();renderAll();
   const nem=G.nemesis,lines=[];
@@ -3277,7 +3308,7 @@ async function descente(){
   }finally{RUN=null;}
   save();renderAll();await announceSkills();checkProgress();
 }
-function drinkWorst(){if(G.potions<=0)return;const c=partyChars().sort((a,b)=>a.hp/charStats(a).hp-b.hp/charStats(b).hp)[0],m=charStats(c).hp;G.potions--;c.hp=Math.min(m,c.hp+Math.round(m*(bld("temple")>=2?.7:.5)));sfx("heal");save();renderAll();toast(`🧪 ${c.name} boit une potion.`);}
+function drinkWorst(){if(G.potions<=0)return;const c=partyChars().sort((a,b)=>a.hp/charStats(a).hp-b.hp/charStats(b).hp)[0],m=charStats(c).hp;G.potions--;c.hp=Math.min(m,c.hp+Math.round(m*POT()));sfx("heal");save();renderAll();toast(`🧪 ${c.name} boit une potion.`);}
 function puitsRecord(f){if(f<=puitsBest())return;CHR.puits={best:f,by:`${hero().name} ${G.family.name}`};saveChr();RUN.rec=true;}
 async function halte(f){
   const v=await modal(`<h3>🔥 Une halte</h3><p>Une corniche sèche, un feu qui brûle sans bois. Quelqu’un est passé par ici, il y a longtemps.</p>`,[{l:"🔥 Se reposer<br><small>Rend 40 % des PV</small>",cls:"primary",v:"r"},{l:"🕳️ Fouiller les restes<br><small>De l’or, parfois mieux… ou une mauvaise surprise</small>",v:"s"}],{dismiss:false});
@@ -3529,7 +3560,7 @@ function passGear(h,heir){const out=[],its=gears().filter(x=>x.by===h.id).sort((
   ensureGear();return out;}
 
 /* ---------- La forge ---------- */
-const upCost=i=>({s:Math.round(3*(i.t+1)*(1+(i.up||0)*.7)),g:Math.round((12+14*i.t)*(1+(i.up||0)*.5)*(bld("forge")?.8:1))});
+const upCost=i=>({s:Math.round(3*(i.t+1)*(1+(i.up||0)*.7)),g:Math.round((12+14*i.t)*(1+(i.up||0)*.5)*prixV()*(bld("forge")?.8:1))});
 const reCost=i=>6*(i.t+1),elCost=i=>8*(i.t+1)*(i.t+1);
 function etal(){const key=G.phase==="campagne"?`${G.an}-${campDay()}`:`${G.an}-p`;
   if(!G.etal||G.etal.key!==key){const t=Math.max(0,Math.min(maxTier(),G.ch+(Math.random()<.5?1:0)));G.etal={key,list:[0,1,2].map(n=>{const i=rollGear({t:n?t:Math.min(maxTier(),t),min:n===2?1:0,max:2,luck:.3,seed:1});return{i,p:Math.round((TIERS[i.t].cost*.9+30)*[1,1.7,3.4,7][i.r]*(bld("forge")?.8:1))};})};}
@@ -3538,7 +3569,7 @@ async function forge(){
   ensureGear();let tous=false;
   for(;;){
     const mt=maxTier(),wo0=Object.values(G.chars).filter(c=>["hero","child","comp"].includes(c.kind)&&c.cls&&(c.kind!=="hero"||c.id===G.heroId)).sort((a,b)=>(b.id===G.heroId)-(a.id===G.heroId)||G.party.includes(b.id)-G.party.includes(a.id)),worn=tous?wo0:wo0.filter(c=>c.id===G.heroId||G.party.includes(c.id));
-    const v=await modal(`<h3>⚒️ La forge de Hilda</h3><p class="pc">🪙 <b>${G.gold}</b> · ⛏️ <b>${G.shards||0}</b> éclats</p>`,
+    const v=await modal(`<h3>⚒️ La forge de Hilda</h3><p class="pc">🪙 <b>${G.gold}</b>${prixTag()} · ⛏️ <b>${G.shards||0}</b> éclats</p>`,
       [{l:`🛒 L’étal du jour<br><small>Trois pièces, renouvelées chaque matin</small>`,cls:"primary",v:"shop"},
        ...worn.flatMap(c=>["w","a"].map(s=>{const i=gearOf(c,s);const up=i.up<UPMAX&&G.gold>=upCost(i).g&&(G.shards||0)>=upCost(i).s,el=i.t<mt&&G.gold>=fcost(TIERS[i.t+1])&&(G.shards||0)>=elCost(i);return{l:`<span class="grow1">${gearIcon(i,38)}<span class="eqt"><span class="nm" style="color:${RARC[i.r]}">${esc(gearName(i))}</span><span class="tl muted">${esc(c.name)} · ${gearKind(i)}</span></span>${el?'<span class="gain up">⬆️</span>':up?'<span class="gain up">🔨</span>':""}</span>`,cls:"pick",v:i.id};})),
        ...(worn.length<wo0.length?[{l:"👪 Le reste de la famille",v:"tous"}]:[]),{l:`🎒 Ouvrir le sac (${inBag().length})`,v:"bag"},{l:"Partir",v:null}],{dismiss:false});
@@ -3605,7 +3636,7 @@ const METEO={
   givre:{ic:"❄️",n:"Verglas",d:"les ennemis glissent parfois, mais frappent 8 % plus fort"}};
 function rollMeteo(){return Array.from({length:CAMPAGNE},(_,i)=>{const d=i+1,w=d<=ETE_J?{clair:45,canicule:20,orage:15,pluie:12,brume:8}:d<=6?{clair:24,pluie:28,brume:26,orage:14,givre:8}:{clair:18,brume:22,pluie:15,givre:45};let r=Math.random()*Object.values(w).reduce((a,b)=>a+b,0);for(const k in w)if((r-=w[k])<0)return k;return"clair";});}
 /* Chaque année a son almanach : le temps qu’il fera, la nuit de pleine lune, les primes. */
-function ensureYear(){if(!G||!hero()||DAILY)return;mig5();if(!G.br){brNew();delete G.beni;}if(!G.feux){G.feux=feuxAn();G.feuPris=G.feux.filter(d=>d<campDay()).length;}if(G.almAn===G.an&&G.meteo)return;G.almAn=G.an;G.meteo=rollMeteo();G.lune=ri(3,CAMPAGNE-1);G.feux=feuxAn();G.feuPris=0;brNew();delete G.beni;G.buff=null;G.pistes=null;G.primes=rollPrimes();}
+function ensureYear(){if(!G||!hero()||DAILY)return;mig5();if(!G.br){brNew();delete G.beni;}if(!G.feux){G.feux=feuxAn();G.feuPris=G.feux.filter(d=>d<campDay()).length;}if(G.almAn===G.an&&G.meteo)return;G.almAn=G.an;G.meteo=rollMeteo();G.lune=ri(3,CAMPAGNE-1);G.feux=feuxAn();G.feuPris=0;brNew();delete G.beni;G.buff=null;G.pistes=null;G.primes=rollPrimes();G.potions=Math.max(G.potions,potMax());rivAn();}
 const metOf=d=>(G.meteo&&G.meteo[Math.max(0,Math.min(CAMPAGNE,d)-1)])||"clair";
 const metFight=()=>DAILY?DAILY.met:RUN||!G||G.phase!=="campagne"||(LOCS[G.loc]||{}).safe?null:metOf(campDay());
 const fullMoon=()=>G.phase==="campagne"&&G.lune===campDay();
@@ -3630,13 +3661,13 @@ function marcheJour(a,b,i,n){return new Promise(res=>{
 const ELITES={enrage:{n:"enragé",f:"enragée",atk:1.25,d:"frappe bien plus fort"},vampire:{n:"vampirique",f:"vampirique",vamp:.35,d:"se soigne en blessant"},epineux:{n:"épineux",f:"épineuse",th:.2,d:"renvoie une partie des coups"},colosse:{n:"colossal",f:"colossale",hp:1.5,d:"très résistant"},vif:{n:"fulgurant",f:"fulgurante",x:1,d:"frappe une fois de plus"}};
 const EN_F=["araignee","salamandre","sirene","sorciere"];
 const PISTE={
-  trace:{ic:"🐾",w:36},taniere:{ic:"💀",w:15},cache:{ic:"🧰",w:12},rencontre:{ic:"❓",w:16},filon:{ic:"⛏️",w:12},autel:{ic:"⛩️",w:4},nid:{ic:"🥚",w:8},marchand:{ic:"🛒",w:6}};
+  trace:{ic:"🐾",w:36},taniere:{ic:"💀",w:15},cache:{ic:"🧰",w:12},rencontre:{ic:"❓",w:16},filon:{ic:"⛏️",w:12},autel:{ic:"⛩️",w:4},nid:{ic:"🥚",w:4},marchand:{ic:"🛒",w:6}};
 const artEn=t=>{const n=EN[t].n.toLowerCase();return (/^[aeiouyéh]/.test(n)?"d’":"de ")+n;};
 function mkPiste(k,loc,ban){const L=LOCS[loc],tpl=pick(L.en.filter(t=>!ban.includes(t)).length?L.en.filter(t=>!ban.includes(t)):L.en);
   if(k==="trace")return{k,tpl,n:Math.max(1,Math.min(partyChars().length+1,ri(L.size[0],L.size[1])))};
   if(k==="taniere")return{k,tpl,el:pick(Object.keys(ELITES))};return{k};}
 function pistes(){const loc=G.loc,key=`${G.an}-${G.day}-${loc}`;if(G.pistes&&G.pistes.key===key)return G.pistes;
-  const list=[mkPiste("trace",loc,[])],h=hero();const ok=Object.keys(PISTE).filter(k=>(k!=="taniere"||h.lvl>=5)&&(k!=="autel"||placeOpen("braises"))&&(k!=="filon"||placeOpen("forge"))&&(k!=="nid"||placeOpen("betes"))&&(k!=="nid"||(G.eggs||[]).length<3));
+  const list=[mkPiste("trace",loc,[])],h=hero();const ok=Object.keys(PISTE).filter(k=>(k!=="taniere"||h.lvl>=5)&&(k!=="autel"||placeOpen("braises"))&&(k!=="filon"||placeOpen("forge"))&&(k!=="nid"||placeOpen("betes"))&&(k!=="nid"||!(G.eggs||[]).length));
   while(list.length<3){const pool=ok.filter(k=>k==="trace"?list.filter(x=>x.k==="trace").length<2:!list.some(x=>x.k===k));let r=Math.random()*pool.reduce((s,k)=>s+PISTE[k].w,0),k=pool[0];for(const q of pool)if((r-=PISTE[q].w)<0){k=q;break;}list.push(mkPiste(k,loc,list.map(x=>x.tpl)));}
   if(!G.nid1&&placeOpen("betes")&&!list.some(x=>x.k==="nid"))list[1]={k:"nid"};
   /* Une prime en cours ? Sa piste est toujours là. */
@@ -3685,7 +3716,7 @@ async function doPiste(c,k){const L=LOCS[k],H=hero(),lv=Math.min(H.lvl,L.lv[1]+2
     await story("⛏️ Le filon",[`Tu détaches ${s} éclats de brume figée. Hilda sait en faire des merveilles.`]);return"ok";}
   if(c.k==="autel"){G.br=G.br||[];await brPick(G.br,{min:2,txt:"Un animal est gravé dans la pierre. Sous sa patte, quelque chose brûle encore."});return"ok";}
   if(c.k==="marchand"){const M=[0,1,2].map(n=>{const i=rollGear({min:n?1:0,max:2,luck:.5,seed:1});return{i,p:Math.round((TIERS[i.t].cost*.7+25)*[1,1.6,3.2][i.r])};});
-    for(;;){const v=await modal(`<h3>🛒 Le colporteur</h3><p class="dlg">« Tombé du chariot, ramassé dans la boue, garanti sans malédiction. Enfin, presque. »</p><p class="pc">🪙 <b>${G.gold}</b></p>`,[...M.map((o,n)=>{const b=o.sold?null:bestFor(o.i);return{l:o.sold?"Vendu":`<span class="grow1">${gearIcon(o.i,42)}<span class="eqt">${gearBody(o.i)}<span class="tl"><b>${o.p} 🪙</b>${b?` · mieux pour ${esc(b.name)}`:""}</span></span>${b?gainTag(gearGain(o.i,b)):""}</span>`,cls:"pick",v:n,dis:!!o.sold||G.gold<o.p};}),{l:`🧪 Une potion · ${potionPrice()} 🪙`,v:"p",dis:G.gold<potionPrice()},{l:"Le saluer",v:null}],{dismiss:false});
+    for(;;){const v=await modal(`<h3>🛒 Le colporteur</h3><p class="dlg">« Tombé du chariot, ramassé dans la boue, garanti sans malédiction. Enfin, presque. »</p><p class="pc">🪙 <b>${G.gold}</b></p>`,[...M.map((o,n)=>{const b=o.sold?null:bestFor(o.i);return{l:o.sold?"Vendu":`<span class="grow1">${gearIcon(o.i,42)}<span class="eqt">${gearBody(o.i)}<span class="tl"><b>${o.p} 🪙</b>${b?` · mieux pour ${esc(b.name)}`:""}</span></span>${b?gainTag(gearGain(o.i,b)):""}</span>`,cls:"pick",v:n,dis:!!o.sold||G.gold<o.p};}),...(G.potions<potMax()?[{l:`🧪 Une potion · ${potionPrice()} 🪙`,v:"p",dis:G.gold<potionPrice()}]:[]),{l:"Le saluer",v:null}],{dismiss:false});
       if(v===null)return"ok";if(v==="p"){G.gold-=potionPrice();G.potions++;save();renderAll();continue;}const o=M[v];G.gold-=o.p;o.sold=1;giveGear(o.i);save();renderAll();sfx("gold");await lootCard(o.i);}}
   return"ok";
 }
@@ -3732,12 +3763,12 @@ const primeTxt=p=>p.k==="kill"?`Abattre ${p.n} × ${EN[p.tpl].n.toLowerCase()}, 
 async function primesPage(){
   for(;;){ensureYear();const L=G.primes||[],on=L.filter(p=>p.st==="on").length,lib=on+L.filter(p=>p.st==="done"||p.st==="lost").length;
     const v=await modal(`<h3>📌 Le tableau des primes</h3><p class="muted">Trois primes par campagne, deux au plus à la fois. La récompense est versée sur place, dès que le travail est fait. Les délais comptent en jours de campagne.</p>`,
-      [...L.map(p=>({l:`<span class="grow1">${gearIcon(p.g,44)}<span class="eqt"><span class="nm">${primeTxt(p)}</span><span class="tl ${p.st==="lost"?"neg":"muted"}">${p.st==="done"?"✔ Accomplie":p.st==="lost"?"Délai dépassé":`Avant la fin du jour ${p.d}${p.st==="on"?` · en cours (${p.c} / ${p.n})`:""}`}</span><span class="tl"><b style="color:${RARC[p.g.r]}">${esc(gearName(p.g))}</b> · ${statTxt(p.g)}<br>${fxTxt(itemFx(p.g))}<br>+${p.s} ⛏️ · +${p.or} 🪙</span></span></span>`,cls:"pick"+(p.st==="on"?" onp":""),v:p.id,dis:p.st!=="open"||on>=2||(G.phase==="campagne"&&campDay()>p.d)})),{l:"Fermer",v:null}],{dismiss:false});
+      [...L.map(p=>({l:`<span class="grow1">${gearIcon(p.g,44)}<span class="eqt"><span class="nm">${primeTxt(p)}</span><span class="tl ${p.st==="lost"?"neg":"muted"}">${p.st==="done"?"✔ Accomplie":p.st==="lost"?"Délai dépassé":p.st==="pris"?"Prise par les Corbeval":`Avant la fin du jour ${p.d}${p.st==="on"?` · en cours (${p.c} / ${p.n})`:""}`}</span><span class="tl"><b style="color:${RARC[p.g.r]}">${esc(gearName(p.g))}</b> · ${statTxt(p.g)}<br>${fxTxt(itemFx(p.g))}<br>+${p.s} ⛏️ · +${p.or} 🪙</span></span></span>`,cls:"pick"+(p.st==="on"?" onp":""),v:p.id,dis:p.st!=="open"||on>=2||(G.phase==="campagne"&&campDay()>p.d)})),{l:"Fermer",v:null}],{dismiss:false});
     if(!v)return;const p=L.find(x=>x.id===v);p.st="on";sfx("equip");save();renderAll();toast("📌 Prime acceptée. Le délai est marqué sur l’almanach.");}
 }
 function primeWin(en,ctx){const out=[];for(const p of G.primes||[]){if(p.st!=="on"||p.loc!==G.loc||campDay()>p.d)continue;
     const before=p.c;if(p.k==="kill")p.c+=en.filter(e=>e.tpl===p.tpl).length;else if(p.k==="elite"&&ctx.elite)p.c++;else if(p.k==="nuit"&&ctx.nuit)p.c++;if(p.c===before)continue;
-    if(p.c>=p.n){p.st="done";G.gold+=p.or;G.shards+=p.s;CHR.stat=CHR.stat||{};CHR.stat.primes=(CHR.stat.primes||0)+1;saveChr();out.push({t:`📌 Prime accomplie : +${p.or} 🪙, +${p.s} ⛏️, et la récompense promise.`,g:{...p.g,id:rid(),kp:1}});}else out.push({t:`📌 Prime : ${Math.min(p.c,p.n)} / ${p.n}.`});}
+    if(p.c>=p.n){p.st="done";addHonor(2);G.gold+=p.or;G.shards+=p.s;CHR.stat=CHR.stat||{};CHR.stat.primes=(CHR.stat.primes||0)+1;saveChr();out.push({t:`📌 Prime accomplie : +${p.or} 🪙, +${p.s} ⛏️, et la récompense promise.`,g:{...p.g,id:rid(),kp:1}});}else out.push({t:`📌 Prime : ${Math.min(p.c,p.n)} / ${p.n}.`});}
   return out;}
 function primeDay(){for(const p of G.primes||[])if(p.st==="on"&&campDay()>p.d&&p.d<CAMPAGNE){p.st="lost";toast("📌 Une prime vient d’expirer.");}}
 
@@ -3752,6 +3783,7 @@ async function passerAns(n){const gen=G,before=famNow(),lines=[];let y=0,siege=f
     for(const c of Object.values(G.chars)){const r=deathRisk(c);if(r&&Math.random()<r&&!G.pending.includes(c.id))G.pending.push(c.id);}
     lines.push(...ageFamily(1));if(G.expecting){G.expecting=false;const k=birth(false);lines.push(`👶 ${k.name} naît au cœur de l’hiver.`);}
     G.an++;G.day++;if(G.pending.length){y++;break;}}
+  if(y)lines.push(...rivAbsent(y),...petHiver());
   G.mods={};G.nextTry=0;for(const c of Object.values(G.chars)){c.injury=0;if(c.cls)c.hp=charStats(c).hp;}
   G.phase="printemps";G.jours=CAMPAGNE;G.loc="village";save();renderAll();
   if(y)await modal(`<h3>🍃 ${y} an${y>1?"s":""} plus tard</h3><p class="muted">Les saisons défilent. Le village respire, et la famille avec lui.</p>${famRow(before)}<div class="story">${lines.map(t=>`<p>${esc(t)}</p>`).join("")}</div>`,[{l:"Continuer",cls:"primary"}],{dismiss:false,after:ageAnim});
@@ -4026,7 +4058,20 @@ const PETS={
 const PET_C=[{n:"",c:null},{n:"argenté",c:["#e4eaf2","#b8c6d8"]},{n:"doré",c:["#ffce3a","#f0a020"]}];
 const PET_NOMS=["Miette","Tison","Brindille","Pif","Noisette","Grelot","Ronce","Bouton","Lardon","Filou","Mousse","Biscuit","Cendre","Pépin","Gribouille","Truffe","Figue","Cachou","Moustique","Braise"];
 const PET_XP=[0,12,40,100],PET_ST=["Petit","Jeune","Adulte","Ancien"];
+/* Un familier t’accompagne ; trois autres vivent à la maison et s’y rendent utiles. Le reste loge chez le vieux Cade. */
+const PJOB={rat:"fouille",loup:"fouille",araignee:"fouille",golem:"fouille",ours:"joue",sanglier:"joue",crabe:"joue",dragon:"joue",follet:"cueille",spectre:"cueille",serpent:"cueille",salamandre:"cueille"};
+const PJ={fouille:["⛏️","rapporte des éclats chaque hiver"],joue:["🎓","fait progresser les enfants chaque hiver"],cueille:["🧪","une potion de plus dans la besace"]};
+const PANIERS=3;
 const pets=()=>G.pets||(G.pets=[]);
+const maison=()=>!G||DAILY?[]:(G.pets||[]).filter(p=>p.id!==G.petId&&!p.cade);
+const chezCade=()=>(G.pets||[]).filter(p=>p.id!==G.petId&&p.cade);
+function petHiver(){if(!G||DAILY||!(G.pets||[]).length)return[];const o=[];for(const p of maison()){const s=petStage(p),j=PJOB[p.k];
+    if(j==="fouille"){const n=3+3*s+G.ch;G.shards=(G.shards||0)+n;o.push(`${p.n} a déniché ${n} ⛏️`);}
+    else if(j==="joue"){const k=kids().filter(k=>k.cls).sort((a,b)=>a.lvl-b.lvl)[0];if(k){gainXp(k,xpNeed(k.lvl)*(.12+.06*s));o.push(`${p.n} a fait progresser ${k.name}`);}}
+    p.xp=(p.xp||0)+8;}
+  const a=petOn();if(a)a.xp=(a.xp||0)+5;return o.length?[`🐾 À la maison : ${o.join(", ")}.`]:[];}
+/* Trop de familiers d’une ancienne partie : les plus grands restent, les autres vont chez Cade. Personne n’est perdu. */
+function petRange(){const l=maison().sort((a,b)=>(b.xp||0)-(a.xp||0)||b.c-a.c),v=[];for(const p of l){const j=PJOB[p.k];if(v.length<PANIERS&&!v.some(q=>PJOB[q.k]===j))v.push(p);}for(const p of l)if(v.length<PANIERS&&!v.includes(p))v.push(p);for(const p of l)if(!v.includes(p))p.cade=1;}
 const petStage=p=>{let s=0;while(s<3&&(p.xp||0)>=PET_XP[s+1])s++;return s;};
 const petOn=()=>pets().find(p=>p.id===G.petId)||null;
 const petNow=()=>DAILY||!G||!hero()||!G.pets?null:petOn();
@@ -4050,7 +4095,7 @@ function petAct(S){const p=S.pet,h=S.allies.find(a=>a.hero)||S.allies[0];if(!p||
 const EGG_C=["#cfe0d8","#e8d0b0","#c8c4e8","#e8c4c4","#c4d8e8"];
 const eggSvg=(s,crack=0,size=90)=>`<svg class="eggs" viewBox="0 0 100 120" width="${size}" height="${size*1.2}" aria-hidden="true"><ellipse cx="50" cy="112" rx="30" ry="6" fill="#000" opacity=".2"/><path d="M50 8 C72 8 88 48 88 72 C88 96 71 110 50 110 C29 110 12 96 12 72 C12 48 28 8 50 8 Z" fill="${EGG_C[s%5]}" stroke="#2a2230" stroke-width="3.4"/><path d="M36 26 C28 38 24 52 23 62" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".65"/>${[[34,80,7],[62,48,6],[70,82,8],[48,94,5],[44,60,4]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${sh(EGG_C[s%5],-.22)}"/>`).join("")}${crack>0?`<path d="M20 58 L34 66 L42 54 L54 68 ${crack>1?"L64 54 L74 66 L84 56":""}" fill="none" stroke="#2a2230" stroke-width="3.4" stroke-linejoin="round"/>`:""}${crack>1?'<path d="M50 68 L46 82 L58 90" fill="none" stroke="#2a2230" stroke-width="3"/>':""}</svg>`;
 function newEgg(o={}){const r=Math.random(),ks=Object.keys(PETS).filter(k=>!PETS[k].rare),mine=pets().map(p=>p.k),al=CHR.pets||{},fresh=ks.filter(k=>!mine.includes(k)&&!al[k+0]);
-  const k=o.k||(o.boss?r<.18:r<(G.ch>=3?.07:.02))&&!o.k?o.k||"dragon":pick(Math.random()<.6&&fresh.length?fresh:ks),x=Math.random(),lucky=(G.eggPity||0)*.02;
+  const k=o.k||(o.boss?r<.18:r<(G.ch>=3?.07:.02))&&!o.k?o.k||"dragon":pick(Math.random()<.8&&fresh.length?fresh:ks),x=Math.random(),lucky=(G.eggPity||0)*.02;
   const c=o.c!==undefined?o.c:x<.05+lucky*.5?2:x<.2+lucky?1:0;G.eggPity=c?0:(G.eggPity||0)+1;return{k,c,s:ri(0,4),d:ri(3,4)};}
 function giveEgg(o){const l=G.eggs||(G.eggs=[]);if(l.length>=3){G.shards=(G.shards||0)+12;return"🥚 Un œuf de brume, mais la besace en compte déjà trois : sa coquille te rapporte 12 éclats.";}l.push(newEgg(o));save();return`🥚 Un œuf de brume ! ${l.length===1?`Il éclora dans ${jTxt(l[0].d)} de campagne.`:"Il attendra son tour au chaud."}`;}
 const eggDay=n=>{if(G.eggs&&G.eggs.length)G.eggs[0].d-=n;};
@@ -4059,20 +4104,29 @@ async function eclosion(){if(!G||DAILY||!G.eggs||!G.eggs.length||G.eggs[0].d>0||
     $("#hatch").onclick=()=>{if(t>=3)return;t++;sfx(t<3?"block":"legend");const h=$("#hatch");h.innerHTML=eggSvg(e.s,t,120);h.classList.remove("wob");void h.offsetWidth;h.classList.add("wob");if(t===3){flash("#fff");burst(h,EGG_C[e.s],20);setTimeout(()=>{$("#modal").hidden=true;res();},260);}};});
   const used=pets().map(p=>p.n),n0=pick(PET_NOMS.filter(n=>!used.includes(n)).concat(used.length>18?PET_NOMS:[])),P={id:rid(),k:e.k,c:e.c,n:n0,xp:0,an:G.an,by:hero().name};
   CHR.pets=CHR.pets||{};const neuf=!CHR.pets[e.k+e.c];CHR.pets[e.k+e.c]=(CHR.pets[e.k+e.c]||0)+1;saveChr();
+  {const tw=pets().find(q=>q.k===e.k);if(tw){const mieux=e.c>(tw.c||0);if(mieux)tw.c=e.c;const a=petStage(tw);tw.xp=(tw.xp||0)+20;const b=petStage(tw);save();renderAll();
+    await modal(`<div class="lootc r${tw.c===2?3:tw.c?2:1}"><span class="rays"></span><span class="popin">${petImg(tw,104)}</span></div><h3 class="center">${esc(tw.n)} n’est plus seul</h3><p class="center">Un bébé de la même espèce est sorti de la coquille. ${esc(tw.n)} l’a pris sous son aile, et a grandi d’un coup${b>a?` : le voilà ${PET_ST[b].toLowerCase()}`:""}.</p>${mieux?`<p class="center pos">Sa robe est devenue ${["","argentée","dorée"][e.c]}.</p>`:""}${neuf?'<p class="center pos">Nouveau dans l’album</p>':""}`,[{l:"Bienvenue !",cls:"primary"}],{dismiss:false});return 1;}}
   const r=await modal(`<div class="lootc r${e.c===2?3:e.c?2:1}"><span class="rays"></span><span class="popin">${petImg(P,104)}</span></div><h3 class="center">${petKind(P)}${e.c===2?" ✨":""}</h3><p class="center muted">${e.c===2?"Une couleur que même le vieux Cade n’avait jamais vue.":e.c?"Son pelage accroche la lumière. C’est rare.":"Il éternue, te regarde, et décide que tu es sa famille."}${neuf?"<br><b class=\"pos\">Nouveau dans l’album</b>":""}</p><p class="center">Il ${PETS[e.k].d}.</p><label class="center" style="display:block">Comment l’appelles-tu ?<br><input type="text" id="rn" maxlength="14" value="${esc(n0)}" autocomplete="off"></label>`,[{l:"Bienvenue !",cls:"primary",v:1},...(pets().some(q=>q.k===e.k&&q.c===e.c)?[{l:"Le confier au vieux Cade<br><small>+18 éclats · ton familier grandit</small>",v:2}]:[])],{dismiss:false});
   if(r===2){G.shards=(G.shards||0)+18;const t=petGain(12);save();renderAll();toast(t||`Cade l’appelle déjà « ${P.n} ». Tu en as un tout pareil à la maison.`);return r;}
-  const v=($("#rn")&&$("#rn").value||"").trim().slice(0,14);if(v)P.n=v;pets().push(P);if(!petOn()||petStage(petOn())<1&&!petOn().xp)G.petId=P.id;if(pets().length===1)G.petId=P.id;mem(hero(),`Adopte ${P.n}, un ${petKind(P).toLowerCase()}.`);save();renderAll();return r;}
+  const v=($("#rn")&&$("#rn").value||"").trim().slice(0,14);if(v)P.n=v;pets().push(P);if(!petOn()||petStage(petOn())<1&&!petOn().xp)G.petId=P.id;if(pets().length===1)G.petId=P.id;if(maison().length>PANIERS){const z=P.id===G.petId?maison().slice(-1)[0]:P;z.cade=1;save();setTimeout(()=>toast(`🛖 La maison est pleine : ${z.n} s’installe chez le vieux Cade.`),900);}mem(hero(),`Adopte ${P.n}, un ${petKind(P).toLowerCase()}.`);save();renderAll();return r;}
 /* L’expérience vient des combats, des jours passés ensemble et des jeux. */
 function petGain(x){const p=petOn();if(!p||DAILY)return null;const a=petStage(p);p.xp=(p.xp||0)+x;const b=petStage(p);if(b>a){sfx("level");return`🐾 ${p.n} a grandi : ${PET_ST[b].toLowerCase()} ! Il frappe plus fort.`;}return null;}
-async function petPage(){for(;;){const p=petOn(),l=pets(),al=CHR.pets||{},eg=G.eggs||[];const st=p?petStage(p):0,nx=p&&st<3?PET_XP[st+1]:0,did=p&&p.play===G.day+"/"+G.an;
-    const v=await modal(`<h3>🐾 Les familiers</h3>${p?`<div class="petb" id="petb">${petImg(p,[74,96,118,132][st])}</div><h3 class="center" style="margin:4px 0 0">${esc(p.n)}</h3><p class="center muted" style="margin:0">${petKind(p)} · ${PET_ST[st].toLowerCase()} · arrivé en l’an ${p.an}, du temps de ${esc(p.by)}</p><p class="center">En combat, il ${PETS[p.k].d}.</p>${nx?`<div class="bar xp"><i style="width:${(p.xp-PET_XP[st])/(nx-PET_XP[st])*100}%"></i></div><div class="hp-txt center">${p.xp} / ${nx} avant de grandir</div>`:'<p class="hp-txt center">Il a fini de grandir. Il a commencé à ronfler.</p>'}`:`<p class="muted">Aucun familier pour l’instant. Les œufs de brume se cachent dans les tanières, sous les nids abandonnés et chez les grands ennemis.</p>`}
-      ${eg.length?`<div class="card eggc">${eggSvg(eg[0].s,eg[0].d<=1?1:0,38)}<div><b>Un œuf au chaud</b><div class="hp-txt">${eg[0].d>0?`Éclosion dans ${jTxt(eg[0].d)} de campagne`:"Il bouge !"}${eg.length>1?` · ${eg.length-1} autre${eg.length>2?"s":""} en attente`:""}</div></div></div>`:""}
-      <h4 class="sc">Album (${Object.keys(al).length} / ${Object.keys(PETS).length*3})</h4><div class="alb">${Object.keys(PETS).map(k=>`<div>${[0,1,2].map(c=>`<span class="${al[k+c]?"":"no"}">${petImg({k,c},30)}</span>`).join("")}<small>${[0,1,2].some(c=>al[k+c])?PETS[k].n:"???"}</small></div>`).join("")}</div>`,
-      [...(p?[{l:did?"💛 Déjà joué aujourd’hui":`🎾 Jouer avec ${esc(p.n)}`,cls:"primary",v:"j",dis:did},{l:"✏️ Renommer",v:"r"}]:[]),...(l.length>1?[{l:`🔁 Changer de compagnon (${l.length})`,v:"c"}]:[]),{l:"Fermer",v:null}],{dismiss:false,after:x=>{const b=x.querySelector("#petb");if(b)b.onclick=()=>{b.classList.remove("wob");void b.offsetWidth;b.classList.add("wob");flo(b,pick(["💛","💕","✨","💤"]),"s");sfx("heal");};}});
+const petLig=(q,t)=>`<span class="grow1">${petImg(q,44)}<span class="eqt"><span class="nm">${esc(q.n)}</span><span class="tl muted">${petKind(q)} · ${PET_ST[petStage(q)].toLowerCase()}</span><span class="tl">${t}</span></span></span>`;
+async function petPage(){for(;;){const p=petOn(),h=maison(),cd=chezCade(),al=CHR.pets||{},eg=G.eggs||[];const st=p?petStage(p):0,nx=p&&st<3?PET_XP[st+1]:0,did=p&&p.play===G.day+"/"+G.an;
+    const v=await modal(`<h3>🐾 Les familiers</h3>${p?`<div class="petb" id="petb">${petImg(p,[74,96,118,132][st])}</div><h3 class="center" style="margin:4px 0 0">${esc(p.n)}</h3><p class="center muted" style="margin:0">${petKind(p)} · ${PET_ST[st].toLowerCase()} · ${PETS[p.k].d}</p>${nx?`<div class="bar xp"><i style="width:${Math.min(100,(p.xp-PET_XP[st])/(nx-PET_XP[st])*100)}%"></i></div>`:""}<p class="hp-txt center">${st>=2?"💛 Votre lien : une fois par combat, il se jette devant le coup qui te tuerait.":`💛 Adulte, il te protégera d’un coup mortel par combat.`}</p>`:`<p class="muted">Aucun familier pour l’instant. Les œufs de brume se cachent dans les nids abandonnés et chez les grands ennemis.</p>`}
+      ${eg.length?`<div class="card eggc">${eggSvg(eg[0].s,eg[0].d<=1?1:0,38)}<div><b>Un œuf au chaud</b><div class="hp-txt">${eg[0].d>0?`Éclosion dans ${jTxt(eg[0].d)} de campagne`:"Il bouge !"}</div></div></div>`:""}
+      <details class="pli" data-cc="album"${FOP.has("album")?" open":""}><summary>📖 Album (${Object.keys(al).length} / ${Object.keys(PETS).length*3})</summary><div class="alb">${Object.keys(PETS).map(k=>`<div>${[0,1,2].map(c=>`<span class="${al[k+c]?"":"no"}">${petImg({k,c},30)}</span>`).join("")}<small>${[0,1,2].some(c=>al[k+c])?PETS[k].n:"???"}</small></div>`).join("")}</div></details>${h.length?'<h4 class="sc">À la maison</h4>':""}`,
+      [...h.map(q=>({l:petLig(q,PJ[PJOB[q.k]].join(" ")),cls:"pick",v:q.id})),...(p?[{l:did?"💛 Déjà joué aujourd’hui":`🎾 Jouer avec ${esc(p.n)}`,cls:"primary",v:"j",dis:did},{l:"✏️ Renommer",v:"r"}]:[]),...(cd.length?[{l:`🛖 Chez le vieux Cade (${cd.length})`,v:"cd"}]:[]),{l:"Fermer",v:null}],{dismiss:false,after:x=>{const b=x.querySelector("#petb");if(b)b.onclick=()=>{b.classList.remove("wob");void b.offsetWidth;b.classList.add("wob");flo(b,pick(["💛","💕","✨","💤"]),"s");sfx("heal");};}});
     if(!v)return;
-    if(v==="j"){p.play=G.day+"/"+G.an;const t=petGain(3);save();renderAll();await modal(`<div class="petb">${petImg(p,110,"jump")}</div><p class="center">${esc(pick([`${p.n} rapporte le bâton. Puis un autre bâton. Puis une clôture.`,`${p.n} s’endort au milieu du jeu, d’un seul coup.`,`${p.n} a gagné. Personne ne sait à quoi.`,`${p.n} te mordille la main, puis s’excuse longuement.`,`${p.n} tourne trois fois sur lui-même et s’assoit sur ta carte.`]))}</p>${t?`<p class="center pos">${esc(t)}</p>`:""}`,[{l:"Continuer",cls:"primary"}],{dismiss:false});}
-    if(v==="r"){const n=await askName(p.n,"Renommer le familier");if(n){p.n=n.slice(0,14);save();}}
-    if(v==="c"){const id=await modal(`<h3>Qui t’accompagne ?</h3><p class="muted">Les autres restent au village et gardent la maison.</p>`,[...l.map(q=>({l:`<span class="grow1">${petImg(q,44)}<span class="eqt"><span class="nm">${esc(q.n)}</span><span class="tl muted">${petKind(q)} · ${PET_ST[petStage(q)].toLowerCase()}</span><span class="tl">${PETS[q.k].d.replace(/^./,x=>x.toUpperCase())}</span></span></span>`,cls:"pick"+(q===p?" onp":""),v:q.id,dis:q===p})),{l:"Annuler",v:null}],{dismiss:false});if(id){G.petId=id;save();renderAll();}}
+    if(v==="j"){p.play=G.day+"/"+G.an;const t=petGain(3);save();renderAll();await modal(`<div class="petb">${petImg(p,110,"jump")}</div><p class="center">${esc(pick([`${p.n} rapporte le bâton. Puis un autre bâton. Puis une clôture.`,`${p.n} s’endort au milieu du jeu, d’un seul coup.`,`${p.n} a gagné. Personne ne sait à quoi.`,`${p.n} te mordille la main, puis s’excuse longuement.`,`${p.n} tourne trois fois sur lui-même et s’assoit sur ta carte.`]))}</p>${t?`<p class="center pos">${esc(t)}</p>`:""}`,[{l:"Continuer",cls:"primary"}],{dismiss:false});continue;}
+    if(v==="r"){const n=await askName(p.n,"Renommer le familier");if(n){p.n=n.slice(0,14);save();}continue;}
+    let q=pets().find(x=>x.id===v);
+    if(v==="cd"){const id=await modal(`<h3>🛖 Chez le vieux Cade</h3><p class="muted">Il les gâte trop. Ils reviennent quand tu veux.</p>`,[...cd.map(x=>({l:petLig(x,PJ[PJOB[x.k]].join(" ")),cls:"pick",v:x.id})),{l:"Retour",v:null}],{dismiss:false});q=pets().find(x=>x.id===id);if(!q)continue;}
+    const w=await modal(`<div class="petb">${petImg(q,96)}</div><h3 class="center">${esc(q.n)}</h3><p class="center muted">Au combat, ${PETS[q.k].d}. À la maison, ${PJ[PJOB[q.k]][1]}.</p>`,[{l:"Partir avec lui",cls:"primary",v:"on"},q.cade?{l:"Le ramener à la maison",v:"in"}:{l:"Le confier au vieux Cade",v:"out"},{l:"Retour",v:null}],{dismiss:false});
+    if(w==="on"){const o=petOn();if(o&&q.cade&&maison().length>=PANIERS)o.cade=1;q.cade=0;G.petId=q.id;}
+    if(w==="out")q.cade=1;
+    if(w==="in"){if(maison().length>=PANIERS){const id=await modal("<h3>Qui prend sa place chez Cade ?</h3>",[...maison().map(x=>({l:petLig(x,PJ[PJOB[x.k]].join(" ")),cls:"pick",v:x.id})),{l:"Annuler",v:null}],{dismiss:false});const z=pets().find(x=>x.id===id);if(!z)continue;z.cade=1;}q.cade=0;}
+    save();renderAll();
 }}
 /* =====================================================================
    LA COUR DE LA BRUME : des ennemis qui ont un nom, un rang et une mémoire.
@@ -4132,7 +4186,7 @@ function lordFate(id){const l=lordOf(id);if(!l)return null;const h=hero(),out=[]
   if(esc_){const c=CICA[h.cls]||CICA.guerrier,nm=lordName(l);l.esc++;l.ep=l.esc>1?"Deux-Fois-Mort":c[0];l.cic=c[1];l.f=Math.min(9,l.f+1);if(l.tr.length<3){const n=shuf(Object.keys(LTR)).find(k=>!l.tr.includes(k));if(n)l.tr.push(n);}
     const z=courZones().filter(k=>k!==l.loc);if(z.length)l.loc=pick(z);courSay(`${hero().name} a vaincu ${nm}, qui s’est échappé. On l’appelle désormais ${l.ep}.`);return{l,esc:1,nm,out};}
   G.cour.l=lords().filter(x=>x!==l);CHR.stat=CHR.stat||{};CHR.stat.lords=(CHR.stat.lords||0)+1;if(l.rk===2)CHR.stat.sire=(CHR.stat.sire||0)+1;saveChr();
-  addHonor([3,5,12][l.rk]);out.push(`🏅 ${RKN[l.rk]} abattu : +${[3,5,12][l.rk]} honneur.`);if(l.k.length&&!(G.nemesis&&G.nemesis.cour===l.id))out.push(`⚖️ ${l.k.join(" et ")} ${l.k.length>1?"sont vengés":"est vengé·e"}.`);if(l.rk>0)deed(`${lordName(l)}, ${RKN[l.rk].toLowerCase()}, abattu`);
+  addHonor([2,4,8][l.rk]);out.push(`🏅 ${RKN[l.rk]} abattu : +${[2,4,8][l.rk]} honneur.`);if(l.k.length&&!(G.nemesis&&G.nemesis.cour===l.id))out.push(`⚖️ ${l.k.join(" et ")} ${l.k.length>1?"sont vengés":"est vengé·e"}.`);if(l.rk>0)deed(`${lordName(l)}, ${RKN[l.rk].toLowerCase()}, abattu`);
   if(l.rk===2){G.cour.calme=G.an+1;out.push("♛ Sans son sire, la Cour se déchire : ils ne marcheront pas sur Valbrume avant longtemps.");if(G.nuitAn)G.nuitAn=Math.max(G.nuitAn,G.an+3);}
   courSay(`${hero().name} a abattu ${lordName(l)}.`);news(`${lordName(l)} est mort de la main ${deN(hero().name)}.`);return{l,out};}
 async function lordEnd(F){if(!F)return;const l=F.l;if(F.esc)await modal(`<div class="lordh rk${l.rk}"><span class="lg fui">${lordImg(l,96)}</span><div><small>Il respire encore</small><h3>${esc(F.nm)}</h3></div></div><p>Tu te retournes un instant. Quand tu regardes de nouveau, il n’y a plus que du sang sur les pierres.</p><p class="dlg">« On se reverra. Je t’apporterai quelque chose. »</p><p class="muted">La Cour l’appelle désormais <b>${esc(lordName(l))}</b>. Il sera plus fort. Il se souviendra ${l.cic?`de ${esc(l.cic).replace(/^le /,"ce ").replace(/^la /,"cette ").replace(/^l’/,"cet ")}`:"de toi"}.</p>`.replace("de ce ","du ").replace("de cette ","de la ").replace("de cet ","de l’"),[{l:"Qu’il vienne",cls:"primary"}],{dismiss:false});}
@@ -4323,7 +4377,7 @@ function markVer(){CHR.ver=VERSION;saveChr();}
 async function nouveautes(){
   const v0=CHR.ver;
   await modal(`${hasArt("l_titre")?`<div class="mban" style="background-image:url(${au("l_titre")});height:190px"></div>`:""}<h3>🎨 ${VERSION_N}</h3><p class="muted">Mise à jour ${VERSION}. Ta partie continue là où tu l’avais laissée.</p>
-    ${[["🖼️","Tout est peint","Lieux, monstres, boss, portraits : plus de trois cents tableaux. Ta famille vieillit à l’image, et ton équipement se voit au combat."],...(v0?[["⚔️","De vrais combats","Les ennemis suivent ta puissance réelle. L’équipement t’avantage toujours, il n’écrase plus. Trois niveaux de difficulté : Journal, puis Réglages."],["🔥","Moins de braises, plus fortes","Deux soirs par campagne, marqués sur l’almanach."+(G.sang5?` Le sang n’en garde que trois : ${G.sang5>1?"les autres sont devenues":"une autre est devenue"} des éclats.`:"")],["🩹","Trois cicatrices","Une défaite en laisse une, un boss deux. La troisième tue. Passe le flambeau avant : ton héritier commence bien plus fort, et une braise entre dans le sang."],["🍃","Plus léger","Huit jours par campagne, une route par jour, un village en six portes, des écrans raccourcis."]]:[])].map(([i,t,d])=>`<div class="card nv"><span class="pic">${i}</span><div><b>${t}</b><div class="tl muted">${d}</div></div></div>`).join("")}
+    ${[["🖼️","Tout est peint","Lieux, monstres, portraits. Ta famille vieillit, et ton équipement se voit au combat."],...(v0?[["⚔️","De vrais combats","Les ennemis suivent ta vraie puissance. Difficulté au choix dans Journal, puis Réglages."],["🔥","Moins de braises, plus fortes","Deux soirs par campagne, marqués sur l’almanach."+(G.sang5?` Le sang n’en garde que trois : ${G.sang5>1?"les autres sont devenues":"une autre est devenue"} des éclats.`:"")],["🩹","Trois cicatrices","Une par défaite, deux face à un boss. La troisième tue : passe le flambeau avant, ton héritier sera plus fort."],["🏅","Les Corbeval se réveillent","La famille qui gagne le plus d’honneur dans l’année paie 20 % moins cher au village. L’autre, 20 % de plus."],["🧪","Une besace, pas un stock","Trois potions, plus fortes, remplies chaque printemps et à l’auberge."+(G.pot5?` Tes ${G.pot5.n} potions en trop t’ont rapporté ${G.pot5.g} 🪙.`:"")],["🐾","Une maisonnée","Un familier te suit et te protège, trois autres aident à la maison."+(G.cade5?" Les autres logent chez le vieux Cade.":"")],["🍃","Plus léger","Campagnes de huit jours, village en six portes, écrans raccourcis."]]:[])].map(([i,t,d])=>`<div class="card nv"><span class="pic">${i}</span><div><b>${t}</b><div class="tl muted">${d}</div></div></div>`).join("")}
     <p class="hp-txt">Les images se rangent peu à peu dans ton téléphone. Laisse le jeu ouvert une minute avec du réseau pour pouvoir ensuite jouer hors ligne.</p>`,[{l:"Voir ça",cls:"primary"}],{dismiss:false});
   if(!v0||v0==="4.0"){markVer();return;}
   await modal(`<div class="courh">${["squelette","loup","sorciere","golem","bandit"].map(k=>`<span class="sil">${img(EN[k]?EN[k].sp:k,null,54)}</span>`).join("")}</div><h3>🕸️ La Cour de la Brume</h3><p class="muted">Et depuis ta dernière visite, la mise à jour 4.0 est aussi passée par là.</p>
@@ -4439,14 +4493,14 @@ async function newGame(){
   const h=newChar($("#hn").value.trim()||"Aldric",cls,"hero");h.age=18;h.traits=[pick(GOOD_TRAITS)];h.hp=charStats(h).hp;G.chars[h.id]=h;G.heroId=h.id;mem(h,"Prend les armes pour défendre Valbrume.");
   if(CHR.lineages.length){const last=CHR.lineages[CHR.lineages.length-1];
     const v=await modal(`<h3>L’héritage des ${esc(last.name)}</h3><p>La lignée ${esc(last.name)} s’est éteinte, mais elle laisse quelque chose derrière elle. Que reçoit ta famille ?</p>`,
-      [{l:"💰 Le coffre familial<br><small>+80 🪙 et 2 potions</small>",v:0},{l:CHR.heirW?`<span class="grow1">${gearIcon({...CHR.heirW,t:1},38)}<span class="eqt">⚔️ L’arme de l’ancêtre<span class="tl" style="font-weight:400">${esc(gearName({...CHR.heirW,t:1}))} : ramenée au rang de fer, elle garde ses pouvoirs et sa mémoire</span></span></span>`:"⚔️ L’arme de l’ancêtre<br><small>Une arme de fer dès le départ</small>",v:1},{l:"🌟 Le sang des anciens<br><small>Un second trait positif</small>",v:2},...(CHR.heirloom&&TAL[CHR.heirloom.k]?[{l:`📿 Le talisman de l’ancêtre<br><small>${talName(CHR.heirloom)} : ${fxTxt(TAL[CHR.heirloom.k].fx,talMul(CHR.heirloom))}</small>`,v:3}]:[])],{dismiss:false});
+      [{l:"💰 Le coffre familial<br><small>+120 🪙</small>",v:0},{l:CHR.heirW?`<span class="grow1">${gearIcon({...CHR.heirW,t:1},38)}<span class="eqt">⚔️ L’arme de l’ancêtre<span class="tl" style="font-weight:400">${esc(gearName({...CHR.heirW,t:1}))} : ramenée au rang de fer, elle garde ses pouvoirs et sa mémoire</span></span></span>`:"⚔️ L’arme de l’ancêtre<br><small>Une arme de fer dès le départ</small>",v:1},{l:"🌟 Le sang des anciens<br><small>Un second trait positif</small>",v:2},...(CHR.heirloom&&TAL[CHR.heirloom.k]?[{l:`📿 Le talisman de l’ancêtre<br><small>${talName(CHR.heirloom)} : ${fxTxt(TAL[CHR.heirloom.k].fx,talMul(CHR.heirloom))}</small>`,v:3}]:[])],{dismiss:false});
     if(v===3){const i={id:rid(),k:CHR.heirloom.k,lv:CHR.heirloom.lv,by:null,own:CHR.heirloom.own.slice()};items().push(i);wear(i,h);mem(h,`Hérite du talisman de la lignée ${last.name}.`);}
-    else if(v===0){G.gold+=80;G.potions+=2;mem(h,`Hérite du coffre de la lignée ${last.name}.`);}
+    else if(v===0){G.gold+=120;mem(h,`Hérite du coffre de la lignée ${last.name}.`);}
     else if(v===1){if(CHR.heirW){const i={...JSON.parse(JSON.stringify(CHR.heirW)),id:rid(),t:1,up:0,by:null};if(WPN[i.b].c!==h.cls)i.b=DEFW[h.cls];ensureGear();G.gear.push(i);equip(i,h);}else h.wT=Math.max(h.wT,1);mem(h,`Hérite de l’arme de la lignée ${last.name}.`);}
     else{const t=pick(GOOD_TRAITS.filter(x=>!h.traits.includes(x)));h.traits.push(t);mem(h,`Porte dans le sang l’héritage de la lignée ${last.name} (${TRAITS[t].n}).`);}
     h.hp=charStats(h).hp;}
   if(CHR.eggH&&PETS[CHR.eggH.k]){const e=CHR.eggH;delete CHR.eggH;saveChr();G.nid1=1;G.eggs=[{k:e.k,c:e.c,s:ri(0,4),d:4}];await story("Dans la paille",[`Au fond du grenier des ${e.f}, sous une vieille couverture mordillée, un œuf encore tiède. À côté, un collier gravé : « ${e.n} ».`,"Il éclora dans quatre jours de campagne."]);}
-  const pal=Math.floor(exploitN()/5);G.gold+=25*pal;G.potions+=pal;markVer();
+  const pal=Math.floor(exploitN()/5);G.gold+=35*pal;markVer();
   save();renderAll();await story(chap(0).t,txt(chap(0).prologue));
   const tale=veillee(ruinVillage());
   if(tale.length)await story("Ce que l’on raconte à la veillée",tale);
@@ -4491,7 +4545,7 @@ $("#family").addEventListener("click",async e=>{
   else if(b.dataset.f==="fire"){const ok=await modal(`<p>Congédier ${esc(c.name)} ? Tu ne le reverras plus.</p>`,[{l:"Congédier",cls:"danger",v:true},{l:"Annuler",v:false}]);if(!ok)return;G.party=G.party.filter(x=>x!==c.id);delete G.chars[c.id];}
   else if(b.dataset.f==="rename"){if(c.id!==G.heroId&&c.kind!=="child")return;const n=await askName(c.name,"Renommer "+c.name);if(!n)return;c.name=n;if(!(c.id===G.heroId&&G.married))c.g=genderOf(n);toast(`Désormais, on l’appelle ${n}.`);}
   else if(b.dataset.f==="retire"){await retire();return;}
-  else if(b.dataset.f==="pot"){const m=charStats(c).hp;if(c.hp>=m||G.potions<=0)return;G.potions--;const v=Math.round(m*(bld("temple")>=2?.7:.5));c.hp=Math.min(m,c.hp+v);toast(`🧪 ${c.name} boit une potion : +${v} PV.`);}
+  else if(b.dataset.f==="pot"){const m=charStats(c).hp;if(c.hp>=m||G.potions<=0)return;G.potions--;const v=Math.round(m*POT());c.hp=Math.min(m,c.hp+v);toast(`🧪 ${c.name} boit une potion : +${v} PV.`);}
   else if(b.dataset.f==="spec"){await chooseSpec(c);}
   else if(b.dataset.f==="cls"){const k=await chooseClass(`La voie de ${c.name}`,vocIntro(c));if(!k)return;c.cls=k;mem(c,`Choisit la voie du ${CLASSES[k].n.toLowerCase()}.`);c.hp=charStats(c).hp;toast(`${c.name} devient ${CLASSES[k].n.toLowerCase()}.`);}
   save();renderAll();renderFamily();await announceSkills();checkProgress();
@@ -4512,8 +4566,8 @@ $("#journal").addEventListener("click",async e=>{
     if(ok){CHR=freshChr();saveChr();renderAll();renderJournal();toast("Les chroniques ont été effacées.");}}
 });
 $("#strip").addEventListener("click",e=>{const b=e.target.closest("[data-pot]");if(!b||traveling)return;const c=G.chars[b.dataset.pot];if(!c)return;const m=charStats(c).hp;
-  if(c.hp>=m)return toast(`${c.name} est en pleine forme.`);if(G.potions<=0)return toast("Plus de potion. Il y en a au village.");
-  G.potions--;const v=Math.round(m*(bld("temple")>=2?.7:.5));c.hp=Math.min(m,c.hp+v);save();renderAll();toast(`🧪 ${c.name} boit une potion : +${v} PV.`);});
+  if(c.hp>=m)return toast(`${c.name} est en pleine forme.`);if(G.potions<=0)return toast("Plus de potion. Une nuit à l’auberge remplit la besace.");
+  G.potions--;const v=Math.round(m*POT());c.hp=Math.min(m,c.hp+v);save();renderAll();toast(`🧪 ${c.name} boit une potion : +${v} PV.`);});
 $("#cb-en").addEventListener("click",e=>{const b=e.target.closest(".en");if(!b||!C)return;const i=+b.dataset.i,en=C.enemies[i];if(en.hp<=0)return;
   if((C.sel===i||C.enemies.filter(x=>x.hp>0).length===1)&&en.tags.length)toast(`${en.n} : ${en.tags.map(t=>tagTxt(t).toLowerCase()).join(" · ")}`);C.sel=i;updCombat();});
 let lpT=null,lpFired=false;

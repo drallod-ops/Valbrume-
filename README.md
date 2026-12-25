@@ -19,7 +19,8 @@ RPG mobile multi-générationnel, en français, jouable dans le navigateur (un f
 - Braises : une carte sur trois, deux soirs par campagne et après les grandes victoires (45 cartes, 7 familles, résonances et alliances) ; à la retraite du héros, l’une d’elles passe dans le sang de la famille.
 - La Cour de la Brume : des ennemis nommés, avec un rang et de la mémoire, qui se déplacent sur la carte, volent les armes et reviennent se venger.
 - La Longue Nuit : tous les trois ou quatre ans, défense du village en temps réel, au doigt.
-- Familiers : œufs à couver, 12 espèces en 3 couleurs, qui grandissent et passent de génération en génération.
+- Familiers : œufs à couver, 12 espèces en 3 couleurs. Un familier accompagne le groupe et protège son maître, trois autres aident à la maison.
+- Les Corbeval, famille rivale : chaque hiver, la première famille de l’année gagne une remise au village, l’autre paie plus cher.
 - Équipement : 10 formes d’armes, 4 armures, 23 propriétés, 18 objets légendaires, forge (renforcer, élever, retremper, baptiser) et mémoire des armes transmises.
 - Campagnes de 8 jours : almanach, météo, trois pistes chaque matin, bivouac chaque soir, chasses de nuit, primes à délai.
 - Défi du jour : une descente tirée de la date, identique pour tous, sans serveur ; résultat à partager.
@@ -54,6 +55,9 @@ Les peintures du dossier `art/` ont été générées pour ce jeu avec un modèl
 - Thème sombre permanent, nouvelle icône.
 - Les images sont gardées dans le téléphone : une mise à jour ne les retélécharge pas.
 - Difficulté refaite : les ennemis suivent la puissance réelle du groupe (équipement, braises, familier, parades). Être bien équipé avantage toujours, sans rendre les combats gagnés d’avance. Trois niveaux au choix.
+- Course annuelle contre les Corbeval : ils gagnent de l’honneur au rythme de la lignée, prennent des primes et défient en duel. Prix du village à −20 % ou +20 % selon le verdict de l’hiver.
+- Potions : une besace de trois fioles, plus fortes, remplie au printemps et à l’auberge. Le surplus d’une ancienne partie est revendu.
+- Familiers : moins d’œufs, pas de doublons (le petit fait grandir l’aîné), un rôle pour ceux qui restent à la maison, les autres chez le vieux Cade.
 - Braises plus rares et plus fortes : deux soirs par campagne, plus les grandes victoires. Trois au plus dans le sang de la famille, transmises à la retraite.
 - Trois cicatrices : une défaite en laisse une (deux face à un boss), la troisième tue. L’héritier d’un héros retraité commence bien plus fort que celui d’un héros tombé.
 - Campagnes de 8 jours, une route par jour.

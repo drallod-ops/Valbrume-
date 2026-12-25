@@ -29,7 +29,7 @@ RPG mobile multi-générationnel, en français, jouable dans le navigateur (un f
 - Difficulté au choix (Douce, Normale, Rude), réglée sur la puissance réelle du groupe.
 - Compagnons uniques qui se lient à la famille, lames à louer à l’auberge.
 - Carnet de souvenirs pour chaque personnage.
-- Chantiers : sept bâtiments à acheter, chacun pour un besoin (la Fosse et ses paris pour l’or, le temple pour les soins, le treuil du Puits pour l’équipement, la ménagerie pour les familiers…), conservés d’une lignée à l’autre.
+- Chantiers : huit bâtiments à acheter, chacun pour un besoin (la Fosse et ses paris pour l’or, le temple pour les soins, le treuil du Puits pour l’équipement, la ménagerie pour les familiers, la banque pour l’or…), conservés d’une lignée à l’autre.
 - Puits des Brumes : un donjon sans fond, une ou deux descentes par an une fois le treuil bâti, hanté par les ancêtres tombés.
 - Talismans qui gagnent en puissance de génération en génération.
 - Arbre généalogique, exploits conservés d’une lignée à l’autre.
@@ -63,6 +63,9 @@ Les peintures du dossier `art/` ont été générées pour ce jeu avec un modèl
 - Campagnes de 8 jours, une route par jour.
 - Moins d’écrans et de texte : victoires en une ligne, équipement résumé, fiches repliables, bouton « Équiper au mieux ».
 - Les lieux et les mécaniques s’ouvrent un par un, au fil des trois premiers chapitres.
+- Chapitre IV étoffé : 11 étapes au lieu de 5, 2 lieux (île aux Cloches, palais sous la mer), 2 boss de plus, 2 ennemis, un navire à payer, 3 choix qui comptent, et un boss final à deux formes. Une partie en cours reprend à la bonne étape.
+- Forge en deux onglets, améliorer et acheter, avec le gain et le prix sur chaque bouton. L’étal indique enfin si une pièce est meilleure que la tienne.
+- L’or sert davantage : une banque qui le protège des défaites et des pillages, et une commande de maître (pièce légendaire, très chère, livrée au printemps).
 - Structure repensée : une page par jour au camp, une Gazette par an, un bâtiment par besoin. Retirés : l’entraînement et les revanches de l’arène, le tableau des primes, les quatre fêtes, les événements aléatoires, le cimetière et les petites corvées quotidiennes.
 - Le marché rejoint le temple, la bibliothèque rejoint la salle d’armes ; l’or dépensé en double est rendu.
 

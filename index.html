@@ -2025,7 +2025,7 @@ let traveling=false;
    Calibrage sur le groupe de référence, qui utilise ses compétences comme le mode automatique. */
 const TIER_W=[[.16,.975],[.46,.91],[.28,.78],[.1,.54]];
 /* Trois réglages : avantage maximal que donnent l’équipement et les braises (b), marge générale (t). */
-const DIF={d:{n:"Douce",t:.05,b:.7,h:"tes progrès t’avantagent beaucoup"},n:{n:"Normale",t:0,b:.36,h:"chaque combat se mérite"},r:{n:"Rude",t:-.09,b:.14,h:"une erreur se paie"}};
+const DIF={d:{n:"Douce",t:.1,b:.8,h:"tes progrès t’avantagent beaucoup"},n:{n:"Normale",t:0,b:.36,h:"chaque combat se mérite"},r:{n:"Rude",t:-.09,b:.14,h:"une erreur se paie"}};
 const dif=()=>DIF[SND.d]||DIF.n;
 /* La main du joueur : ses dernières parades, pour que l’estimation ne le sous-estime plus. */
 const parade=()=>{if(!SND.p||!G||G.auto)return null;const q=CHR.pq||[2,4,4],s=q[0]+q[1]+q[2];return[q[0]/s,q[1]/s];};

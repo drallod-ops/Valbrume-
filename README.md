@@ -15,7 +15,11 @@ RPG mobile multi-générationnel, en français, jouable dans le navigateur (un s
 - Carte et voyages, avec embuscades et événements de route.
 - 4 chapitres dont l’histoire varie selon les Chroniques des lignées précédentes (légendes, âmes errantes, tombes, état du monde, village).
 - 5 classes (guerrier, mage, clerc, rôdeur, gardien), compétences débloquées avec l’expérience, résistances simplifiées.
-- Combat tour par tour : parade à toucher au bon moment, jauge d’élan et coups de maître, mode automatique.
+- Combat tour par tour : intentions des ennemis visibles, garde à briser, parade à toucher au bon moment, jauge d’élan et coups de maître, mode automatique.
+- Braises : une carte sur trois après chaque victoire (45 cartes, 7 familles, résonances et alliances) ; une par an se grave dans le sang de la famille.
+- La Cour de la Brume : des ennemis nommés, avec un rang et de la mémoire, qui se déplacent sur la carte, volent les armes et reviennent se venger.
+- La Longue Nuit : tous les trois ou quatre ans, défense du village en temps réel, au doigt.
+- Familiers : œufs à couver, 12 espèces en 3 couleurs, qui grandissent et passent de génération en génération.
 - Équipement : 10 formes d’armes, 4 armures, 23 propriétés, 18 objets légendaires, forge (renforcer, élever, retremper, baptiser) et mémoire des armes transmises.
 - Campagnes de 12 jours : almanach, météo, trois pistes chaque matin, bivouac chaque soir, chasses de nuit, primes à délai.
 - Défi du jour : une descente tirée de la date, identique pour tous, sans serveur ; résultat à partager.
@@ -35,6 +39,15 @@ RPG mobile multi-générationnel, en français, jouable dans le navigateur (un s
 La partie est enregistrée dans le navigateur (localStorage). Utilisez l’export de sauvegarde pour la transférer d’un appareil à l’autre.
 
 ## Mises à jour
+
+### 4.0 : La Cour de la Brume
+
+- Les Braises remplacent les bénédictions, en campagne, dans le Puits des Brumes et dans le défi du jour.
+- Combat repris : les personnages sont sur le terrain, chaque ennemi annonce son geste et sa cible, garde brisable, gestes propres à chaque créature. Un coup ordinaire ne tue plus quelqu’un en pleine forme ; les combats durent un peu plus longtemps.
+- La Cour : jusqu’à six seigneurs, domaines, rivalités, évasions, vengeance.
+- La Longue Nuit et l’entraînement sur les remparts.
+- Œufs de brume, familiers et album.
+- 11 exploits de plus, équilibrage complet des lieux, des boss, du Puits et du défi.
 
 ### 3.0 : Le fer et la mémoire
 

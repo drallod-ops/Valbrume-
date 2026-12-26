@@ -1,4 +1,4 @@
-<p align="center"><img src="logo.svg" width="160" alt="Logo de La Lignée de Valbrume"></p>
+<p align="center"><img src="icon-512.png" width="160" alt="Icône de La Lignée de Valbrume"></p>
 
 # La Lignée de Valbrume
 

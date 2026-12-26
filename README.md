@@ -15,18 +15,18 @@ RPG mobile multi-générationnel, en français, jouable dans le navigateur (un f
 - Carte et voyages, avec quelques embuscades.
 - 5 chapitres, jusqu’au sacre, dont l’histoire varie selon les Chroniques des lignées précédentes (légendes, âmes errantes, tombes, état du monde, village).
 - 5 classes (guerrier, mage, clerc, rôdeur, gardien), compétences débloquées avec l’expérience, résistances simplifiées.
-- Combat tour par tour : intentions des ennemis visibles, garde à briser, parade à toucher au bon moment, jauge d’élan et coups de maître, mode automatique.
+- Combat tour par tour : intentions des ennemis visibles, garde à briser, gestes à réussir du bout du doigt pour attaquer (un par classe) et pour se défendre (selon l’ennemi), jauge d’élan et coups de maître, mode automatique.
 - Braises : au fond du Puits des Brumes seulement. Une carte sur trois à chaque étage (45 cartes, 7 familles, résonances et alliances) ; elles s’éteignent à la remontée.
 - La Cour de la Brume : des ennemis nommés, avec un rang et de la mémoire, qui se déplacent sur la carte, volent les armes et reviennent se venger.
 - La Longue Nuit : toutes les trois campagnes, défense du village en temps réel, au doigt. Les chances s’affichent dès le printemps ; une défaite laisse un bâtiment en ruine et un seigneur installé sur un lieu.
 - Familiers : œufs à couver, 12 espèces en 3 couleurs. Un familier accompagne le groupe et protège son maître, trois autres travaillent à la ménagerie, une fois bâtie.
 - Les Corbeval, famille rivale : chaque hiver, la première famille de l’année gagne une remise au village, l’autre paie plus cher.
 - Équipement : deux types d’armes par classe, chacun avec sa façon de jouer, un seul pouvoir par objet, des légendaires, une forge, et la mémoire des armes transmises. La carte de butin annonce les chances de victoire avant et après.
-- Campagnes de 8 jours : almanach, météo, et chaque jour un choix sur la carte (voyager, fouiller, se reposer). La nuit rend un tiers des forces, le village rend tout. Un contrat par campagne, disputé aux Corbeval.
+- Campagnes de 8 jours : almanach, météo, et chaque jour le même choix sur place (combattre au hasard, explorer sans combat, faire le travail du lieu), en plus de voyager ou se reposer. La nuit rend un tiers des forces, le village rend tout. Un contrat par campagne, disputé aux Corbeval.
 - La Gazette de Valbrume : une seule grande lecture par campagne, en hiver, avec une seule décision à prendre.
 - Défi du jour : une descente tirée de la date, identique pour tous, sans serveur ; résultat à partager.
 - Lignée : une campagne dure deux ans. Mariage, naissances, enfance à orienter chaque hiver, choix d’une voie, vieillissement, retraite avec un trait à léguer, succession. Une défaite laisse une cicatrice, la troisième tue.
-- Difficulté fixe par lieu et par boss, avec trois réglages (Douce, Normale, Rude). Un ennemi trop faible s’enfuit en laissant son butin.
+- Difficulté fixe par lieu et par boss, avec trois réglages (Douce, Normale, Rude).
 - L’auberge : c’est là que se forme le groupe (famille, renforts, compagnons).
 - Carnet de souvenirs pour chaque personnage.
 - Chantiers : huit bâtiments à acheter, chacun pour un besoin (la Fosse et ses paris pour l’or, le temple pour les soins, le treuil du Puits pour l’équipement, la ménagerie pour les familiers, la banque pour l’or…), conservés d’une lignée à l’autre.
@@ -47,6 +47,14 @@ La partie est enregistrée dans le navigateur (localStorage). Utilisez l’expor
 Les peintures du dossier `art/` ont été générées pour ce jeu avec un modèle ouvert de Hugging Face, `Lykon/dreamshaper-xl-lightning` (licence OpenRAIL++), puis détourées avec `ZhengPeng7/BiRefNet_lite` (licence MIT). Si une image manque, le jeu affiche à la place son ancien dessin.
 
 ## Mises à jour
+
+### 6.1 : Le geste juste
+
+- Attaquer se joue à la main : un geste par classe, un enchaînement pour les coups de maître. Un geste parfait porte 30 % plus fort, un geste raté 20 % moins.
+- Se défendre change selon l’ennemi : cercle, esquive d’un côté, charge à encaisser, enchaînements des boss.
+- Trois choix par jour, toujours les mêmes : combattre, explorer, ou le travail du lieu (douze activités).
+- Les ennemis ne fuient plus d’avance. Parfois, le dernier debout détale, et on peut le rattraper.
+- Bouton « Traquer » pour les seigneurs de la Cour. Réglages séparés pour les parades et les attaques.
 
 ### 6.0 : La Couronne de Valbrume
 

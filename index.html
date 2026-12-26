@@ -603,6 +603,28 @@ details.pli{margin-top:10px;border-top:1px solid var(--line)}details.pli>summary
 @media (prefers-reduced-motion:reduce){.sacre .rays,.brg i,.rf,.rt.at{animation:none}}
 .al7{display:flex;gap:6px;font-size:.92rem;line-height:1.3}
 .tabs:has(#tbroy:not([hidden])){grid-template-columns:repeat(4,1fr)}
+/* ----- 6.1 : gestes et journée ----- */
+#gest{position:fixed;z-index:80;background:rgba(14,12,26,.42);overflow:hidden}
+#gest .gz{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+#gest .gt{position:absolute;left:50%;top:calc(50% + min(41vw,172px));transform:translateX(-50%);white-space:nowrap;margin:0}
+#gest.g-suite .gt,#gest.g-cote .gt{top:max(64px,9%)}
+#gest .pt{stroke:var(--c)}#gest .pt.or{stroke:#ffd84a;stroke-width:22;opacity:.55}#gest .pf{fill:var(--c);opacity:.75;stroke:#fff;stroke-width:4}
+#gest .pc{stroke:#fff;stroke-width:2;opacity:.45;stroke-dasharray:6 7}#gest .rt2 circle,#gest .rt2 path{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round}
+#gest .tr{fill:none;stroke:var(--c);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+#gest .rn3 circle{fill:rgba(20,16,34,.85);stroke:var(--c);stroke-width:5}#gest .rn3 text{fill:#fff;font:800 21px "Alegreya SC",Georgia,serif;text-anchor:middle}#gest .rn3.ok circle{fill:var(--c)}
+#gest .gb{position:relative;width:min(84vw,360px);height:46px;border-radius:12px;background:rgba(20,16,34,.9);border:2px solid #fff8}
+#gest .gb i,#gest .gb b{position:absolute;top:0;bottom:0;padding:0;margin:0;border-radius:6px}#gest .gb i{background:color-mix(in srgb,var(--c) 45%,transparent)}#gest .gb b{background:#ffd84a}
+#gest .gb u{position:absolute;top:-12px;bottom:-12px;width:6px;margin-left:-3px;border-radius:3px;background:#fff;box-shadow:0 0 10px #fff}
+#gest.g-barre .gt{top:calc(50% + 48px)}
+#gest .gp{position:absolute;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 1.7rem "Alegreya SC",Georgia,serif;color:#fff;background:rgba(20,16,34,.88);border:4px solid var(--c);opacity:0}
+#gest .gp u{position:absolute;inset:-4px;border-radius:50%;border:4px solid #fff}#gest .gp.on{opacity:1}#gest .gp.ok{background:var(--c);opacity:.5}#gest .gp.ok u,#gest .gp.no u{display:none}#gest .gp.no{border-color:#ff5a4a;opacity:.35}
+#gest .gd1,#gest .gd2{position:absolute;top:0;bottom:0;width:50%;opacity:0;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:3.4rem}#gest .g{left:0}#gest .d{right:0}
+#gest.vu .gd1{opacity:1;background:linear-gradient(rgba(255,60,40,.2),rgba(255,60,40,.75))}#gest.vu .gd2{opacity:1}
+#gest.rate .gt{color:#ff9a8a}
+.en.fuit .spr{animation:fuitA .5s linear infinite}@keyframes fuitA{50%{transform:translate(9px,-7px) scaleX(-1)}}.en.parti{opacity:0!important;transform:translateX(70px);transition:.5s}
+.jr{font-weight:700;margin-top:2px}.tjs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tj{min-width:0;border:1px solid var(--line);border-radius:14px;background:var(--surface2);color:var(--ink);padding:12px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;font-family:inherit}
+.tj i{font-style:normal;font-size:1.9rem;line-height:1.1}.tj b{font-family:"Alegreya SC",Georgia,serif;font-size:1.02rem;line-height:1.1}.tj small{color:var(--muted);font-size:.8rem;line-height:1.15}.tj.cb1{border:2px solid var(--accent)}.tj:active{transform:scale(.97)}
 </style>
 </head>
 <body>
@@ -653,7 +675,6 @@ details.pli{margin-top:10px;border-top:1px solid var(--line)}details.pli>summary
     <label class="auto"><input type="checkbox" id="a-auto"> Combat automatique</label>
   </div></div>
   <div class="ban" id="cb-ban" hidden></div>
-  <div class="parry" id="parry" hidden></div>
 </div>
 <div class="aube" id="aube" hidden></div>
 <div class="nuit" id="nuit" hidden></div>
@@ -1304,7 +1325,7 @@ COMPS.nolwenn={n:"Nolwenn",g:"f",cls:"rodeur",lvl:14,wT:3,aT:3,traits:["vif"],sw
    MISE À JOUR « LE ROI SANS TOMBEAU » : talismans, Puits des Brumes,
    exploits. Pour ajouter un talisman : une ligne dans TAL suffit.
    ===================================================================== */
-const VERSION="6.0",VERSION_N="La Couronne de Valbrume";
+const VERSION="6.1",VERSION_N="Le geste juste";
 const RAR=[{n:"commun",c:"var(--muted)",sell:25},{n:"rare",c:"var(--xp)",sell:70},{n:"épique",c:"#a55ad8",sell:180},{n:"légendaire",c:"var(--accent)",sell:450}];
 /* hp, atk, def, gold : bonus permanents. crit, vamp, thorns, shield, regen, phx : effets de combat. */
 const TAL={
@@ -1388,7 +1409,7 @@ const CAMPAGNE=8,ETE_J=4,MAJORITE=12;
 /* Une campagne dure huit jours de jeu et deux années de vie : l’enfance se joue pendant que l’histoire avance. */
 const PAS=2;
 /* Expérience et or des combats ordinaires : une journée d’exploration rapporte moins qu’avant, mais il y en a trois fois plus. */
-const WILD_XP=.72,WILD_OR=.7;
+const WILD_XP=0.52,WILD_OR=.7;
 const KID_AGES={trait:[4,7],voc:9};
 /* Durée de chaque route, dans les deux sens. */
 /* Une route, un jour : rien à calculer. */
@@ -2120,7 +2141,8 @@ function renderLoc(){
     if(G.phase==="printemps")acts=`<div class="tip wide" style="margin-top:0">${SEASONS[0].ic} Printemps de l’an ${G.an} : prends ton temps. Ta prochaine route lancera la campagne : ${CAMPAGNE} jours.</div>`+acts;
   }else{
     const las=partyChars().some(c=>c.hp<charStats(c).hp*.6);
-    acts+=`<button class="btn${las?"":" primary"} wide" data-a="explore">🔎 Fouiller les environs<br><small>${G.jours>1?`1 jour · il en reste ${G.jours}`:"dernier jour avant l’hiver"}</small></button><button class="btn${las?" primary":""} wide" data-a="reposer">⛺ Se reposer<br><small>1 jour · environ deux tiers des PV rendus</small></button><p class="muted wide" style="margin:2px 0 0;font-size:.9rem">🥾 Pour voyager, touche un lieu sur la carte.</p>`;
+    const ct=(G.primes||[]).find(p=>p.st==="on"&&p.loc===k&&campDay()<=p.d&&p.k!=="nuit"),M=METIER[k],tj=(a,ic,n,s,x="")=>`<button class="tj${x}" data-a="${a}"><i>${ic}</i><b>${n}</b><small>${s}</small></button>`;
+    acts+=`<div class="wide jr">${G.jours>1?`Que faire de ce jour ? <span class="muted">Il en reste ${G.jours}.</span>`:"Dernier jour avant l’hiver."}</div><div class="wide tjs">${tj("combattre","⚔️","Combattre",ct?`📌 contrat ${Math.min(ct.c,ct.n)}/${ct.n}`:fullMoon()&&hero().lvl>=5?"🌕 la meute d’argent":`niveau ${L.lv[0]} à ${L.lv[1]}`," cb1")}${tj("explore","🔎","Explorer","une surprise")}${tj("metier",M.ic,M.n,M.r)}</div>${G.buff&&G.day<=G.buff.until?`<p class="tl pos wide" style="margin:0">🔥 Arme trempée : +${Math.round(G.buff.atk*100)} % d’attaque, encore ${jTxt(G.buff.until-G.day+1)}</p>`:""}<button class="btn${las?" primary":""} wide" data-a="reposer">⛺ Se reposer<br><small>1 jour · environ deux tiers des PV rendus</small></button><p class="muted wide" style="margin:2px 0 0;font-size:.9rem">🥾 Pour voyager, touche un lieu sur la carte.</p>`;
     const s=curStep();
     if(voixAt(k))acts+=`<button class="btn primary wide" data-a="voix">👑 Demander la voix ${esc(PEUPLES[voixAt(k)].de)}<br><small>${voixN()} voix sur 3</small></button>`;
     if(s&&s.v==="navire"&&k==="cote")acts+=`<button class="btn primary wide" data-a="navire">⛵ Armer un navire<br><small>à partir de ${navPrix("mouette")} 🪙</small></button>`;
@@ -2134,7 +2156,7 @@ function renderLoc(){
   const ch=Object.entries(CHAMPS).filter(([id,c])=>c.loc===k&&c.minCh<=G.ch&&(!c.cond||c.cond()));
   for(const [id,c] of ch.filter(([id])=>champVisible(id))){const t=EN[c.tpl];
     extra+=`<div class="champ">${img(t.sp,c.swap,40)}<div class="grow"><div class="nm">${esc(c.n)}</div><div class="sb">Champion · niv. ${c.lvl} · ${esc(c.d)}</div></div>${G.champs[id]?'<span class="muted" style="font-size:.85rem">Vaincu</span>':`<button class="btn small" data-champ="${id}">Défier</button>`}</div>`;}
-  if(!L.safe)for(const l of lordsAt(k))extra+=`<div class="champ lordc">${lordImg(l,44)}<div class="grow"><div class="nm">${esc(lordName(l))}</div><div class="sb">${RKI[l.rk]} ${RKN[l.rk]}${l.k.length?" · a tué "+l.k.map(esc).join(", "):""}${l.wp?" · porte "+esc(gearName(l.wp)):""} · sa piste t’attend si tu fouilles les environs</div></div></div>`;
+  if(!L.safe)for(const l of lordsAt(k))extra+=`<div class="champ lordc">${lordImg(l,44)}<div class="grow"><div class="nm">${esc(lordName(l))}</div><div class="sb">${RKI[l.rk]} ${RKN[l.rk]}${l.k.length?" · a tué "+l.k.map(esc).join(", "):""}${l.wp?" · porte "+esc(gearName(l.wp)):""} </div></div><button class="btn small danger" data-traque="${l.id}">Traquer</button></div>`;
   for(const lg of CHR.legends.filter(l=>!l.slain&&l.loc===k))extra+=`<div class="champ legend">${img(lg.sp,lg.swap,44)}<div class="grow"><div class="nm">${esc(lg.n)}</div><div class="sb">Légende · niv. ${lg.lvl} · a éteint la lignée ${esc(lg.lineage)}</div></div><button class="btn small danger" data-legend="${lg.id}">Affronter</button></div>`;
   for(const so of CHR.souls.filter(x=>!x.freed&&x.loc===k))extra+=`<div class="champ legend">${img("spectre",SOUL_SWAP,44)}<div class="grow"><div class="nm">Âme de ${esc(so.n)}</div><div class="sb">Esprit errant · niv. ${so.lvl} · lignée ${esc(so.lineage)}</div></div><button class="btn small" data-soul="${so.id}">Libérer</button></div>`;
   const ns=npcsAt(k);
@@ -2253,7 +2275,7 @@ const dif=()=>DIF[SND.d]||DIF.n;
 const parade=()=>{if(!SND.p||!G||G.auto)return null;const q=CHR.pq||[2,4,4],s=q[0]+q[1]+q[2];return[q[0]/s,q[1]/s];};
 function parNote(pf){const q=CHR.pq||(CHR.pq=[2,4,4]);for(let i=0;i<3;i++)q[i]*=.985;q[pf===0?0:pf<1?1:2]++;}
 /* Chances du vrai groupe, reposé, avec tout ce qu’il porte. Sert aux duels à armes égales. */
-function vraiGroupe(){const x={B:mkB(curBr()),pet:petNow(),par:parade()},p=partyChars().map(c=>{const a=mkAlly(c);a.hp=a.max;a.elan=Math.max(a.elan,20);return a;});
+function vraiGroupe(){const x={B:mkB(curBr()),pet:petNow(),par:parade(),vis:viseur()},p=partyChars().map(c=>{const a=mkAlly(c);a.hp=a.max;a.elan=Math.max(a.elan,20);return a;});
   return(en,N)=>{let w=0;for(let i=0;i<N;i++)if(simBattle(en,p,false,null,x))w++;return w/N;};}
 const kHp=k=>Math.pow(k,.62),kAt=k=>Math.pow(k,.76);
 /* La vallée ne grandit pas avec toi. Chaque lieu, chaque grand ennemi se mesure à un groupe modèle : tes classes,
@@ -2297,7 +2319,7 @@ async function travel(dest){
   if(cost>left){toast(`Trop loin : ${jTxt(cost)} de marche, il ne reste que ${jTxt(left)} avant l’hiver.`);return;}
   traveling=true;selLoc=null;
   if(G.phase==="printemps"){startCampagne();
-    if(!tipSeen("campagne")){markTip("campagne");await story("La campagne commence",[`Dès que tu quittes le village, la campagne est lancée : ${CAMPAGNE} jours sur les routes. Chaque route prend un jour.`,"Sur place, tu suis une piste par jour, puis tu montes le camp.","Quand les jours sont épuisés, le groupe rentre au village pour l’hiver : deux années ont alors passé. Les enfants naissent, grandissent, et un jour prennent ta suite."]);}}
+    if(!tipSeen("campagne")){markTip("campagne");await story("La campagne commence",[`Dès que tu quittes le village, la campagne est lancée : ${CAMPAGNE} jours sur les routes. Chaque route prend un jour.`,"Sur place, chaque jour, tu choisis : combattre, explorer, ou faire le travail du lieu.","Quand les jours sont épuisés, le groupe rentre au village pour l’hiver : deux années ont alors passé. Les enfants naissent, grandissent, et un jour prennent ta suite."]);}}
   let a0=G.loc;
   for(const k of p){
     $("main").scrollTop=0;for(let i=0,n=linkJ(a0,k);i<n;i++){await marcheJour(a0,k,i,n);passDays(1);renderTop();renderDays();}
@@ -2312,8 +2334,8 @@ async function travel(dest){
   }
   traveling=false;renderAll();if(hero()&&G.loc===dest){if(LOCS[dest].safe)auVillage();else await aube();}checkProgress();
 }
-async function roadEvent(k){const en=wildGroup(k),names=[...new Set(en.map(e=>e.n.toLowerCase()))].join(", ");
-  if(trop(en,difficulty(en)))return deroute(en);
+async function roadEvent(k){if(Math.random()<.3)return runEvent(pick(EV_RUDE),Math.max(1,Math.round(ri(LOCS[k].lv[0],LOCS[k].lv[1])*.75)));const en=wildGroup(k),names=[...new Set(en.map(e=>e.n.toLowerCase()))].join(", ");
+  if(trop(en,difficulty(en)))return"ok";
   return preview("Embuscade !",`En traversant ${esc(LOCS[k].n)}, ton groupe est surpris : ${esc(names)} !`,en,{type:"wild"},"ambush");}
 async function runEvent(ev,L){
   L=Math.max(1,Math.min(L,hero().lvl+(partyChars().length>1?1:0)));
@@ -2352,7 +2374,9 @@ async function locAction(a){
   else if(a==="cour")await courPage();
   else if(a==="betes")await petPage();
   else if(a==="exo")await longueNuit(true);
-  else if(a==="explore")explore();
+  else if(a==="explore")await explore();
+  else if(a==="combattre")await combattre();
+  else if(a==="metier")await metier();
   else if(a==="boss")bossPreview();
   else if(a==="nemesis")nemesisPreview();
   else if(a==="hiver"){
@@ -2443,7 +2467,7 @@ function makeChampion(id,lvl){const c=CHAMPS[id];return {...makeEnemy(c.tpl,lvl|
 /* ---------- Moteur de combat (partagé par l’estimation et le vrai combat) ---------- */
 function resMult(tags,type){let m=1;if(type==="phys"&&tags.includes("phys"))m*=2/3;if(type==="magie"&&tags.includes("magie"))m*=2/3;if(type==="lumiere"&&tags.includes("lumiere"))m*=1.5;return m;}
 const eRes=(e,t)=>e.broken&&t!=="lumiere"?1:resMult(e.tags,t);
-const FX0={act(){},hit(){},heal(){},log(){},foeHit(){},riposte(){},trap(){},miss(){},charge(){},burn(){},ult(){},parry(){},dodged(){},thorn(){},storm(){},rupt(){},gest(){},phase(){},dot(){},psn(){},boom(){},pw(){}};
+const GESTES_V=1,FX0={act(){},hit(){},heal(){},log(){},foeHit(){},riposte(){},trap(){},miss(){},charge(){},burn(){},ult(){},parry(){},dodged(){},thorn(){},storm(){},rupt(){},gest(){},phase(){},dot(){},psn(){},boom(){},pw(){}};
 const DODGERS=["loup","araignee","follet"];
 function mkAlly(c){const s=charStats(c),f=battleFx(c),ref=c.kind==="ref",k=ref?refB():0,xh=1+RB[0]*k,xa=1+RB[1]*k,max=Math.round(s.hp*f.hp*xh);return{ref:c,n:c.name,cls:c.cls,spec:c.spec||null,hpm:f.hp,hp:Math.max(1,Math.round(Math.min(c.hp,s.hp)*f.hp*xh)),max,atk:Math.round(s.atk*f.atk*xa),def:Math.round(s.def*f.def),crit:f.crit,vamp:f.vamp,thorns:f.thorns,regen:f.regen,phx:f.phx>0,f,fst:1,elan:ref?25:Math.min(100,c.elan||0),dmg:CLASSES[c.cls].dmg,sk:skillsOf(c),cds:{},taunt:c.perk==="garde"?1:0,riposte:0,bless:0,weak:0,shield:Math.round(max*f.shield),shieldT:f.shield?3:0,vif:hasT(c,"vif"),hero:c.refHero||c.id===G.heroId};}
 const mkFoe=e=>{const x={...e,max:e.hp,stun:0,broken:false,charge:0,chg:0,burn:0,mark:0,rage:0,shd:0,psn:0,next:null,dodge:DODGERS.includes(e.tpl)};x.pm=x.ps=e.boss?14+4*(e.extra||0):e.big?(isEl(e,"fier")?7:11):BRUTES.includes(e.tpl)?6:4;if(isEl(e,"blesse"))x.hp=Math.round(x.max*.82);return x;};
@@ -2477,6 +2501,7 @@ function strike(S,a,e,mult,o={}){
   let m=1;if(f.exec&&e.hp<e.max*.35){m+=f.exec;if(pr)S.fx.pw(a,"Achève !");}if(f.boss&&(e.big||e.named))m+=f.boss;if(f.sacre&&e.tags.includes("lumiere"))m+=f.sacre;if(op){m+=f.first||0;a.fst=0;if(f.first)S.fx.pw(a,"Embuscade !");if(f.pen>=.4)S.fx.pw(a,"Perce l’armure");}
   if(B){if(e.burn>0)m+=bv(S,"combustion");if(vuln(S,e))m+=bv(S,"eclats")+(B.sangfroid?.25:0);if(B.rage)m+=bv(S,"rage")*(1-a.hp/a.max);}
   if((e.rupR||0)>=S.round)m+=.3;if(isEl(e,"lumiere")&&a.dmg==="lumiere")m+=.35;if(isEl(e,"acier")&&a.dmg==="phys")m+=.35;if(isEl(e,"arcane")&&a.dmg==="magie")m+=.35;
+  if(a.hero&&S.aim)m*=S.aim;
   if(S.met==="pluie")m*=o.el==="feu"?.75:o.el==="foudre"?1.25:1;if(a.weak>0)m*=.75;
   const raw=(a.atk*usure(S)*mult*fury+(o.bonus||0))*r*m*(a.bless>0?1.3:1)*(e.mark>0?1.3:1)*(cr?1.5+bv(S,"faux")+(bre(S,"ombre",6)?.5:0):1)-(o.pierce?0:(e.broken?e.def*.2:e.def*.5)*(1-Math.min(.85,f.pen||0)));
   let d=Math.max(1,Math.round(raw*rnd(.8,1.2))),ab=0;if(e.shd>0){ab=Math.min(e.shd,d);e.shd-=ab;d-=ab;}
@@ -2485,7 +2510,7 @@ function strike(S,a,e,mult,o={}){
   if(e.hp<=0){if(f.moisson&&a.hp>0&&a.hp<a.max){const v=Math.round(a.max*f.moisson);a.hp=Math.min(a.max,a.hp+v);S.fx.heal(a,v);}
     if(feu&&B&&B.contagion)for(const x of alive(S.enemies))ignite(S,a,x,bv(S,"contagion"));}
   if(isEl(e,"epineux")&&pr&&a.hp>1){const v=Math.min(a.hp-1,Math.max(1,Math.round(d*ELITES.epineux.th)));a.hp-=v;S.fx.thorn(a,e,v);}
-  if(e.hp>0){crack(S,a,e,(o.sub?.5:1)+(o.crk||0)+(o.ult?2:0)+(r>1?1:0)+(cr?1:0)+(pr?bv(S,"briseur")+(f.bris||0):0));
+  if(e.hp>0){crack(S,a,e,(o.sub?.5:1)+(o.crk||0)+(o.ult?2:0)+(a.hero&&pr&&S.aim>1.2?1:0)+(r>1?1:0)+(cr?1:0)+(pr?bv(S,"briseur")+(f.bris||0):0));
     if(B){if(cr&&!o.sub){if(B.surtension&&Math.random()<bv(S,"surtension"))zap(S,a,e,.55);if(B.hemorragie)venom(S,a,e,2.4);}if(pr&&B.lame&&Math.random()<bv(S,"lame"))venom(S,a,e,1.3);if(pr&&B.sangfroid&&vuln(S,e))soigne(S,a,Math.round(a.max*.04));}}
   else if(B&&cr&&!o.sub&&B.surtension&&Math.random()<bv(S,"surtension"))zap(S,a,e,.55);
   if(pr)procs(S,a,e,d,mult,o);
@@ -2562,7 +2587,8 @@ function aiPick(S,a){
   }
   return["atk",T];
 }
-function act(S,a,[id,t]){S.fx.act(a);if(id==="ult")return doUlt(S,a,t);if(id==="atk")strike(S,a,t,1.15);else{doSkill(S,a,id,t);const h=a.f&&a.f.echo;if(h&&Math.random()<h&&alive(S.enemies).length){S.fx.pw(a,"Écho !");doSkill(S,a,id,t&&t.hp>0?t:t?bestTarget(S,a):t);}}gainElan(S,a,13);}
+function act(S,a,A){if(a.hero&&S.vis&&FRAPPES.includes(A[0])){const q=Math.random();S.aim=q<S.vis[0]?AIM[2]:q<S.vis[0]+S.vis[1]?AIM[1]:AIM[0];}act1(S,a,A);if(a.hero)S.aim=1;}
+function act1(S,a,[id,t]){S.fx.act(a);if(id==="ult")return doUlt(S,a,t);if(id==="atk")strike(S,a,t,1.15);else{doSkill(S,a,id,t);const h=a.f&&a.f.echo;if(h&&Math.random()<h&&alive(S.enemies).length){S.fx.pw(a,"Écho !");doSkill(S,a,id,t&&t.hp>0?t:t?bestTarget(S,a):t);}}gainElan(S,a,13);}
 /* ----- Les gestes : ce que chaque créature sait faire en dehors de frapper ----- */
 const dotOn=(t,d,ic,n)=>{if(t.dot&&t.dot.d>d)t.dot.n=3;else t.dot={n:3,d:Math.max(1,Math.round(d)),ic,nm:n};};
 const GEST={
@@ -2653,7 +2679,7 @@ const outcome=S=>S.enemies.every(e=>e.hp<=0)?"win":S.allies.every(a=>a.hp<=0)?"l
 const mkSide=p=>p.map(c=>c.max?{...c,cds:{}}:mkAlly(c));
 /* x : { B : braises, pet : familier }. Absent pour le groupe de référence. */
 function simBattle(en,party,plain,met,x){
-  const S={fx:FX0,wall:0,round:1,met:met||null,B:x&&x.B||null,pet:x&&x.pet||null,par:x&&x.par||null,allies:mkSide(party||partyChars()),enemies:en.map(mkFoe)};openFight(S);
+  const S={fx:FX0,wall:0,round:1,met:met||null,B:x&&x.B||null,pet:x&&x.pet||null,par:x&&x.par||null,vis:x&&x.vis||null,allies:mkSide(party||partyChars()),enemies:en.map(mkFoe)};openFight(S);
   for(let r=0;r<80;r++){S.round=r+1;planRound(S);
     for(const a of S.allies){if(outcome(S))break;if(a.hp>0)act(S,a,plain&&a.hero?["atk",bestTarget(S,a)]:aiPick(S,a));}
     if(S.pet&&!outcome(S))petAct(S);
@@ -2662,7 +2688,7 @@ function simBattle(en,party,plain,met,x){
   }
   return false;
 }
-function winRate(en,n=250,party){const p=party||partyChars().map(mkAlly),met=party?null:metFight(),x=party?null:{B:mkB(curBr()),pet:petNow(),par:parade()};let w=0;for(let i=0;i<n;i++)if(simBattle(en,p,false,met,x))w++;return w/n;}
+function winRate(en,n=250,party){const p=party||partyChars().map(mkAlly),met=party?null:metFight(),x=party?null:{B:mkB(curBr()),pet:petNow(),par:parade(),vis:viseur()};let w=0;for(let i=0;i<n;i++)if(simBattle(en,p,false,met,x))w++;return w/n;}
 function difficulty(en){
   let p=winRate(en,140);if([.95,.78,.5].some(t=>Math.abs(p-t)<.07))p=p*.4+winRate(en,210)*.6;
   return p>=.95?["Facile","pos",p]:p>=.78?["Équilibré","",p]:p>=.5?["Difficile","warn",p]:["Mortel","neg",p];
@@ -2999,7 +3025,7 @@ function startCombat(en,ctx){
   return new Promise(res=>{
     C={ctx,res,round:1,sel:0,busy:false,log:[],killer:null,wall:0,real:1,met:metFight(),fx:FXUI,B:mkB(curBr()),pet:petNow(),enemies:en.map(mkFoe),allies:partyChars().map(mkAlly)};
     let bg=ctx.bg||LOCS[G.loc].bg;if(ctx.nuit)bg=ctx.lune?["#2a3560","#26403a"]:["#161c36","#1e2c28"];else if(C.met&&!DAILY)bg=bg.map(x=>sh(x,{orage:-.42,pluie:-.24,brume:.22,givre:.26,canicule:0,clair:0}[C.met]));
-    $("#cb-wx").innerHTML=wxHtml(C.met)+(ctx.nuit?`<span class="nmoon${ctx.lune?" full":""}"></span>`:"");$("#parry").hidden=true;$("#cb-ban").hidden=true;
+    $("#cb-wx").innerHTML=wxHtml(C.met)+(ctx.nuit?`<span class="nmoon${ctx.lune?" full":""}"></span>`:"");$("#gest").hidden=true;$("#cb-ban").hidden=true;
     {const A=ctx.type==="arena"?"l_arene":ctx.type==="puits"||ctx.defi?"l_puits":locArt(G.loc),T=ctx.nuit?(ctx.lune?"rgba(24,34,84,.5)":"rgba(8,12,42,.64)"):{orage:"rgba(16,18,34,.36)",pluie:"rgba(24,34,52,.36)",brume:"rgba(176,184,196,.3)",givre:"rgba(150,190,225,.2)",canicule:"rgba(255,150,40,.14)"}[C.met&&!DAILY?C.met:""]||"rgba(0,0,0,0)";
       $("#scene").style.background=hasArt(A)?`linear-gradient(rgba(8,6,12,.3),transparent 26% 58%,rgba(8,6,12,.62)),linear-gradient(${T},${T}),url(${au(A)}) center 78%/cover`:`linear-gradient(${bg[0]} 0 44%, ${sh(bg[1],-.12)} 44%, ${bg[1]} 74%, ${sh(bg[1],.1)} 100%)`;}const H=innerHeight,zk=H>780?1.16:H>700?1:H>620?.86:.66;
     $("#cb-en").innerHTML=C.enemies.map((e,i)=>`<button class="en${e.el||e.els?" elite":""}${e.boss||e.lord?" bossy":""}" id="en${i}" data-i="${i}"><span class="int"></span><span class="spr"><span class="bob" style="animation-delay:-${(i*.7).toFixed(1)}s">${img(e.sp,e.swap,Math.round((e.boss?160:e.big||e.lord?132:102)*zk))}</span>${e.lord?'<i class="crown">'+["","♜","♛"][e.lord.rk]+"</i>":""}</span><span class="lab"><div class="enn">${esc(e.n)}</div><div class="hp-txt">niv. ${e.lvl}${e.tags.length?" · "+tagIcons(e.tags):""}</div><div class="bar en"><i></i><u></u></div><div class="gd"></div><div class="ehp"></div><div class="est"></div></span></button>`).join("");
@@ -3053,6 +3079,7 @@ async function round(kind,sid){
   if(kind==="flee"){clog("🏃 Impossible de rompre le contact !");toast("🏃 Ils te barrent la route : tour perdu.");}
   else if(h.hp>0){
     const T=C.enemies[C.sel]&&C.enemies[C.sel].hp>0?C.enemies[C.sel]:bestTarget(C,h);
+    if(["attack","skill","ult"].includes(kind)){C.aim=await viser(h,kind==="attack"?"atk":kind==="ult"?"ult":sid);if(!C)return;}
     if(kind==="attack")act(C,h,["atk",T]);
     else if(kind==="skill")act(C,h,[sid,T]);
     else if(kind==="ult"){act(C,h,["ult",T]);updCombat();await csl(500);}
@@ -3064,12 +3091,13 @@ async function round(kind,sid){
   for(const a of C.allies){if(r)break;if(a.hero||a.hp<=0)continue;await csl(420);act(C,a,aiPick(C,a));updCombat();r=outcome(C);}
   if(C.pet&&!r){await csl(360);petAct(C);updCombat();r=outcome(C);}
   for(const e of C.enemies){if(r)break;if(e.hp<=0)continue;
+    if(fuyard(C,e)){await poursuite(e);if(!C)return;updCombat();r=outcome(C);if(r)break;}
     const st=e.stun>0,pl=foePlan(C,e);
     if(pl.skip){await csl(300);if(st)clog(`${e.n} ne peut pas agir.`);updCombat();continue;}
     if(!pl.hits.length){await csl(420);updCombat();continue;}
     if(pl.big){await csl(200);clog(`💥 ${e.n} déchaîne son coup !`);shake();}
     for(const x of pl.hits){if(r||e.hp<=0)break;const t=x.fix?x.t:aimNow(C,x.t),man=t&&t.hero&&t.hp>0&&SND.p&&!G.auto&&!(C.traps>0);if(x.fix&&t.hp<=0)continue;await csl(man?220:400);let pf;
-      if(man){if(!tipSeen("parade")){markTip("parade");await modal(`<h3>🛡️ Pare le coup !</h3><p>Quand un ennemi vise ton héros, un cercle se referme sur lui. Touche l’écran <b>pile au moment</b> où il rejoint l’anneau doré.</p><p><b>Parfait</b> : aucun dégât, ton héros contre-attaque et entame fort la garde ennemie.<br><b>Bien</b> : moitié moins de dégâts.<br><b>Trop tôt ou trop tard</b> : le coup passe.</p><p class="muted">Chaque parade remplit ta jauge d’élan : une fois pleine, elle libère un coup de maître. Tu peux couper la parade à la main dans les réglages.</p>`,[{l:"Compris",cls:"primary"}],{dismiss:false});}
+      if(man){if(!tipSeen("parade")){markTip("parade");await modal(`<h3>🛡️ À toi de parer</h3><p>Chaque coup reçu se pare à la main, et chaque attaque se porte à la main. Le geste change selon l’ennemi, et selon ta classe.</p><p><b>Parfait</b> : aucun dégât, et tu contre-attaques. <b>Bien</b> : moitié moins de dégâts. <b>Raté</b> : le coup passe.</p><p class="muted">Les premières fois, tout va plus lentement. Tu peux couper les gestes dans les réglages.</p>`,[{l:"Compris",cls:"primary"}],{dismiss:false});}
         anim(eEl(e),"lunge");pf=await parryRing(e,t,pl.big);if(!C)return;parNote(pf);}
       const d=foeAct(C,e,x.m,t,pf);if(x.on&&d>0&&t.hp>0&&e.hp>0)x.on(t,d);updCombat();r=outcome(C);}}
   if(r){await csl(520);C.busy=false;return endCombat(r);}
@@ -3080,7 +3108,7 @@ async function round(kind,sid){
     else setTimeout(()=>{if(C&&!C.busy&&$("#modal").hidden)round("auto");},650);}
 }
 async function endCombat(r){
-  const c=C;C=null;$("#combat").hidden=true;$("#parry").hidden=true;for(const a of c.allies)a.ref.elan=Math.round(a.elan);
+  const c=C;C=null;$("#combat").hidden=true;$("#gest").hidden=true;for(const a of c.allies)a.ref.elan=Math.round(a.elan);
   for(const a of c.allies)a.ref.hp=a.hpm===1?a.hp:Math.min(charStats(a.ref).hp,Math.ceil(a.hp/a.hpm));
   const pit=c.ctx.type==="puits",arena=c.ctx.type==="arena"||pit;if(r!=="flee")sfx(r);const sto=r==="win"?c.enemies.reduce((s,e)=>s+(e.sto||0),0):0;let fate=null;
   if(r==="flee"&&c.ctx.type==="lord"){const l=lordOf(c.ctx.id);if(l){l.fui=1;l.f=Math.min(9,l.f+.5);courSay(`${hero().name} a tourné les talons devant ${lordName(l)}.`);}}
@@ -3099,10 +3127,10 @@ async function endCombat(r){
     await heroDeath(c);return c.res("lose");
   }
   if(c.ctx.defi){for(const a of c.allies)if(a.ref.hp<=0)a.ref.hp=Math.round(charStats(a.ref).hp*.3);return c.res("win");}
-  const wild=c.ctx.type==="wild",drops=[],met=c.met;
+  const tous=c.enemies;c.enemies=tous.filter(e=>!e.parti);const wild=c.ctx.type==="wild",drops=[],met=c.met;
   const risk=c.ctx.type==="wild"?LOOT_X[c.ctx.est]||1:1;
   const xp=Math.round(c.enemies.reduce((s,e)=>s+e.xp,0)*(c.ctx.xpMul||1)*(hasPerk("conteur")?1.1:1)*risk*(wild?WILD_XP*(1+.22*Math.max(0,6-hero().lvl)):1)),gold=Math.round(c.enemies.reduce((s,e)=>s+e.gold,0)*goldMul()*risk*(wild?WILD_OR:1));G.gold+=gold;
-  const sh0=G.shards||0,hn0=G.honor,ups=[],extra=[];if(sto){G.gold+=sto;extra.push(`🤏 Tu récupères les ${sto} 🪙 volées.`);}if(risk>1.2)extra.push(risk>2?"💀 Un combat mortel, et tu es debout : butin doublé.":"⚔️ Combat difficile : butin augmenté de moitié.");
+  const sh0=G.shards||0,hn0=G.honor,ups=[],extra=[];if(c.prise){G.gold+=c.prise;extra.push(`🏃 Fuyard rattrapé : +${c.prise} 🪙.`);}if(tous.length>c.enemies.length)extra.push("💨 L’un d’eux s’est échappé avec sa bourse.");if(sto){G.gold+=sto;extra.push(`🤏 Tu récupères les ${sto} 🪙 volées.`);}if(risk>1.2)extra.push(risk>2?"💀 Un combat mortel, et tu es debout : butin doublé.":"⚔️ Combat difficile : butin augmenté de moitié.");
   const xpRows=[];
   for(const a of c.allies){const r=a.ref,b0=r.xp/xpNeed(r.lvl);const u=gainXp(r,xp);xpRows.push({n:r.name,from:u?0:b0,to:r.xp/xpNeed(r.lvl),lv:u?r.lvl:0});if(u)ups.push(`${r.name} passe niveau ${r.lvl} !`);}
   if(!arena)for(const e of c.enemies)for(const [k,s] of Object.entries(G.quests)){const g=QUESTS[k].goal;if(s.st==="active"&&g.k==="kill"&&g.tpl===e.tpl&&!e.champ)s.c++;}
@@ -3790,79 +3818,89 @@ function marcheJour(a,b,i,n){return new Promise(res=>{
 /* ---------- Les pistes du jour ---------- */
 const ELITES={enrage:{n:"enragé",f:"enragée",atk:1.25,d:"frappe bien plus fort"},vampire:{n:"vampirique",f:"vampirique",vamp:.35,d:"se soigne en blessant"},epineux:{n:"épineux",f:"épineuse",th:.2,d:"renvoie une partie des coups"},colosse:{n:"colossal",f:"colossale",hp:1.5,d:"très résistant"},vif:{n:"fulgurant",f:"fulgurante",x:1,d:"frappe une fois de plus"}};
 const EN_F=["araignee","salamandre","sirene","sorciere"];
-const PISTE={
-  trace:{ic:"🐾",w:36},taniere:{ic:"💀",w:15},cache:{ic:"🧰",w:12},rencontre:{ic:"❓",w:16},filon:{ic:"⛏️",w:12},nid:{ic:"🥚",w:4},marchand:{ic:"🛒",w:6},lune:{ic:"🌕",w:0}};
 const artEn=t=>{const n=EN[t].n.toLowerCase();return (/^[aeiouyéh]/.test(n)?"d’":"de ")+n;};
-function mkPiste(k,loc,ban){const L=LOCS[loc],tpl=pick(L.en.filter(t=>!ban.includes(t)).length?L.en.filter(t=>!ban.includes(t)):L.en);
-  if(k==="trace")return{k,tpl,n:Math.max(1,Math.min(partyChars().length+1,ri(L.size[0],L.size[1])))};
-  if(k==="taniere")return{k,tpl,el:pick(Object.keys(ELITES))};return{k};}
-function pistes(dem=0){const loc=G.loc,key=`${G.an}-${G.day+dem}-${loc}`;if(G.pistes&&G.pistes.key===key)return G.pistes;
-  const list=[mkPiste("trace",loc,[])],h=hero();const ok=Object.keys(PISTE).filter(k=>(k!=="taniere"||h.lvl>=5)&&(k!=="filon"||placeOpen("forge"))&&(k!=="nid"||placeOpen("betes"))&&(k!=="nid"||!(G.eggs||[]).length));
-  while(list.length<3){const pool=ok.filter(k=>k==="trace"?list.filter(x=>x.k==="trace").length<2:!list.some(x=>x.k===k));let r=Math.random()*pool.reduce((s,k)=>s+PISTE[k].w,0),k=pool[0];for(const q of pool)if((r-=PISTE[q].w)<0){k=q;break;}list.push(mkPiste(k,loc,list.map(x=>x.tpl)));}
-  if(!G.nid1&&placeOpen("betes")&&!list.some(x=>x.k==="nid"))list[1]={k:"nid"};
-  /* Une prime en cours ? Sa piste est toujours là. */
-  for(const p of G.primes||[])if(p.st==="on"&&p.loc===loc&&campDay()+dem<=p.d){if(p.k==="kill"&&!list.some(x=>x.tpl===p.tpl&&x.k==="trace"))list[0]={k:"trace",tpl:p.tpl,n:list[0].n,pr:1};if(p.k==="elite"&&!list.some(x=>x.k==="taniere"))list[2]={...mkPiste("taniere",loc,[]),pr:1};}
-  if(fullMoon()&&hero().lvl>=5)list[1]={k:"lune"};
-  list.sort(()=>Math.random()-.5);for(const l of lordsAt(loc).slice(0,2))list.unshift({k:"lord",id:l.id});return G.pistes={key,list};}
-function pisteTxt(c){const t=c.tpl&&EN[c.tpl];switch(c.k){
-  case"lord":{const l=lordOf(c.id);return l?[lordName(l),`${RKI[l.rk]} ${RKN[l.rk]} · ${l.wp?"porte "+gearName(l.wp)+" · ":""}butin ${["rare","rare ou épique","épique, parfois légendaire"][l.rk]}`]:["Des traces froides","Il est parti"];}
-  case"nid":return["Un nid abandonné","Il y a encore quelque chose de tiède dedans"];
-  case"trace":return[`Des traces ${artEn(c.tpl)}`,`${c.n>1?`${c.n} ennemis environ`:"Un ennemi, sans doute"} · ${t.tags&&t.tags.length?t.tags.map(tagTxt).join(", ").toLowerCase():"sans particularité"}`];
-  case"taniere":return[`La tanière d’un${EN_F.includes(c.tpl)?"e":""} ${t.n.toLowerCase()} ${ELITES[c.el][EN_F.includes(c.tpl)?"f":"n"]}`,`Une seule bête, énorme : ${ELITES[c.el].d} · objet rare assuré`];
-  case"cache":return["Une cache abandonnée","De l’équipement ou de l’or… et peut-être un piège"];
-  case"rencontre":return["De la fumée au loin","Quelqu’un est là. Reste à savoir qui"];
-  case"filon":return["Un filon de brume figée","Des éclats ⛏️ pour la forge, si rien ne dort à côté"];
-  case"lune":return["La meute d’argent","La lune ne s’est pas couchée. Deux objets rares, si tu tiens debout"];
-  case"marchand":return["Un colporteur et sa mule","De l’équipement contre ton or"];}return["",""];}
-/* Ce qui attend au bout d’une piste, pour annoncer la difficulté avant de partir. */
-function pisteE(c){if(c.k==="lune")return foes(LOCS[G.loc].en,Math.min(partyChars().length+1,LOCS[G.loc].size[1]+1),{r:1.25},.62);if(c.k==="trace")return foes([c.tpl],c.n);
-  if(c.k==="taniere"){const t=EN[c.tpl],E=ELITES[c.el],fem=EN_F.includes(c.tpl);return foes([c.tpl],1,{n:`${t.n} ${E[fem?"f":"n"]}`,hp:1.7*(E.hp||1),atk:1.1*(E.atk||1),r:2.4,big:true,el:c.el},.76);}return null;}
+/* ---------- La journée (6.1) : combattre, explorer, ou le travail du lieu ---------- */
+const PISTE={cache:{ic:"🧰",w:16},rencontre:{ic:"❓",w:26},filon:{ic:"⛏️",w:14},nid:{ic:"🥚",w:5},marchand:{ic:"🛒",w:9}};
+const EV_RUDE=EVENTS.filter(e=>e.c.some(c=>/fight/.test(String(c.f)))),EV_DOUX=EVENTS.filter(e=>!EV_RUDE.includes(e));
+const METIER={
+  champs:{ic:"🌾",n:"Moissonner",r:"de l’or",k:"or",g:["barre","barre","barre"],t:"Les blés n’attendent pas, et il manque des bras.",f:["Tu as surtout coupé tes lacets.","Une journée honnête.","Les fermiers te tapent sur l’épaule.","On n’avait pas vu ça depuis ton grand-père."]},
+  bois:{ic:"🏹",n:"Chasser",r:"des forces",k:"pv",g:["cible","cible","cible"],t:"Un cerf, entre les troncs. Il ne t’a pas encore entendu.",f:["Il t’a entendu. Tout le bois t’a entendu.","Un lièvre. Un petit.","Du gibier pour tout le monde.","Un festin. Même le chien n’en peut plus."]},
+  camp:{ic:"🗝️",n:"Crocheter",r:"or et éclats",k:"coffre",g:["barre","tiens","barre"],t:"Les pillards ont laissé un coffre à trois serrures. Personne ne regarde.",f:["La troisième serrure mord. Fort.","Le fond du coffre, seulement.","Trois déclics, un trésor.","La serrure s’ouvre comme une porte amie."]},
+  marais:{ic:"🌿",n:"Cueillir",r:"des potions",k:"potion",g:["rune","rune","rune"],t:"La fleur de fiel ne se cueille que dans l’ordre des pétales. Sinon elle pique.",f:["Elle pique.","Un petit bouquet.","De quoi remplir la besace.","La sorcière du marais en serait jalouse."]},
+  ruines:{ic:"📜",n:"Déchiffrer",r:"de l’expérience",k:"xp",g:["rune","rune","rune"],t:"Une stèle d’Aldor. Les signes s’allument sous le doigt, si on suit le bon tracé.",f:["La pierre s’éteint, vexée.","Un mot sur trois.","Une vieille leçon d’escrime.","La stèle entière te parle."]},
+  crypte:{ic:"⚱️",n:"Ouvrir un tombeau",r:"un objet",k:"objet",g:["tiens","rune","tiens"],t:"Le couvercle pèse son âge. Doucement. Très doucement.",f:["Le couvercle retombe. Il n’y a plus rien d’entier.","Quelque chose brille au fond.","Il est parti bien équipé.","Un seigneur, à en juger par ce qu’il emportait."]},
+  mines:{ic:"⛏️",n:"Creuser",r:"des éclats",k:"eclat",g:["anneau","anneau","anneau"],t:"Une veine de brume figée. Il faut frapper juste, pas fort.",f:["De la poussière, surtout.","Quelques éclats.","Une belle veine.","La montagne s’ouvre d’un coup."]},
+  pic:{ic:"🔥",n:"Tremper ton arme",r:"plus d’attaque",k:"lame",g:["tiens","tiens","tiens"],t:"La lave affleure. Une lame plongée juste assez longtemps en ressort changée.",f:["Tiède. Comme une soupe.","L’acier rougit un peu.","Le tranchant chante.","La lame fume encore au matin."]},
+  cote:{ic:"🎣",n:"Pêcher",r:"or et forces",k:"peche",g:["tiens","tiens","tiens"],t:"La ligne se tend. Tire trop tôt, il part. Trop tard, elle casse.",f:["Une botte. La gauche.","De quoi dîner.","Le panier déborde.","Le port entier vient voir la bête."]},
+  iles:{ic:"🔔",n:"Sonner la cloche",r:"de l’honneur",k:"honneur",g:["anneau","anneau","anneau"],t:"Trois coups, bien réguliers, pour ceux qui sont en mer.",f:["On dirait une casserole.","Ils ont entendu, au moins.","Des lampes répondent au large.","Toutes les barques rentrent ce soir."]},
+  cite:{ic:"🏺",n:"Plonger",r:"un objet",k:"objet",g:["tiens","cible","tiens"],t:"Une maison noyée, porte ouverte. Retiens ton souffle.",f:["Tu remontes avec de l’eau plein le nez.","Une prise au hasard, dans le noir.","Le coffre du capitaine.","La chambre forte d’un marchand d’Aldor."]},
+  palais:{ic:"👑",n:"Forcer la chambre forte",r:"or et éclats",k:"coffre",g:["rune","barre","tiens"],t:"La porte du trésor royal. Trois verrous, trois siècles.",f:["La porte se souvient des voleurs.","Une poignée de pièces mouillées.","Le roi ne comptait plus.","Le trésor d’Aldor, enfin la part qui flotte."]}};
+/* Ce qui rôde : tiré une fois par jour et par lieu. S’éloigner ne change pas le tirage. */
+function rencontre(k){const key=`${G.an}-${G.day}-${k}`;if(G.pistes&&G.pistes.key===key&&G.pistes.list&&G.pistes.list[0]&&(G.pistes.list[0].k!=="lord"||lordOf(G.pistes.list[0].id)))return G.pistes.list[0];
+  const L=LOCS[k],n=()=>Math.max(1,Math.min(partyChars().length+1,ri(L.size[0],L.size[1]))),el=()=>({k:"taniere",tpl:pick(L.en),el:pick(Object.keys(ELITES))}),set=c=>{G.pistes={key,list:[c]};return c;};
+  for(const p of G.primes||[])if(p.st==="on"&&p.loc===k&&campDay()<=p.d){if(p.k==="kill")return set({k:"meute",pool:[p.tpl],n:Math.max(n(),2),pr:1});if(p.k==="elite")return set({...el(),pr:1});}
+  if(fullMoon()&&hero().lvl>=5)return set({k:"lune"});
+  const ls=lordsAt(k);if(ls.length&&Math.random()<.2)return set({k:"lord",id:pick(ls).id});
+  /* Trop fort pour les environs ? Ce sont les vieux chefs qui viennent, pas les fuyards. */
+  const c={k:"meute",pool:shuf(L.en).slice(0,2),n:Math.min(3,n()+(hero().lvl>L.lv[0]&&Math.random()<.4?1:0))};if(hero().lvl>=5&&Math.random()<(hero().lvl>=L.lv[1]+2?.4:.15))return set(el());return set(c);}
+function rencE(c){if(c.k==="lune")return foes(LOCS[G.loc].en,Math.min(partyChars().length+1,LOCS[G.loc].size[1]+1),{r:1.25},.62);if(c.k==="meute")return foes(c.pool,c.n);
+  if(c.k==="taniere"){const t=EN[c.tpl],E=ELITES[c.el],fem=EN_F.includes(c.tpl);return foes([c.tpl],1,{n:`${t.n} ${E[fem?"f":"n"]}`,hp:1.7*(E.hp||1),atk:1.1*(E.atk||1),r:2,big:true,el:c.el},.66);}return null;}
+const debutJour=async()=>{G.visits=G.visits||{};G.visits[G.loc]=(G.visits[G.loc]||0)+1;
+  if(!tipSeen("jour61")){markTip("jour61");await modal(`<h3>🌄 Un jour, un choix</h3><p>⚔️ <b>Combattre</b> : tu tombes sur ce qui rôde ici.<br>🔎 <b>Explorer</b> : une surprise, jamais un combat.<br>${METIER[G.loc].ic} <b>${METIER[G.loc].n}</b> : le travail du lieu. Mieux tu le fais, plus il rapporte.</p><p class="muted">La nuit rend un tiers des forces. Pour un soin complet, il faut rentrer au village.</p>`,[{l:"En route",cls:"primary"}],{dismiss:false});}};
+const jourIci=()=>{const g=G,k=G.loc;return()=>G===g&&!!hero()&&G.loc===k&&G.phase==="campagne"&&G.jours>0;};
+async function combattre(){
+  if(G.phase==="campagne"&&G.jours<=0)return checkProgress();const ici=jourIci();await debutJour();const c=rencontre(G.loc);save();let q;
+  if(c.k==="lord")q=await lordMeet(lordOf(c.id));
+  else{const en=rencE(c),d=difficulty(en),nm=[...new Set(en.map(e=>e.n.toLowerCase()))].join(", ");
+    if(c.k==="lune")q=await preview("La meute d’argent","Leurs yeux brillent comme des pièces. Aujourd’hui, la vallée appartient aux bêtes. Deux objets rares, si tu tiens debout.",en,{type:"wild",nuit:1,lune:1,d0:d});
+    else if(c.k==="taniere")q=await preview("Une bête énorme",`Des os, partout. ${en[0].n} ${ELITES[c.el].d}, et te regarde déjà. Objet rare assuré.`,en,{type:"wild",elite:1,d0:d});
+    else if(["Facile","Équilibré"].includes(d[0]))q=await startCombat(en,{type:"wild",est:d[0]});
+    else q=await preview("Face à face",`Au détour du chemin : ${esc(nm)}. Ils ne t’ont pas encore vu.`,en,{type:"wild",d0:d});}
+  if(!ici())return checkProgress();if(q!=="avoid")return finJour();renderAll();}
+/* Traquer un seigneur de la Cour : lui, et personne d’autre. */
+async function traquer(id){const l=lordOf(id);if(!l||traveling)return;const ici=jourIci(),q=await lordMeet(l);if(!ici())return checkProgress();if(q!=="avoid")return finJour();renderAll();}
+async function explore(){
+  if(G.phase==="campagne"&&G.jours<=0)return checkProgress();const ici=jourIci(),k=G.loc;await debutJour();
+  if(FRAGS[k]&&!(CHR.fragments||{})[k]&&G.visits[k]>=3&&Math.random()<.16){await revealFrag(k,"En suivant un sentier que personne n’emprunte plus, tu tombes sur quelque chose que personne n’avait remarqué.");return finJour();}
+  const ok=Object.keys(PISTE).filter(x=>(x!=="filon"||placeOpen("forge"))&&(x!=="nid"||placeOpen("betes")&&!(G.eggs||[]).length)&&x!==G.expl);let c=ok[0],r=Math.random()*ok.reduce((s,x)=>s+PISTE[x].w,0);for(const x of ok)if((r-=PISTE[x].w)<0){c=x;break;}
+  if(!G.nid1&&placeOpen("betes")&&!(G.eggs||[]).length)c="nid";G.expl=c;await trouvaille(c,k);if(!ici())return checkProgress();return finJour();}
+/* Le travail du lieu : trois gestes, de zéro à trois étoiles. */
+async function metier(){
+  if(G.phase==="campagne"&&G.jours<=0)return checkProgress();const ici=jourIci(),k=G.loc,M=METIER[k],lv=Math.min(hero().lvl,LOCS[k].lv[1]+2);await debutJour();
+  const v=await modal(`<div class="mban" style="background-image:${locBg(k)}"></div><h3>${M.ic} ${M.n}</h3><p>${M.t}</p>`,[{l:SND.p?"Au travail<br><small>trois gestes</small>":"Au travail",cls:"primary",v:1},{l:"Une autre fois",v:null}],{dismiss:false});if(!v||!ici())return;
+  let s=0;traveling=true;try{for(let i=0;i<3;i++){s+=SND.p?await geste(M.g[i],{vif:i===2,t:(CHR.gs||{})[M.g[i]]>4?["Un…","Deux…","Et trois !"][i]:""}):Math.random()<.7?1:2;await sleep(330*PACE);}}finally{traveling=false;}
+  const e=s>=6?3:s>=4?2:s>=2?1:0,f=[.4,.8,1.2,1.8][e],out=[];let it=null;
+  const or=x=>{const g=Math.max(2,Math.round((6+5*lv)*f*x));G.gold+=g;out.push(`+${g} 🪙`);},ec=x=>{const n=Math.max(1,Math.round((4+ZT[k]*3.4)*f*x));G.shards=(G.shards||0)+n;out.push(`+${n} ⛏️`);},pv=x=>{const p=[.1,.25,.4,.65][e]*x;healParty(p);out.push(`+${Math.round(p*100)} % des PV du groupe`);};
+  if(M.k==="or")or(1.25);
+  if(M.k==="pv")pv(1);
+  if(M.k==="peche"){or(.8);pv(.6);}
+  if(M.k==="coffre"){if(!e){hurtParty(.15);out.push("−15 % des PV");}or(.9);ec(.6);}
+  if(M.k==="eclat")ec(1.5);
+  if(M.k==="potion"){const n=Math.min([0,1,1,2][e],potMax()-G.potions);if(n>0){G.potions+=n;out.push(`+${n} 🧪`);}pv(.6);if(n<=0&&e)or(.6);}
+  if(M.k==="xp"){const x=Math.round(9*lv*f);out.push(`+${x} XP`);partyChars().forEach(c=>gainXp(c,x));}
+  if(M.k==="honneur"){addHonor([0,1,2,3][e]);out.push(e?`+${e} honneur`:"Rien, sinon un sourire");}
+  if(M.k==="lame"){const a=[.04,.08,.12,.18][e];G.buff={atk:a,until:G.day+4};out.push(`+${Math.round(a*100)} % d’attaque pendant quatre jours`);}
+  if(M.k==="objet"){if(e)it=rollGear({min:e>2?1:0,luck:[0,.4,.9,1.3][e]});else ec(1);}
+  CHR.stat=CHR.stat||{};if(e===3)CHR.stat.met3=(CHR.stat.met3||0)+1;saveChr();save();sfx(e>1?"epic":"gold");renderAll();
+  await modal(`<h3 class="center">${M.ic} ${M.n}</h3><div class="stars">${"★".repeat(e)}<i>${"★".repeat(3-e)}</i></div><p class="center">${M.f[e]}</p>${out.length?`<p class="gains">${out.join(" · ")}</p>`:""}`,[{l:"Continuer",cls:"primary"}],{dismiss:false});
+  if(it)await chest([it],M.t.split(".")[0]+".");await announceSkills();if(!ici())return checkProgress();return finJour();}
 /* La nuit passe seule : un tiers des PV. Seul le retour au village remet le groupe à neuf. */
 const NUIT_PV=1/3;
 async function finJour(){const gen=G,ps=partyChars(),line=Math.random()<.4?pick(VEILLEES.filter(t=>ps.length>1||!t.includes("{b}"))):"",a=pick(ps),b=ps.length>1?pick(ps.filter(x=>x!==a)):null;
   G.pistes=null;passDays(1);save();if(G.jours>0){await aube(line.replace(/\{a\}/g,a.name).replace(/\{b\}/g,b?b.name:""));}if(G!==gen||!hero())return;save();renderAll();return checkProgress();}
-/* Une journée de fouille : trois pistes, on en suit une, et la nuit tombe. */
-async function explore(){
-  if(G.phase==="campagne"&&G.jours<=0)return checkProgress();
-  const gen=G,k=G.loc,L=LOCS[k],ici=()=>G===gen&&!!hero()&&G.loc===k&&G.phase==="campagne"&&G.jours>0,memo={};
-  G.visits=G.visits||{};G.visits[k]=(G.visits[k]||0)+1;
-  if(!tipSeen("jour")){markTip("jour");await modal(`<h3>🌄 Un jour à la fois</h3><p>Chaque jour, sur la carte, tu choisis : <b>voyager</b>, <b>fouiller</b> les environs ou <b>te reposer</b>.</p><p>La nuit, le groupe récupère un tiers de ses forces. Pour un soin complet, il faut rentrer au village.</p>`,[{l:"En route",cls:"primary"}],{dismiss:false});}
-  if(FRAGS[k]&&!(CHR.fragments||{})[k]&&G.visits[k]>=3&&Math.random()<.14){await revealFrag(k,`En suivant un sentier que personne n’emprunte plus, tu tombes sur quelque chose que personne n’avait remarqué.`);return finJour();}
-  for(;;){
-    if(!ici())return checkProgress();
-    const P=pistes(0);if(!P.list.length)return finJour();
-    save();const T=P.list.map(c=>{const z=c.id||(c.id=rid());if(!memo[z]){const en=pisteE(c);memo[z]=en?{en,d:difficulty(en)}:{};}return memo[z];}),m=METEO[metOf(campDay())];
-    const v=await modal(`<h3>🌄 Jour ${campDay()} · ${esc(L.n)}</h3><p class="muted">${m.ic} ${m.n} : ${m.d}. Quelle piste ?</p>`,
-      [...P.list.map((c,i)=>{const t=pisteTxt(c),d=T[i].d,w=c.k==="trace"&&d&&trop(T[i].en,d);return{l:`<span class="grow1">${c.k==="lord"&&lordOf(c.id)?lordImg(lordOf(c.id),50):c.tpl?img(EN[c.tpl].sp,EN[c.tpl].swap,46):`<span class="pic">${(PISTE[c.k]||{ic:"🕸️"}).ic}</span>`}<span class="eqt"><span class="nm">${c.k==="taniere"?"💀 ":""}${t[0]}</span><span class="tl muted">${t[1]}</span>${c.pr?'<span class="tl pos">📌 Ton contrat</span>':""}</span>${w?'<span class="dif d-facile">🏳️ Fuiront</span>':d?`<span class="dif d-${d[0].normalize("NFD").replace(/[^a-z]/gi,"").toLowerCase()}">${d[0]}</span>`:""}</span>`,cls:"pick"+(c.k==="taniere"?" elite":c.k==="lord"?" lordp":""),v:i};}),{l:"🗺️ Revenir à la carte",v:null}],{dismiss:false});
-    if(v===null)return;
-    const c=P.list[v],E=T[v];P.list=P.list.filter(x=>x!==c);if(G.pistes)G.pistes.list=P.list;save();
-    const q=await doPiste(c,k,E);if(!ici())return checkProgress();if(q!=="avoid")return finJour();
-  }
-}
-async function reposer(){await finJour2();}
-async function finJour2(){healParty(.3);return finJour();}
-/* Ils savent déjà comment ça finira : le butin sans le combat. */
-const trop=(en,d)=>!!d&&d[2]>=.985&&hero().lvl>=Math.max(...en.map(e=>e.lvl))+2&&!en.some(e=>e.big||e.boss||e.lord);
-async function deroute(en,ctx={}){return new Promise(res=>{C={ctx:{type:"wild",est:"Facile",fui:1,...ctx},res,round:1,sel:0,busy:true,log:[],killer:null,wall:0,met:metFight(),fx:FX0,B:null,pet:petNow(),enemies:en.map(mkFoe),allies:partyChars().map(mkAlly)};for(const e of C.enemies)e.hp=0;
-  toast(pick(["🏳️ Ils t’ont reconnu, et ils ont détalé.","🏳️ Un regard a suffi. Ils ont tout laissé.","🏳️ Ta réputation est arrivée avant toi."]));endCombat("win");});}
-async function doPiste(c,k,E={}){const L=LOCS[k],H=hero(),lv=Math.min(H.lvl,L.lv[1]+2);
-  if(c.k==="lord"){const l=lordOf(c.id);return l?lordMeet(l):"avoid";}
-  if(c.k==="nid"){G.nid1=1;const t=giveEgg({});sfx("epic");renderAll();await modal(`<h3 class="center">🥚 Un nid abandonné</h3><div class="hatch">${eggSvg(G.eggs.length?G.eggs[G.eggs.length-1].s:0,0,96)}</div><p>Un œuf gros comme le poing, encore tiède. La brume s’enroule autour, comme pour le garder au chaud.</p><p class="pos">${esc(t)}</p><p class="muted">Un familier se bat à tes côtés, grandit avec toi, et reste dans la famille de génération en génération.</p>`,[{l:"Le glisser sous le manteau",cls:"primary"}],{dismiss:false});return"ok";}
-  if(c.k==="trace"){const en=E.en||pisteE(c);/* La difficulté est déjà annoncée au camp : un combat ordinaire commence tout de suite. */
-    if(trop(en,E.d))return deroute(en);
-    if(E.d&&["Facile","Équilibré"].includes(E.d[0]))return startCombat(en,{type:"wild",est:E.d[0]});return preview("La piste est fraîche",`${en.length>1?`Tu comptes ${en.length} silhouettes`:"Une silhouette"} entre les ombres. Rien ne t’a encore vu.`,en,{type:"wild",d0:E.d});}
-  if(c.k==="taniere"){const en=E.en||pisteE(c),X=ELITES[c.el];
-    return preview("La tanière",`Des os, partout. ${en[0].n} ${X.d}, et te regarde déjà.`,en,{type:"wild",elite:1,d0:E.d});}
-  if(c.k==="cache"){const v=await modal(`<h3>🧰 Une cache abandonnée</h3><div class="center">${CHEST_SVG}</div><p>Un coffre bardé de fer, à demi enfoui. La serrure est couverte de griffures.</p>`,[{l:"Forcer la serrure<br><small>2 chances sur 3 · sinon, le piège se déclenche</small>",cls:"primary",v:1},{l:"Prendre ce qui dépasse<br><small>Un peu d’or, sans risque</small>",v:2}],{dismiss:false});
+async function reposer(){healParty(.3);return finJour();}
+/* Sur la route, ceux qui n’ont aucune chance se contentent de regarder passer. */
+const trop=(en,d)=>!!d&&d[2]>=.985&&hero().lvl>=Math.max(...en.map(e=>e.lvl))+2;
+async function trouvaille(c,k){const L=LOCS[k],lv=Math.min(hero().lvl,L.lv[1]+2);
+  if(c==="nid"){G.nid1=1;const t=giveEgg({});sfx("epic");renderAll();await modal(`<h3 class="center">🥚 Un nid abandonné</h3><div class="hatch">${eggSvg(G.eggs.length?G.eggs[G.eggs.length-1].s:0,0,96)}</div><p>Un œuf gros comme le poing, encore tiède. La brume s’enroule autour, comme pour le garder au chaud.</p><p class="pos">${esc(t)}</p><p class="muted">Un familier se bat à tes côtés, grandit avec toi, et reste dans la famille de génération en génération.</p>`,[{l:"Le glisser sous le manteau",cls:"primary"}],{dismiss:false});return"ok";}
+  if(c==="cache"){const v=await modal(`<h3>🧰 Une cache abandonnée</h3><div class="center">${CHEST_SVG}</div><p>Un coffre bardé de fer, à demi enfoui. La serrure est couverte de griffures.</p>`,[{l:"Forcer la serrure<br><small>2 chances sur 3 · sinon, le piège se déclenche</small>",cls:"primary",v:1},{l:"Prendre ce qui dépasse<br><small>Un peu d’or, sans risque</small>",v:2}],{dismiss:false});
     if(v===2){const g=Math.round(6+4*lv);G.gold+=g;sfx("gold");save();renderAll();toast(`+${g} 🪙`);return"ok";}
     if(Math.random()<.33){hurtParty(.22);const s=2+LT[k][0]*2;G.shards+=s;sfx("crit");save();renderAll();await story("Clac !",["Une lame jaillit du couvercle. Le coffre est vide, à part quelques débris de métal.",`+${s} éclats, et des bleus.`]);return"ok";}
     const g=Math.round(5+4*lv);G.gold+=g;await chest([rollGear({luck:.8+(metOf(campDay())==="brume"?.5:0)})],"La serrure cède.");return"ok";}
-  if(c.k==="rencontre")return runEvent(pick(EVENTS),Math.max(1,Math.round(ri(L.lv[0],L.lv[1])*.75)));
-  if(c.k==="filon"){const s=Math.round((3+ZT[k]*2.6)*rnd(.8,1.4));G.shards+=s;sfx("gold");save();renderAll();
-    if(Math.random()<.25){await story("⛏️ Le filon",[`Tu détaches ${s} éclats de brume figée. Le bruit a réveillé quelque chose.`]);return preview("Réveillés en sursaut","Ils sortent de la roche, et ils ne sont pas contents.",wildGroup(k),{type:"wild"},"ambush");}
+  if(c==="rencontre")return runEvent(pick(EV_DOUX),Math.max(1,Math.round(ri(L.lv[0],L.lv[1])*.75)));
+  if(c==="filon"){const s=Math.round((3+ZT[k]*2.6)*rnd(.8,1.4));G.shards+=s;sfx("gold");save();renderAll();
     await story("⛏️ Le filon",[`Tu détaches ${s} éclats de brume figée. Hilda sait en faire des merveilles.`]);return"ok";}
-  if(c.k==="lune")return preview("La meute d’argent","Leurs yeux brillent comme des pièces. Aujourd’hui, la vallée appartient aux bêtes.",E.en||pisteE(c),{type:"wild",nuit:1,lune:1,d0:E.d});
-  if(c.k==="marchand"){const M=[0,1,2].map(n=>{const i=butin({min:n?1:0,max:2,luck:.5,seed:1});return{i,p:Math.round((TIERS[i.t].cost*.7+25)*[1,1.6,3.2][i.r])};});
+  if(c==="marchand"){const M=[0,1,2].map(n=>{const i=butin({min:n?1:0,max:2,luck:.5,seed:1});return{i,p:Math.round((TIERS[i.t].cost*.7+25)*[1,1.6,3.2][i.r])};});
     for(;;){const v=await modal(`<h3>🛒 Le colporteur</h3><p class="dlg">« Tombé du chariot, ramassé dans la boue, garanti sans malédiction. Enfin, presque. »</p><p class="pc">🪙 <b>${G.gold}</b></p>`,[...M.map((o,n)=>{const b=o.sold?null:bestFor(o.i);return{l:o.sold?"Vendu":`<span class="grow1">${gearIcon(o.i,42)}<span class="eqt">${gearBody(o.i)}<span class="tl"><b>${o.p} 🪙</b>${b?` · mieux pour ${esc(b.name)}`:""}</span></span>${b?gainTag(gearGain(o.i,b)):""}</span>`,cls:"pick",v:n,dis:!!o.sold||G.gold<o.p};}),...(G.potions<potMax()?[{l:`🧪 Une potion · ${potionPrice()} 🪙`,v:"p",dis:G.gold<potionPrice()}]:[]),{l:"Le saluer",v:null}],{dismiss:false});
       if(v===null)return"ok";if(v==="p"){G.gold-=potionPrice();G.potions++;save();renderAll();continue;}const o=M[v];G.gold-=o.p;o.sold=1;giveGear(o.i);save();renderAll();sfx("gold");await lootCard(o.i);}}
   return"ok";
@@ -3928,21 +3966,79 @@ function procs(S,a,e,d,mult,o){const f=a.f;if(!f)return;const R=Math.random,up=e
   if(f.foudre&&R()<f.foudre)zap(S,a,e,.5);
   if(e.hp>0&&f.dbl&&R()<Math.min(.4,f.dbl))strike(S,a,e,mult*.6,{sub:1,sk:"Second coup"});
 }
-/* ---------- La parade ----------
-   Un cercle se referme : toucher l’écran quand il épouse l’anneau.
-   Renvoie la part du coup encaissée : 0 (parfait), 0,45 (bien), 1 (raté). */
+/* =====================================================================
+   LES GESTES (6.1) : chaque attaque, chaque coup reçu se joue du bout du doigt.
+   geste() renvoie 2 (parfait), 1 (bien) ou 0 (raté). Le temps « x » est en
+   millisecondes de jeu : la première fois, tout va plus lentement.
+   ===================================================================== */
 const PARRY={p:75,b:170};
-function parryRing(e,t,big){return new Promise(res=>{
-  const ov=$("#parry"),k=1+Math.min(1,(t.f||F0).par||0)+(t.spec==="bastion"?.3:0),P=PARRY.p*k,B=PARRY.b*k;
-  const T=(big?1050:DODGERS.includes(e.tpl)?720:e.boss?rnd(760,1050):rnd(800,960))*Math.max(.05,PACE),feint=e.boss&&!big&&Math.random()<.3,t0=performance.now();let raf=0,done=false;
-  ov.innerHTML=`<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="34" class="pt"/><circle cx="100" cy="100" r="110" class="pm" id="pm"/></svg><b>${big?"⚠️ ":""}${CHR.stat&&CHR.stat.par>8?"":"Touche quand les cercles se rejoignent !"}</b>`;ov.className="parry"+(big?" big":"");ov.hidden=false;
-  const rad=x=>{if(feint&&x>.35&&x<.6)x=.35+(x-.35)*.35;else if(feint&&x>=.6)x=.4375+(x-.6)*(.5625/.4);return 110-(110-34)*x;};
-  const end=(v,w)=>{if(done)return;done=true;cancelAnimationFrame(raf);ov.onpointerdown=null;ov.classList.add(w);ov.querySelector("b").textContent={parf:"PARFAIT !",bien:"Paré !",rate:"",tot:"Trop tôt…"}[w];
-    if(v<1){CHR.stat=CHR.stat||{};CHR.stat.par=(CHR.stat.par||0)+1;if(v===0){CHR.stat.parf=(CHR.stat.parf||0)+1;}saveChr();}
-    sfx(v===0?"parry":v<1?"block":"hurt");setTimeout(()=>{ov.hidden=true;},v===0?240:150);res(v);};
-  const tick=()=>{const x=performance.now()-t0,c=$("#pm");if(done)return;if(c)c.setAttribute("r",Math.max(4,rad(x/T)));if(x>T+B)return end(1,"rate");raf=requestAnimationFrame(tick);};
-  ov.onpointerdown=ev=>{ev.preventDefault();if(performance.now()-t0<190*PACE)return;const d=Math.abs(performance.now()-t0-T-12);d<=P?end(0,"parf"):d<=B?end(.45,"bien"):end(1,"tot");};tick();
-});}
+const G_TXT={anneau:"Touche quand les cercles se rejoignent",cote:"Vite, touche le côté libre !",tiens:"Appuie, et relâche dans l’or",suite:"Touche-les dans l’ordre",barre:"Arrête la lame dans l’or",cible:"Touche quand la cible est au centre",rune:"Trace la rune : 1, 2, 3"};
+const dst=(e,x,y)=>{const r=e.getBoundingClientRect();return Math.hypot(r.left+r.width/2-x,r.top+r.height/2-y);};
+const svgG=s=>`<svg viewBox="0 0 200 200">${s}</svg>`;
+const GK={
+  anneau(o,ov){const T=o.big?1050:o.vif?720:rnd(780,980),f=o.feinte,W=o.w||1;
+    ov.innerHTML=svgG('<circle cx="100" cy="100" r="34" class="pt"/><circle cx="100" cy="100" r="110" class="pm"/>');const c=ov.querySelector(".pm");
+    const rad=x=>{if(f&&x>.35&&x<.6)x=.35+(x-.35)*.35;else if(f&&x>=.6)x=.4375+(x-.6)*(.5625/.4);return 110-76*x;};
+    return{tick(x){c.setAttribute("r",Math.max(4,rad(x/T)));if(x>T+PARRY.b*W)return 0;},down(x){if(x<190)return;const d=Math.abs(x-T-12);return d<=PARRY.p*W?2:d<=PARRY.b*W?1:0;}};},
+  cote(o,ov){const g=Math.random()<.5,D=rnd(300,700),W=o.w||1;let vu=0;
+    ov.innerHTML=`<i class="gd1 ${g?"g":"d"}"></i><i class="gd2 ${g?"d":"g"}">🛡️</i>`;
+    return{tick(x){if(!vu&&x>=D){vu=1;ov.classList.add("vu");sfx("charge");}if(x>D+920*W)return 0;},down(x,e){if(x<190)return;if(x<D)return 0;const l=e.clientX<innerWidth/2;if(l===g)return 0;return x-D<=500*W?2:1;}};},
+  tiens(o,ov){const T=o.big?1150:950,C=.76,W=o.w||1;let p0=null;
+    ov.innerHTML=svgG(`<circle cx="100" cy="100" r="${20+90*C}" class="pt or"/><circle cx="100" cy="100" r="20" class="pf"/>`);const c=ov.querySelector(".pf");
+    return{tick(x){if(p0===null)return x>1700?0:undefined;const k=(x-p0)/T;c.setAttribute("r",20+90*Math.min(1.15,k));if(k>1.12)return 0;},down(x){if(p0===null){p0=x;ov.classList.add("tenu");}},up(x){if(p0===null)return;const d=Math.abs(x-p0-T*C-10);return d<=72*W?2:d<=160*W?1:0;}};},
+  suite(o,ov){const n=o.n||3,V=o.vie||980,E=o.pas||430,P=[],W=o.w||1;let hit=0,i=0;
+    for(let k=0;k<n;k++){let x,y,g=0;do{x=rnd(16,84);y=rnd(24,72);}while(P.some(q=>Math.hypot(q.x-x,(q.y-y)*1.8)<27)&&g++<60);P.push({x,y});}
+    ov.innerHTML=P.map((q,k)=>`<i class="gp" style="left:${q.x}%;top:${q.y}%"><u></u>${k+1}</i>`).join("");const el=[...ov.querySelectorAll(".gp")];
+    const fin=()=>hit>=n?2:hit>=Math.ceil(n/2)?1:0,ok=q=>{el[i].classList.add(q?"ok":"no");if(q){hit++;sfx("tap");}i++;return i>=n?fin():undefined;};
+    return{tick(x){for(let k=i;k<n;k++){const a=x-k*E;if(a<0)break;el[k].classList.add("on");el[k].firstChild.style.transform=`scale(${Math.max(1,2.3-1.3*a/(V*W))})`;}
+      while(i<n&&x-i*E>V*W){const r=ok(0);if(r!==undefined)return r;}},
+      down(x,e){if(i<n&&x>=i*E&&dst(el[i],e.clientX,e.clientY)<52)return ok(1);}};},
+  barre(o,ov){const c=rnd(.34,.8),A=o.vif?480:640,W=o.w||1,p=.055*W,b=.145*W;
+    ov.innerHTML=`<div class="gb"><i style="left:${(c-b)*100}%;width:${b*200}%"></i><b style="left:${(c-p)*100}%;width:${p*200}%"></b><u></u></div>`;const u=ov.querySelector("u"),pos=x=>{const k=x/A%2;return k<1?k:2-k;};
+    return{tick(x){u.style.left=pos(x)*100+"%";if(x>A*4)return 0;},down(x){if(x<120)return;const d=Math.abs(pos(x-10)-c);return d<=p?2:d<=b?1:0;}};},
+  cible(o,ov){const a=rnd(0,6.28),T=o.vif?1300:1700,W=o.w||1,s=rnd(.7,1.1);
+    ov.innerHTML=svgG('<circle cx="100" cy="100" r="50" class="pc"/><circle cx="100" cy="100" r="24" class="pt"/><g class="rt2"><circle r="17"/><path d="M-27 0H-9M9 0H27M0-27V-9M0 9V27"/></g>');const g=ov.querySelector(".rt2");
+    const xy=x=>{const t=s+x*6.283/T,X=78*Math.sin(t),Y=36*Math.sin(2*t);return[X*Math.cos(a)-Y*Math.sin(a),X*Math.sin(a)+Y*Math.cos(a)];};
+    return{tick(x){const[q,r]=xy(x);g.setAttribute("transform",`translate(${100+q} ${100+r})`);if(x>T*1.9)return 0;},down(x){if(x<120)return;const[q,r]=xy(x-10),d=Math.hypot(q,r);return d<=25*W?2:d<=51*W?1:0;}};},
+  rune(o,ov){const n=o.n||3,Q=shuf([[40,38],[160,38],[178,130],[100,176],[22,130],[100,86]]).slice(0,n),W=o.w||1;let i=0,dn=0;
+    ov.innerHTML=svgG(`<path class="tr" d=""/>`+Q.map(([x,y],k)=>`<g class="rn3" transform="translate(${x} ${y})"><circle r="19"/><text y="7">${k+1}</text></g>`).join(""));const el=[...ov.querySelectorAll(".rn3")],tr=ov.querySelector(".tr");
+    const next=(x)=>{el[i].classList.add("ok");i++;tr.setAttribute("d","M"+Q.slice(0,i).map(q=>q.join(" ")).join("L"));sfx("tap");if(i>=n)return x<=(500+390*n)*W?2:1;};
+    return{tick(x){if(x>(900+720*n)*W)return 0;},down(x,e){dn=1;const k=el.findIndex(c=>dst(c,e.clientX,e.clientY)<40);if(k<0||k<i)return;return k===i?next(x):0;},move(x,e){if(dn&&i<n&&dst(el[i],e.clientX,e.clientY)<34)return next(x);},up(){dn=0;}};}
+};
+let gesteOn=false,gesteT=0;
+function geste(k,o={}){return new Promise(res=>{
+  const ov=$("#gest"),S=CHR.gs||(CHR.gs={}),nb=S[k]||0,P=Math.max(.05,PACE)*(nb<1?1.6:nb<3?1.25:1);let raf=0,done=false;clearTimeout(gesteT);gesteOn=true;
+  const bx=document.createElement("div");bx.className="gz";const tx=document.createElement("b");tx.className="gt";tx.textContent=o.t||(nb<5?G_TXT[k]:"");
+  ov.innerHTML="";ov.className="parry g-"+k+(o.big?" big":"")+(o.def?" def":"");ov.style.setProperty("--c",o.c||"#ffd84a");
+  const zone={classList:ov.classList,querySelector:q=>bx.querySelector(q),querySelectorAll:q=>bx.querySelectorAll(q),set innerHTML(h){bx.innerHTML=h;}};
+  const T=GK[k](o,zone);ov.append(bx,tx);ov.hidden=false;const t0=performance.now(),now=()=>(performance.now()-t0)/P;
+  const end=q=>{if(done||q===undefined)return;done=true;cancelAnimationFrame(raf);ov.onpointerdown=ov.onpointerup=ov.onpointermove=ov.onpointercancel=null;
+    ov.classList.add(["rate","bien","parf"][q]);tx.textContent=[o.def?"Touché…":"Raté…",o.def?"Paré !":"Bien !","PARFAIT !"][q];S[k]=nb+1;if(o.snd!==0)sfx(q>1?"parry":q?"block":"hurt");
+    gesteT=setTimeout(()=>{ov.hidden=true;gesteOn=false;},q>1?240:170);res(q);};
+  const tick=()=>{if(done)return;end(T.tick(now()));if(!done)raf=requestAnimationFrame(tick);};
+  ov.onpointerdown=e=>{e.preventDefault();try{ov.setPointerCapture(e.pointerId);}catch(x){}end(T.down(now(),e));};
+  ov.onpointermove=e=>{if(T.move)end(T.move(now(),e));};
+  ov.onpointerup=ov.onpointercancel=e=>{if(T.up)end(T.up(now(),e));};tick();});}
+/* ---------- Se défendre : chaque coup a sa parade ---------- */
+const LANCEURS=["cultiste","pyromancien","sirene","sorciere","follet","spectre","naufrageur","moine","serpent"];
+async function parryRing(e,t,big){const w=1+Math.min(1,(t.f||F0).par||0)+(t.spec==="bastion"?.3:0),grand=e.boss||e.lord,vif=DODGERS.includes(e.tpl);
+  const k=big?"tiens":grand&&Math.random()<.38?"suite":LANCEURS.includes(e.tpl)||grand&&Math.random()<.3?"cote":"anneau";
+  const q=await geste(k,{def:1,big,w,vif,feinte:grand&&Math.random()<.35,c:big?"#ff5a3c":"#ffd84a"});
+  CHR.stat=CHR.stat||{};if(q){CHR.stat.par=(CHR.stat.par||0)+1;if(q>1)CHR.stat.parf=(CHR.stat.parf||0)+1;}saveChr();return[1,.45,0][q];}
+/* ---------- Attaquer : un geste par classe ---------- */
+const VISE={guerrier:"barre",gardien:"barre",rodeur:"cible",mage:"rune",clerc:"tiens"},AIM=[.8,1,1.3];
+const FRAPPES=["atk","ult","frappe","bouclier","tourbillon","eclair","feu","gel","percant","pluie","lumiere"];
+const viseOn=()=>!!(SND.p&&SND.g!==0&&G&&!G.auto);
+const viseur=()=>{if(!viseOn())return null;const q=CHR.vq||[3,4,3],s=q[0]+q[1]+q[2];return[q[0]/s,q[1]/s];};
+async function viser(h,id){if(!viseOn()||!FRAPPES.includes(id))return 1;const u=id==="ult",q=await geste(u?"suite":VISE[h.cls]||"barre",{c:ULT[h.cls].c,...(u?{n:5,pas:300,vie:900,t:ULT[h.cls].n+" !"}:{})});
+  const v=CHR.vq||(CHR.vq=[3,4,3]);for(let i=0;i<3;i++)v[i]*=.985;v[2-q]++;if(q>1&&!u)h.elan=Math.min(100,h.elan+6);return AIM[q];}
+/* ---------- Le dernier debout peut prendre la fuite : à toi de le rattraper ---------- */
+const fuyard=(S,e)=>!e.fuy&&S.ctx.type==="wild"&&!S.ctx.elite&&!S.ctx.lune&&S.enemies.length>1&&alive(S.enemies).length===1&&!e.big&&!e.named&&!e.charge&&!(e.stun>0)&&e.hp<e.max*.45;
+async function poursuite(e){const h=C.allies.find(a=>a.hero&&a.hp>0);e.fuy=1;if(!h||Math.random()>.5)return;const el=eEl(e);clog(`🏃 ${e.n} jette tout et s’enfuit !`);sfx("charge");
+  if(el)el.classList.add("fuit");const main=SND.p&&!G.auto;if(!main)toast(`🏃 ${e.n} s’enfuit !`);await csl(350);
+  const q=main?await geste("cible",{vif:1,t:"Il s’enfuit ! Rattrape-le !",c:"#7fe08a"}):Math.random()<.5?1:0;if(!C)return;
+  if(q){if(el)el.classList.remove("fuit");const d=e.hp;e.hp=0;C.prise=(C.prise||0)+Math.max(2,Math.round((e.gold||0)*(q>1?1.6:.8)*goldMul()));C.mv=null;FXUI.hit(h,e,d,{crit:q>1,r:1,sk:"Rattrapé"});}
+  else{if(el)el.classList.add("parti");e.hp=0;e.parti=1;clog(`💨 ${e.n} a filé, avec sa bourse.`);}await csl(450);}
 /* ---------- Effets visuels ---------- */
 function slash(el,k,big){if(!el)return;const s=document.createElement("span"),c={phys:"#fff",magie:"#b88aff",lumiere:"#ffe27a"}[k]||k||"#fff",r=ri(-35,35);s.className="sl"+(big?" big":"");
   s.innerHTML=k==="magie"||k==="lumiere"?`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="16" fill="${c}" opacity=".5"/>${[0,45,90,135,180,225,270,315].map(a=>`<path d="M50 34 L50 8" stroke="${c}" stroke-width="5" stroke-linecap="round" transform="rotate(${a+r} 50 50)"/>`).join("")}</svg>`:`<svg viewBox="0 0 100 100"><path d="M8 78 Q42 52 92 14 Q58 62 8 78 Z" fill="${c}" transform="rotate(${r} 50 50)"/></svg>`;
@@ -3954,7 +4050,8 @@ const WX_N={pluie:22,orage:26,givre:16,brume:4,canicule:8};
 const wxHtml=m=>WX_N[m]?`<div class="wx m-${m}">${Array.from({length:WX_N[m]},()=>`<i style="left:${ri(-4,100)}%;animation-delay:-${rnd(0,m==="brume"?14:3).toFixed(2)}s;top:${m==="brume"?ri(5,60):-10}%"></i>`).join("")}</div>`:"";
 async function reglages(){for(;;){const v=await modal(`<h3>⚙️ Réglages</h3><p class="muted">Tout est joué en direct par le jeu : rien à télécharger, et ça marche hors ligne. Sur iPhone, le bouton silencieux coupe aussi le son.</p>`,
   [{l:`🎵 Musique : ${SND.m?"activée":"coupée"}`,cls:SND.m?"primary":"",v:"m"},{l:`🔊 Effets sonores : ${SND.s?"activés":"coupés"}`,cls:SND.s?"primary":"",v:"s"},
-   {l:`🛡️ Parade à la main : ${SND.p?"activée":"coupée"}<br><small>${SND.p?"Tu pares toi-même, au bon moment":"Ton héros pare tout seul, sans éclat"}</small>`,cls:SND.p?"primary":"",v:"p"},
+   {l:`🛡️ Parades à la main : ${SND.p?"oui":"non"}<br><small>${SND.p?"Tu pares toi-même, au bon moment":"Ton héros se débrouille seul, sans éclat"}</small>`,cls:SND.p?"primary":"",v:"p"},
+   ...(SND.p?[{l:`⚔️ Attaques à la main : ${SND.g?"oui":"non"}<br><small>${SND.g?"Le bon geste frappe un tiers plus fort":"Tes coups portent toujours pareil"}</small>`,cls:SND.g?"primary":"",v:"g"}]:[]),
    {l:`⚖️ Difficulté : ${dif().n}<br><small>${dif().h.replace(/^./,x=>x.toUpperCase())}</small>`,v:"d"},{l:`⏩ Combats rapides : ${SND.f?"oui":"non"}`,cls:SND.f?"primary":"",v:"f"},{l:"Fermer",v:null}],{dismiss:false});if(!v)return;if(v==="d")SND.d={d:"n",n:"r",r:"d"}[SND.d||"n"];else SND[v]=SND[v]?0:1;sndSave();}}
 /* =====================================================================
    LE DÉFI DU JOUR : la même descente pour tout le monde, chaque jour.
@@ -4421,7 +4518,7 @@ async function longueNuit(tr){const gen=G,[D,o]=nuitArgs(tr),L=lords(),kd=kids()
 
 /* ---------- Musique et sons (générés par le jeu, aucun fichier à télécharger) ---------- */
 const SND_KEY="valbrume-son";
-let SND={s:1,m:1,p:1,f:0};try{SND={...SND,...JSON.parse(localStorage.getItem(SND_KEY)||"{}")};}catch(e){}
+let SND={s:1,m:1,p:1,g:1,f:0};try{SND={...SND,...JSON.parse(localStorage.getItem(SND_KEY)||"{}")};}catch(e){}
 let AC=null,busM=null,busS=null,musT=0,musI=0,motif=null,motifM="";
 const MOODS={
   royaume:{b:88,r:174.61,sc:[0,2,4,5,7,9,11],w:"triangle",v:.45,den:.65},
@@ -4504,11 +4601,17 @@ async function epilogue(){
   if(v==="roy")setTimeout(()=>openRoy(),60);
 }
 function markVer(){CHR.ver=VERSION;saveChr();}
-async function nouveautes(){
+async function nouv60(){
   const l=(G&&G.m51)||[],v=G&&hero()&&!G.roy&&G.ch===4?VOIX.map(k=>`${PEUPLES[k].n} : ${souvenir(k).charAt(0).toLowerCase()+souvenir(k).slice(1)}`):[];
-  await modal(`${hasArt("l_sacre")?`<div class="mban" style="background-image:url(${au("l_sacre")});height:150px"></div>`:""}<h3>${VERSION_N}</h3><p class="muted">Mise à jour ${VERSION}. L’histoire ne s’arrête plus au bord de la mer.</p>
+  await modal(`${hasArt("l_sacre")?`<div class="mban" style="background-image:url(${au("l_sacre")});height:150px"></div>`:""}<h3>La Couronne de Valbrume</h3><p class="muted">Mise à jour 6.0. L’histoire ne s’arrête plus au bord de la mer.</p>
     ${[["👑","Chapitre V : monter sur le trône","Cinq peuples, trois voix à gagner, et une nuit sur le vieux trône. Puis le sacre."],["🗺️","Un nouveau mode : le Royaume","La même vallée, vue d’en haut. Des terres à prendre, à bâtir, à défendre. Un bouton l’ouvre depuis l’écran d’accueil."],["🏴","Tes adversaires de toujours","Les Corbeval, les gobelins, la Cour, le dragon : ils se souviennent de ce que tu leur as fait. Certains te suivront, d’autres non."],["🚩","Ta famille mène les troupes","Ton héros, tes grands enfants, tes compagnons et tes vassaux portent chacun une bannière. Ton équipement compte toujours."],["🌫️","La couronne a un prix","Gardée, elle te donne une armée de noyés, et veut régner à ta place. Brisée, tu ne tiens que par la confiance des gens."],["🌙","Le royaume travaille sans toi","Récoltes et expéditions continuent quand le jeu est fermé."]].map(([i,n,d])=>`<div class="card item"><span class="pic">${i}</span><span class="eqt"><span class="nm">${n}</span><span class="tl muted">${d}</span></span></div>`).join("")}
     ${v.length?`<h4>Ce qu’ils ont retenu de toi</h4>${v.map(x=>`<p class="tl">${esc(x)}</p>`).join("")}`:l.length?`<h4>Ce qui a changé dans ta partie</h4>${l.map(x=>`<p class="tl">${esc(x)}</p>`).join("")}`:""}`,[{l:"Reprendre",cls:"primary"}],{dismiss:false});
+}
+async function nouveautes(){
+  const vieux=!/^6/.test(CHR.ver||""),lig=([i,n,d])=>`<div class="card item"><span class="pic">${i}</span><span class="eqt"><span class="nm">${n}</span><span class="tl muted">${d}</span></span></div>`;
+  if(vieux)await nouv60();
+  await modal(`${hasArt("l_bataille")?`<div class="mban" style="background-image:url(${au("l_bataille")});height:130px"></div>`:""}<h3>${VERSION_N}</h3><p class="muted">Mise à jour ${VERSION}. Tes doigts décident.</p>
+    ${[["🎯","Attaquer se joue à la main","Un geste par classe : arrêter la lame, viser juste, tracer une rune, retenir la lumière. Parfait, le coup porte un tiers plus fort."],["🛡️","Chaque ennemi a son coup","Le cercle, bien sûr. Mais aussi les sorts à esquiver d’un côté, les charges à encaisser, et les enchaînements des boss."],["🏃","Plus de fuite à la chaîne","Les ennemis se battent. Parfois, le dernier debout détale : rattrape-le, ou sa bourse part avec lui."],["🌄","Trois choix par jour, toujours les mêmes","Combattre, sans savoir sur qui tu tombes. Explorer, sans jamais te battre. Ou le travail du lieu : moisson, pêche, tombeaux…"]].map(lig).join("")}`,[{l:"En garde",cls:"primary"}],{dismiss:false});
   if(G)delete G.m51;markVer();save();
 }
 
@@ -5130,7 +5233,7 @@ $("#map").addEventListener("click",e=>{const n=e.target.closest(".node");if(n)ma
 $("#map").addEventListener("keydown",e=>{if(e.key==="Enter"){const n=e.target.closest(".node");if(n)mapTap(n.dataset.loc);}});
 $("#tbar").addEventListener("click",e=>{if(e.target.closest("#go-travel")&&selLoc)travel(selLoc);if(e.target.closest("#no-travel")){selLoc=null;renderMap();}});
 $("#loc").addEventListener("click",e=>{if(traveling)return;const a=e.target.closest("[data-a]");if(a)return locAction(a.dataset.a);
-  const n=e.target.closest("[data-npc]");if(n)return npcDialog(n.dataset.npc);const c=e.target.closest("[data-champ]");if(c)return champPreview(c.dataset.champ);
+  const n=e.target.closest("[data-npc]");if(n)return npcDialog(n.dataset.npc);const tq=e.target.closest("[data-traque]");if(tq)return traquer(tq.dataset.traque);const c=e.target.closest("[data-champ]");if(c)return champPreview(c.dataset.champ);
   const lg=e.target.closest("[data-legend]");if(lg)return legendPreview(lg.dataset.legend);const so=e.target.closest("[data-soul]");if(so)return soulPreview(so.dataset.soul);});
 $("#family").addEventListener("click",e=>{const p=e.target.closest("[data-p]");if(p){FSEL=p.dataset.p;renderFamily();return;}const b=e.target.closest("[data-f]");if(b)return famAct(b);});
 async function famAct(b){
@@ -5200,6 +5303,7 @@ async function resumeGame(s){G=s;mig5();
 }
 showTitle();
 </script>
+<div class="parry" id="gest" hidden></div>
 <script>
 if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{});});}
 </script>

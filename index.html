@@ -553,6 +553,56 @@ details.pli{margin-top:10px;border-top:1px solid var(--line)}details.pli>summary
 .fgt{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);border-radius:14px;padding:4px;margin:4px 0 8px}.fgt button{border:0;background:none;color:var(--muted);font-family:"Alegreya SC",Georgia,serif;font-weight:700;font-size:1.05rem;padding:9px 4px;border-radius:11px}.fgt button.on{background:var(--accent);color:#241a10}
 .fgl{display:grid;gap:10px}.fgp{border:1px solid var(--line);border-radius:14px;padding:8px 10px}.fgn{display:flex;align-items:center;gap:8px;font-size:1.05rem}.fgn .muted{margin-left:auto}.fgi{padding-top:8px;margin-top:8px;border-top:1px solid var(--line)}.fgh{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:0;color:inherit;font:inherit}
 .fgb{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:7px}.fgb .btn{padding:7px 4px;font-size:.92rem;line-height:1.2}.fgb small{display:block;margin-top:2px}.fgc{border:2px solid var(--accent)}
+/* ---------- 6.0 : la couronne et le royaume ---------- */
+.vxl{display:flex;gap:10px;align-items:center;padding:8px 10px}.vxl small{display:block;line-height:1.3}
+.sacre{position:relative;height:240px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}.sacre .rays{position:absolute;inset:-60%;background:repeating-conic-gradient(rgba(255,214,110,.26) 0 8deg,transparent 8deg 20deg);animation:tour6 26s linear infinite}.sacre.br .rays{background:repeating-conic-gradient(rgba(110,220,255,.24) 0 8deg,transparent 8deg 20deg)}
+@keyframes tour6{to{transform:rotate(360deg)}}
+.scp{position:relative;z-index:1}.scp .px{border-radius:50%;border:3px solid #e2b04a;box-shadow:0 6px 24px #000}.sacre.br .scp .px{border-color:#6fd0ee}
+.scr{position:absolute;z-index:2;top:22px;left:50%;margin-left:-52px;animation:pose6 1.5s cubic-bezier(.3,1.3,.5,1) both .3s;filter:drop-shadow(0 4px 6px #000)}@keyframes pose6{from{transform:translateY(-130px) rotate(-14deg);opacity:0}}
+.sacre.br svg,.cbr6 svg,.rj.bm svg{--c1:#e8fbff;--c2:#5fb8d8;--c3:#1f4a66;--c4:#bff4ff}.scn{font-size:1.7rem;margin-top:8px}.cbr6{display:inline-block;padding:14px 0}
+.troy{margin-top:10px;background:linear-gradient(#6a1f2a,#3a0f1c)!important;color:#ffe9c0!important;border-color:#e2b04a!important}.troy .tpx.cr{background:none;width:52px}.troy .tpx svg{width:52px;height:36px}
+.tabs button[hidden]{display:none}
+.roy{position:fixed;inset:0;z-index:14;background:#120d15;color:var(--ink);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}.roy[hidden],.bat[hidden]{display:none}
+.rh{display:flex;align-items:center;gap:9px;padding:8px 10px 6px;background:linear-gradient(#3a1420,#1d1018);border-bottom:1px solid #7a5a2a;width:100%}
+.rback{border:0;background:none;font-size:1.7rem;line-height:1;width:40px;height:40px;color:#ffe2a8;flex:none}.rback:last-child{font-size:1.25rem}
+.rme{position:relative;flex:none}.rme .px{border-radius:50%;border:2px solid #e2b04a}.rme i{position:absolute;top:-10px;left:50%;margin-left:-13px;filter:drop-shadow(0 1px 1px #000)}.rme i svg{width:26px;height:18px;display:block}
+.rwho{flex:1;min-width:0;line-height:1.2}.rwho b{font-family:"Alegreya SC",Georgia,serif;font-size:1.12rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rwho small{color:#cdb99a;font-size:.8rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rres{display:flex;gap:10px;align-items:center;padding:6px 12px;background:#1a121a;font-variant-numeric:tabular-nums;border-bottom:1px solid #3a2a2a}.rres>span{white-space:nowrap;font-size:.95rem}.rres b{margin:0 3px}.rres small{color:var(--good);font-size:.74rem}.rres small.neg{color:var(--bad)}
+.rj{flex:1;min-width:84px;border:0;background:none;text-align:left;padding:4px 0;color:inherit;line-height:1.1}.rj span{font-size:.78rem;font-weight:700}.rj i{display:block;height:8px;border-radius:5px;background:#332a33;margin-top:3px;overflow:hidden}.rj u{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#c8862a,#ffd86a)}.rj.bm u{background:linear-gradient(90deg,#3a86a8,#bff0ff)}
+.rsc{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;width:100%;max-width:560px;margin:0 auto}
+.rmapw{position:relative;margin:6px 6px 0;border-radius:14px;overflow:hidden;border:1px solid #6a5233;background:linear-gradient(rgba(30,18,12,.3),rgba(30,18,12,.3)),var(--val) center/cover,#2a2a22;box-shadow:inset 0 0 40px #000}
+#rmap{display:block;width:100%;height:auto;max-height:47vh}
+.rt{fill:var(--c);fill-opacity:.46;stroke:#1a0f0c;stroke-width:1.8;stroke-linejoin:round;cursor:pointer;transition:fill-opacity .2s}.rt.me{fill-opacity:.5}.rt.off{fill-opacity:.22}.rt.sel{stroke:#fff3cf;stroke-width:3}.rt.rav{fill:#b8c4cc;fill-opacity:.7}
+.rt.at{fill:#e03a22;animation:at6 1s ease-in-out infinite alternate}.rt.mv{fill-opacity:.66}@keyframes at6{from{fill-opacity:.4}to{fill-opacity:.75}}
+.rn{cursor:pointer}.rr{fill:#120c10;stroke:var(--c);stroke-width:2.6}.rl{font:700 9.5px "Alegreya SC",Georgia,serif;fill:#fff6e0;paint-order:stroke;stroke:#140c0c;stroke-width:3px}.rb{font-size:11px}.rv{font:800 9px sans-serif;fill:#ffe9a8;paint-order:stroke;stroke:#140c0c;stroke-width:2.5px}.rg{font:800 9.5px sans-serif;fill:#ffd9cf}.rk{font-size:8px}
+.ro circle{fill:#1a1016;stroke:#ffe9b0;stroke-width:1.8}.ro.on circle{stroke:#6fff9a;stroke-width:3}.ro.us{opacity:.62}
+.rf{fill:none;stroke:#ff5a3c;stroke-width:3.6;stroke-dasharray:7 5;animation:rf6 .7s linear infinite;pointer-events:none}.rf.ot{stroke:#b9a0a0;stroke-width:2}.rfn{fill:#b8281a;stroke:#fff;stroke-width:1.3}.rfx{font:800 9.5px sans-serif;fill:#fff}@keyframes rf6{to{stroke-dashoffset:-12}}
+.roffs{display:flex;gap:7px;overflow-x:auto;padding:8px 8px 4px;scrollbar-width:none}.roffs::-webkit-scrollbar{display:none}
+.roff{flex:none;width:60px;border:2px solid transparent;border-radius:12px;background:#231a22;color:inherit;padding:4px 2px;text-align:center;line-height:1.1}.roff .px{margin:0 auto;border-radius:10px}.roff b{display:block;font-size:.76rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}.roff small{font-size:.76rem;color:#e8c98a}.roff.on{border-color:#e2b04a;background:#3a2a24}.roff.us{opacity:.5}
+.rpan{padding:4px 10px 12px}.rcard{border:1px solid #57464a;border-radius:14px;background:linear-gradient(#271d27,#1b141c);padding:10px}.rcard p{margin:6px 0 0}.rcard.al6{border-color:#a83a2a}.rcard.al6 p:first-child{margin-top:0}
+.rct{display:flex;gap:10px;align-items:center}.rct .px{border-radius:10px;flex:none}.rct b{font-family:"Alegreya SC",Georgia,serif;font-size:1.1rem}.rct small{display:block;font-size:.84rem;line-height:1.3;color:#cfc3b4}.rst{color:#ffcf5a;letter-spacing:-1px}.rhint{font-size:.92rem;color:#d8cbb8;margin:8px 0 0}
+.rbt{display:flex;gap:7px;margin-top:9px;flex-wrap:wrap}.rbt .btn{flex:1;white-space:nowrap}
+.rvoc{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:7px}.rvoc button{border:1.5px solid #57464a;border-radius:12px;background:#17111a;color:inherit;padding:5px 2px 6px;text-align:center;line-height:1.15;min-width:0}.rvoc img{width:36px;height:36px;border-radius:9px;display:block;margin:0 auto 3px}.rvoc i{display:block;font-style:normal;font-size:1.7rem}.rvoc b{display:block;font-size:.8rem}.rvoc small{display:block;font-size:.7rem;color:#cfc3b4}.rvoc em{display:block;font-style:normal;font-weight:700;font-size:.78rem;color:#ffcf5a;margin-top:2px}.rvoc .on{border-color:#e2b04a;background:#33251d}.rvoc button:disabled{opacity:.62}
+.rf6{display:grid;grid-template-columns:auto auto 1fr;gap:7px;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:#1a121a;border-top:1px solid #4a3a2a}.rf6 .btn{padding:8px 11px}.rf6 small{display:block;font-size:.72rem;font-weight:600;opacity:.85}
+.rgain{display:flex;justify-content:center;gap:22px;margin:10px 0;font-size:1.15rem}.rgain b{margin-left:5px}
+.vs6{display:flex;align-items:center;justify-content:center;gap:18px;margin:8px 0}.vs6>div{text-align:center;min-width:92px}.vs6 .px{margin:0 auto;border-radius:12px}.vs6 b{display:block;font-size:1.5rem;line-height:1.1}.vs6 small{color:#ffcf5a}.vs6 i{color:var(--muted)}
+.pp6{display:flex;gap:10px;align-items:flex-start;padding:9px}.pp6 .px{border-radius:10px}.pp6 small{display:block;line-height:1.3;font-size:.86rem}.pp6 em{font-style:normal;font-size:.76rem;font-weight:700;border-radius:8px;padding:1px 7px;background:#444;margin-left:4px}.pp6.vassal em{background:#7a5a1a}.pp6.rival em{background:#8a2a20}.pp6.paix em{background:#2f6a5a}.pp6.mort,.pp6.exil{opacity:.6}.pp6 .btn{margin-top:6px}
+.aud .lg .px{border-radius:14px}
+/* Bataille */
+.bat{position:fixed;inset:0;z-index:23;background:#0e0a10;color:#fff;display:flex;flex-direction:column;overflow:hidden;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);user-select:none;-webkit-user-select:none}
+.bbg{position:absolute;inset:0;background-size:cover;background-position:center 40%}.bbg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(10,6,12,.72),rgba(10,6,12,.18) 24% 62%,rgba(10,6,12,.88) 82%)}
+.bht{position:relative;display:flex;justify-content:space-between;align-items:center;padding:10px 16px 4px;text-shadow:0 2px 4px #000}.bht b{font-family:"Alegreya SC",Georgia,serif;font-size:1.15rem}.bht small{display:block;color:#ffcf5a;font-size:.82rem}.bnb{font-size:1.9rem;font-weight:800;font-variant-numeric:tabular-nums}.bht .fl{left:auto;right:74px;top:26px}
+.bpl{position:relative;display:flex;gap:8px;justify-content:center}.bpl span{width:74px;border-radius:11px;background:rgba(40,14,14,.82);border:1.5px solid #8a4034;text-align:center;font-size:1.35rem;line-height:1.15;padding:3px 0}.bpl small{display:block;font-size:.7rem}.bpl .ps{opacity:.35}.bpl .cu{border-color:#ffb03a;box-shadow:0 0 10px #ff8a2a}
+.brg{position:relative;display:flex;flex-wrap:wrap;justify-content:center;padding:0 24px;min-height:44px}.brg i{display:block;width:32px;margin:0 0 -14px;animation:bob6 1.6s ease-in-out infinite;animation-delay:var(--d);transition:opacity .5s,transform .5s}.brg i .px{margin-left:-12px}.brg.eux i{transform:scaleX(-1)}.brg i.ko{opacity:.12;filter:grayscale(1);transform:rotate(80deg) translateX(8px);animation:none}@keyframes bob6{50%{margin-top:-3px}}
+.brg.eux{margin-top:8px}.brg.me{margin-bottom:6px}.bch{position:relative;text-align:center;height:86px}.bch .spr{display:inline-block}.bch .px{margin:0 auto;filter:drop-shadow(0 4px 6px #000)}.bch .po{border-radius:50%;border:2px solid #e2b04a}
+.bmid{position:relative;flex:1;min-height:92px;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;align-content:center}.bmsg{font-family:"Alegreya SC",Georgia,serif;font-weight:800;font-size:1.5rem;text-shadow:0 2px 6px #000,0 0 14px #000;flex-basis:100%;text-align:center}.bmsg.good{color:#9dffb0}.bmsg.bad{color:#ff9a8a}
+.bc{width:78px;border-radius:13px;background:#2a1d14;border:2px solid #e2b04a;text-align:center;font-size:2rem;line-height:1.1;padding:7px 0 5px;box-shadow:0 5px 16px #000;animation:bca .45s cubic-bezier(.3,1.5,.5,1)}.bc.b{border-color:#c0503a;animation-name:bcb}.bc small{display:block;font-size:.76rem;font-weight:700}@keyframes bca{from{transform:translate(-60px,90px) rotate(-20deg);opacity:0}}@keyframes bcb{from{transform:translate(60px,-90px) rotate(20deg);opacity:0}}
+.bhand{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:6px 10px 12px;min-height:112px}.bcard{border:2px solid #7a6a4a;border-radius:13px;background:linear-gradient(#33281f,#1d1512);color:#fff;padding:6px 3px;text-align:center;line-height:1.12;min-width:0}.bcard span{display:block;font-size:1.75rem}.bcard b{display:block;font-family:"Alegreya SC",Georgia,serif;font-size:.95rem}.bcard small{font-size:.7rem;color:#d8cbb8;display:block}.bcard.cl{border-color:#c79be8;background:linear-gradient(#3a2848,#1e1428)}.bcard.up{border-color:#5fd08a;box-shadow:0 0 9px rgba(95,208,138,.5)}.bcard.dn{opacity:.72}.bcard:disabled{opacity:.5}
+.bat.won .brg.me i{animation-duration:.5s}.bat.lost .bbg{filter:saturate(.4)}
+@media (max-height:700px){.bch{height:64px}.bch .px{width:60px;height:60px}.bmid{min-height:70px}.bmsg{font-size:1.25rem}#rmap{max-height:44vh}}
+@media (prefers-reduced-motion:reduce){.sacre .rays,.brg i,.rf,.rt.at{animation:none}}
+.al7{display:flex;gap:6px;font-size:.92rem;line-height:1.3}
+.tabs:has(#tbroy:not([hidden])){grid-template-columns:repeat(4,1fr)}
 </style>
 </head>
 <body>
@@ -582,8 +632,11 @@ details.pli{margin-top:10px;border-top:1px solid var(--line)}details.pli>summary
   <button data-tab="world" class="active"><span>🗺️</span>Monde</button>
   <button data-tab="family"><span>👪</span>Famille</button>
   <button data-tab="journal"><span>📜</span>Journal</button>
+  <button data-tab="roy" id="tbroy" hidden><span>👑</span>Royaume</button>
 </nav>
 
+<div class="roy" id="roy" hidden></div>
+<div class="bat" id="bat" hidden></div>
 <div class="overlay" id="combat" hidden>
   <div class="cb"><div class="wrap">
     <div class="cb-top" id="cb-top"></div>
@@ -844,6 +897,11 @@ const ART={
   naufrageur:{h:{body:"#3a4650",hood:"#2a323a",mask:"#1e262c",weapon:"spear",angry:true,pants:"#2a2a30"}},
   sonneur:{h:{skin:"#7fa79a",body:"#2e3a3a",robe:true,head:"helmet",headColor:"#5a8a7a",weapon:"hammer",metal:"#6fae9a",eye:"#7fe0ee",angry:true}},
   moine:{h:{skin:"#7fa79a",body:"#4a4034",robe:true,hood:"#3a3228",weapon:"club",eye:"#e8fff4",angry:true}},
+  roibrume:{h:{skin:"#9ab8c0",body:"#22303c",armor:"#6f8a98",head:"crown",hood:"#1a242c",cape:"#141c24",weapon:"sword",metal:"#bff0ff",angry:true,eye:"#bff0ff",pants:"#1a2430"}},
+  roibrume2:{h:{skin:"#4fa0b8",body:"#1a4a5a",armor:"#c8a040",head:"crown",hair:"#7fe0ee",hairStyle:"long",cape:"#8a7a2a",weapon:"none",angry:true,eye:"#ffffff",pants:"#1a4a5a"}},
+  corbeval:{h:{body:"#2a2430",armor:"#8a90a0",hairStyle:"long",hair:"#14121a",cape:"#1a1620",weapon:"sword",angry:true,pants:"#1f1a26"}},
+  corbevale:{h:{body:"#3a2450",armor:"#8a90a0",hairStyle:"long",hair:"#14121a",cape:"#4a2a6a",weapon:"sword",pants:"#1f1a26"}},
+  karak:{h:{skin:"#d8a888",body:"#6a4a2a",armor:"#b89040",head:"crown",beard:"#e8e0d0",weapon:"hammer",pants:"#4a3420"}},
   aldemar2:{h:{skin:"#7fc0c8",body:"#12243a",armor:"#3f7a90",head:"crown",beard:"#bff0ff",cape:"#0c1a2c",weapon:"sword",metal:"#7fe0ee",angry:true,eye:"#7fe0ee",pants:"#101c2c"}},
   ysaure2:{h:{skin:"#a8e0e8",body:"#0f3a4a",robe:true,hairStyle:"long",hair:"#ffffff",head:"crown",weapon:"staff",orb:"#7fe0ee",trim:"#7fe0ee",cape:"#0a2430",belt:"#0a2430",eye:"#7fe0ee",angry:true}},
   ysaure:{h:{skin:"#dcecec",body:"#1f5a6a",robe:true,hairStyle:"long",hair:"#dff4f4",head:"crown",weapon:"staff",orb:"#bff0ff",trim:"#bff0ff",cape:"#123844",belt:"#123844",eye:"#1f8a9a"}},
@@ -973,10 +1031,12 @@ Object.assign(BOSSES,{
   vergue:{n:"Capitaine Vergue-Noire",sp:"vergue",lvl:14,hp:900,atk:31,def:8,tags:[],loc:"cote",minions:[["naufrageur",11],["naufrageur",11]],gold:700,xp:1700,d:"Elle éteint les phares et allume de faux feux. Dans le noir, tes coups manqueront plus souvent leur cible."},
   sonneur:{n:"Le Sonneur",sp:"sonneur",lvl:16,hp:1200,atk:33,def:10,tags:["lumiere"],loc:"iles",minions:[["moine",12]],gold:900,xp:2300,d:"Au troisième coup de cloche, tout ton groupe encaisse. Brise sa garde avant, et la cloche se tait."}
 });
+BOSSES.roibrume={n:"Le Roi de Brume",sp:"roibrume",lvl:18,hp:1300,atk:38,def:10,tags:[],loc:"ruines",zt:4,minions:[["spectre",14]],gold:2000,xp:4000,d:"Minuit. Sur les marches, la brume prend la forme de quelqu’un. À la moitié de ses forces, elle changera de visage."};
 /* Les étapes d’un chapitre qui ne coûtent qu’une cicatrice, comme un champion. */
 const MINI={vergue:1,sonneur:1};
 /* À la moitié de ses PV, un boss peut changer de visage. */
 const PH2={
+  roibrume:{sp:"roibrume2",n:"Le Roi sans visage",g:"maree",t:"La brume se déchire, et ce qui en sort n’a plus rien d’un homme."},
   aldemar:{sp:"aldemar2",n:"Aldemar, la marée noire",g:"maree",t:"Le roi se redresse, et la mer entière se lève avec lui."},
   ysaure:{sp:"ysaure2",n:"Ysaure, la marée noire",g:"maree",t:"La reine hurle un nom, et la mer entière lui répond."}};
 const CHAMPS={
@@ -1051,6 +1111,9 @@ const C4=(boss,bossT,after)=>[{t:"Demander conseil à l’Ancien",k:"flag",v:"el
   {t:"Relever le capitaine Morcant de sa garde",k:"champ",v:"morcant",sc:["La relève",["Morcant plante son épée entre deux pavés et s’y appuie, comme un homme très fatigué.","« Alors c’est fini ? … Bien. Dites au roi que personne n’est entré. »","Derrière lui, les portes s’ouvrent toutes seules sur un escalier qui descend. L’eau reste suspendue de chaque côté, comme des murs."]]},
   {t:"Descendre au palais sous la mer",k:"visit",v:"palais",sc:["Le trône",["Une voûte de verre, et la mer au-dessus. Des poissons passent là où il y avait des étoiles.",boss==="aldemar"?"Sur le trône de corail, un homme couronné tient une petite coquille brisée contre sa joue. Il ne lève pas les yeux.":"Deux trônes de corail. L’un est vide. Sur l’autre, une femme couronnée peigne ses cheveux blancs et chante une berceuse.",boss==="aldemar"?"« Tu viens de là-haut, dit-il. Raconte-moi. Est-ce qu’il y a encore des enfants, à Valbrume ? »":"« Tu n’es pas lui, dit-elle sans se retourner. Alors tu vas m’aider à le chercher. Reste. »"]]},
   {t:bossT,k:"boss",v:boss,after}];
+const C5=bossT=>[{t:"Écouter l’Ancien, à Valbrume",k:"flag",v:"elder5"},
+  {t:"Rallier trois peuples de la vallée",k:"voix",v:3,sc:["Trois voix",["L’Ancien compte sur ses doigts, puis recompte.","« C’est assez pour un sacre. Mais il y a un usage. Avant de porter la couronne, on passe une nuit sur le trône brisé, aux Ruines. Seul avec ce qui vient. »","« Et qu’est-ce qui vient ? » Il ne répond pas."]]},
+  {t:bossT,k:"boss",v:"roibrume",after:"sacre"}];
 const REINE_OUT=["Ysaure lâche son sceptre. Dans le silence, on entend de nouveau la mer.","« Mille ans que je retiens l’eau à bout de bras, souffle-t-elle. Je peux enfin la laisser entrer. »"];
 const SEAL="En voyant le sceau, l’Ancien pâlit : c’est celui des Aldor, une lignée de sorciers que l’on croyait éteinte.";
 const pactLine=()=>G.choices.pact==="accepted"?["Derrière toi, Mauve éclate de rire. « Merci pour la crypte, héros. Elle me revient, désormais. » Elle disparaît dans un tourbillon de fumée verte."]:[];
@@ -1111,6 +1174,16 @@ const CHAPTERS=[
     {id:"veuve",when:()=>true,t:"Chapitre IV : La reine noyée",
      intro:["La lignée {by.roi} a rendu le dernier roi d’Aldor au silence, et la brume s’était levée.","Elle est revenue ce matin. Aldemar n’était pas seul sous les eaux : la reine Ysaure vient de s’éveiller dans une maison vide.","« Elle appelle son mari, dit l’Ancien. Toute la nuit. Et la mer monte à chaque fois qu’elle n’obtient pas de réponse. »"],
      outro:REINE_OUT,steps:C4("ysaure","Affronter Ysaure, la reine noyée","adieu")}
+  ]},
+  {variants:[
+    {id:"poids",when:()=>couronneG(),t:"Chapitre V : Le poids de la couronne",
+     intro:["La couronne d’Aldor est posée sur la table de la cuisine, entre le pain et le sel. Personne n’ose débarrasser.","La nouvelle a passé le col, le marais et la mer. Dehors, des gens arrivent. Pas une armée : des chefs, des vieux, des porteurs de lettres. Ils attendent tous la même chose.","L’Ancien ferme la porte. « Tu l’as gardée. Alors ne la laisse pas décider toute seule. Une couronne sans royaume, c’est un nid sans oiseau : quelque chose finit par venir s’y coucher. »"],
+     outro:["Le soir, il ne reste que des miettes, des chapeaux perdus et un gobelin endormi sous une table.","Sur ta tête, la couronne a cessé de peser. C’est peut-être ça, le plus inquiétant."],
+     steps:C5("Passer la nuit sur le vieux trône, aux Ruines d’Aldor")},
+    {id:"trone",when:()=>true,t:"Chapitre V : Le trône vide",
+     intro:["Depuis que la brume est tombée, on voit loin. Et ce qu’on voit, c’est une vallée sans personne pour la tenir.","Les Corbeval arment leurs gens. Les nains sont revenus à Karak. Dans la crypte, la Cour compte ses morts et ses griffes. Chacun regarde le même siège, vide depuis mille ans.","L’Ancien ferme la porte. « Il y aura un roi avant l’hiver. La seule question, c’est de savoir si on aura le droit de le choisir. »"],
+     outro:["Le soir, il ne reste que des miettes, des chapeaux perdus et un gobelin endormi sous une table.","Demain, il y aura des lettres à lire, des murs à relever, et des gens qui n’étaient pas invités."],
+     steps:C5("Passer la nuit sur le vieux trône, aux Ruines d’Aldor")}
   ]}
 ];
 const txt=x=>typeof x==="function"?x():x;
@@ -1231,7 +1304,7 @@ COMPS.nolwenn={n:"Nolwenn",g:"f",cls:"rodeur",lvl:14,wT:3,aT:3,traits:["vif"],sw
    MISE À JOUR « LE ROI SANS TOMBEAU » : talismans, Puits des Brumes,
    exploits. Pour ajouter un talisman : une ligne dans TAL suffit.
    ===================================================================== */
-const VERSION="5.1",VERSION_N="Le sang et les saisons";
+const VERSION="6.0",VERSION_N="La Couronne de Valbrume";
 const RAR=[{n:"commun",c:"var(--muted)",sell:25},{n:"rare",c:"var(--xp)",sell:70},{n:"épique",c:"#a55ad8",sell:180},{n:"légendaire",c:"var(--accent)",sell:450}];
 /* hp, atk, def, gold : bonus permanents. crit, vamp, thorns, shield, regen, phx : effets de combat. */
 const TAL={
@@ -1252,6 +1325,9 @@ const TAL={
 };
 const FX_TXT={hp:p=>`${p<0?"−"+-p:"+"+p} % de PV`,atk:p=>`+${p} % d’attaque`,def:p=>`+${p} % de défense`,gold:p=>`+${p} % d’or en combat`,crit:p=>`+${p} % de coups critiques`,vamp:p=>`rend ${p} % des dégâts infligés en PV`,thorns:p=>`renvoie ${p} % des coups reçus`,shield:p=>`protection de ${p} % des PV au début de chaque combat`,regen:p=>`rend ${p} % des PV à chaque tour`,phx:()=>"fait renaître son porteur une fois par combat"};
 const EXPLOITS={
+  roi:{ic:"👑",n:"Une tête pour la couronne",d:"Monter sur le trône de Valbrume",ok:()=>!!G.roy},
+  vassaux:{ic:"🤝",n:"Garde tes ennemis tout près",d:"Prendre le serment d’un rival battu en duel",ok:()=>!!(CHR.stat&&CHR.stat.serment)},
+  royuni:{ic:"🏰",n:"D’une mer à l’autre",d:"Tenir les treize terres de la vallée",ok:()=>!!(CHR.stat&&CHR.stat.uni)},
   tete3:{ic:"🏅",n:"La première famille",d:"Devancer les Corbeval trois campagnes de suite",ok:()=>!!(CHR.stat&&CHR.stat.tete3)},
   flambeau:{ic:"🪑",n:"Passer la main",d:"Prendre sa retraite avant que la guerre ne décide",ok:()=>!!(CHR.stat&&CHR.stat.ret)},
   indemne:{ic:"🛡️",n:"Pas une égratignure",d:"Prendre sa retraite après 35 ans sans une cicatrice",ok:()=>!!(CHR.stat&&CHR.stat.ret0)},
@@ -1388,7 +1464,7 @@ function spr(name,over){if(name==="village"&&!over)over=villageLook();const key=
 /* ---------- Peintures ----------
    Les images sont dans le dossier art/. ART_K liste celles qui existent ; sans image, le jeu
    retombe sur l’ancien dessin (hors ligne avant le premier chargement, par exemple). */
-const ART_K=new Set("c_aldemar c_aldemar2 c_araignee c_bandit c_brakk c_cendre c_chevalier c_clerc_f_mace_1 c_clerc_f_mace_2 c_clerc_f_mace_3 c_clerc_f_scepter_1 c_clerc_f_scepter_2 c_clerc_f_scepter_3 c_clerc_m_mace_1 c_clerc_m_mace_2 c_clerc_m_mace_3 c_clerc_m_scepter_1 c_clerc_m_scepter_2 c_clerc_m_scepter_3 c_crabe c_crocgris c_cultiste c_dragon c_duelliste c_enfant_f c_enfant_m c_f_araignee c_f_crabe c_f_dragon c_f_follet c_f_golem c_f_loup c_f_ours c_f_rat c_f_salamandre c_f_sanglier c_f_serpent c_f_spectre c_fangenoir c_fauve c_follet c_gardealdor c_gardien_f_hammer_1 c_gardien_f_hammer_2 c_gardien_f_hammer_3 c_gardien_f_spear_1 c_gardien_f_spear_2 c_gardien_f_spear_3 c_gardien_m_hammer_1 c_gardien_m_hammer_2 c_gardien_m_hammer_3 c_gardien_m_spear_1 c_gardien_m_spear_2 c_gardien_m_spear_3 c_gladiateur c_gobelin c_golem c_gorrak c_grishka c_grukk c_guerrier_f_axe_1 c_guerrier_f_axe_2 c_guerrier_f_axe_3 c_guerrier_f_sword_1 c_guerrier_f_sword_2 c_guerrier_f_sword_3 c_guerrier_m_axe_1 c_guerrier_m_axe_2 c_guerrier_m_axe_3 c_guerrier_m_sword_1 c_guerrier_m_sword_2 c_guerrier_m_sword_3 c_ignara c_loup c_mage_f_book_1 c_mage_f_book_2 c_mage_f_book_3 c_mage_f_staff_1 c_mage_f_staff_2 c_mage_f_staff_3 c_mage_m_book_1 c_mage_m_book_2 c_mage_m_book_3 c_mage_m_staff_1 c_mage_m_staff_2 c_mage_m_staff_3 c_mauvenoire c_merevase c_moine c_morcant c_morvath c_naufrageur c_noye c_ours c_pincefer c_pyromancien c_rat c_ravageur c_rodeur_f_bow_1 c_rodeur_f_bow_2 c_rodeur_f_bow_3 c_rodeur_f_crossbow_1 c_rodeur_f_crossbow_2 c_rodeur_f_crossbow_3 c_rodeur_m_bow_1 c_rodeur_m_bow_2 c_rodeur_m_bow_3 c_rodeur_m_crossbow_1 c_rodeur_m_crossbow_2 c_rodeur_m_crossbow_3 c_s_araignee c_s_bandit c_s_crabe c_s_cultiste c_s_gardealdor c_s_gobelin c_s_golem c_s_loup c_s_noye c_s_ours c_s_salamandre c_s_sanglier c_s_serpent c_s_sirene c_s_spectre c_s_squelette c_s_troll c_salamandre c_sanglier c_sanstete c_selene c_serpent c_sirene c_sonneur c_sorciere c_spectre c_squelette c_tisseuse c_troll c_vergue c_ysaure c_ysaure2 l_arene l_bois l_camp l_champs l_cimetiere l_cite l_cote l_cour l_crypte l_forge l_foyer l_icone l_iles l_marais l_mines l_navire l_nuitcamp l_palais l_pic l_puits l_rempart l_ruines l_taverne l_titre l_vallee l_village l_village2 o_arbalete_1 o_arbalete_2 o_arbalete_3 o_arc_1 o_arc_2 o_arc_3 o_baton_1 o_baton_2 o_baton_3 o_cotte_1 o_cotte_2 o_cotte_3 o_epee_1 o_epee_2 o_epee_3 o_grimoire_1 o_grimoire_2 o_grimoire_3 o_hache_1 o_hache_2 o_hache_3 o_harnois_1 o_harnois_2 o_harnois_3 o_lance_1 o_lance_2 o_lance_3 o_marteau_1 o_marteau_2 o_marteau_3 o_masse_1 o_masse_2 o_masse_3 o_pourpoint_1 o_pourpoint_2 o_pourpoint_3 o_robe_1 o_robe_2 o_robe_3 o_sceptre_1 o_sceptre_2 o_sceptre_3 p_ancien p_anselin p_anselme p_aubert p_bran p_cade p_fabc p_fabf p_fabm p_fadc p_fadf p_fadm p_fanc p_fanf p_fanm p_farc p_farf p_farm p_febc p_febf p_febm p_fedc p_fedf p_fedm p_fenc p_fenf p_fenm p_ferc p_ferf p_ferm p_fjbc p_fjbf p_fjbm p_fjdc p_fjdf p_fjdm p_fjnc p_fjnf p_fjnm p_fjrc p_fjrf p_fjrm p_fossoyeur p_fv_c p_fv_f p_fv_m p_garde p_gauthier p_hilda p_liane p_louis p_mabc p_mabf p_mabm p_madc p_madf p_madm p_manc p_manf p_manm p_marc p_marf p_marm p_mauve p_mebc p_mebf p_mebm p_medc p_medf p_medm p_menc p_menf p_menm p_merc p_merf p_merm p_mjbc p_mjbf p_mjbm p_mjdc p_mjdf p_mjdm p_mjnc p_mjnf p_mjnm p_mjrc p_mjrf p_mjrm p_mv_c p_mv_f p_mv_m p_nolwenn p_odile p_page p_thrain u_aubeclaire u_braisier u_cade u_cloche u_crocrouge u_dernier u_ecaillemere u_fou u_langue u_lignee u_linceul u_maree u_mot u_passeur u_rois u_sansrepos u_veilleur u_veuve v_arene v_bois v_camp v_champs v_cimetiere v_cite v_cote v_cour v_crypte v_forge v_foyer v_icone v_iles v_marais v_mines v_navire v_nuitcamp v_palais v_pic v_puits v_rempart v_ruines v_taverne v_titre v_vallee v_village v_village2 x_aube x_fer x_feu x_foudre x_givre x_ombre x_sang".split(" "));
+const ART_K=new Set("c_corbeval c_corbevale c_karak c_piquier c_roibrume c_roibrume2 c_soldat l_bataille l_brumeroi l_conseil l_fort l_royaume l_sacre l_siege l_trone o_r_caserne o_r_couronne o_r_ferme o_r_fort o_r_marche p_chancelier p_corbeval p_corbevale p_karak v_brumeroi v_conseil v_royaume v_sacre v_trone c_aldemar c_aldemar2 c_araignee c_bandit c_brakk c_cendre c_chevalier c_clerc_f_mace_1 c_clerc_f_mace_2 c_clerc_f_mace_3 c_clerc_f_scepter_1 c_clerc_f_scepter_2 c_clerc_f_scepter_3 c_clerc_m_mace_1 c_clerc_m_mace_2 c_clerc_m_mace_3 c_clerc_m_scepter_1 c_clerc_m_scepter_2 c_clerc_m_scepter_3 c_crabe c_crocgris c_cultiste c_dragon c_duelliste c_enfant_f c_enfant_m c_f_araignee c_f_crabe c_f_dragon c_f_follet c_f_golem c_f_loup c_f_ours c_f_rat c_f_salamandre c_f_sanglier c_f_serpent c_f_spectre c_fangenoir c_fauve c_follet c_gardealdor c_gardien_f_hammer_1 c_gardien_f_hammer_2 c_gardien_f_hammer_3 c_gardien_f_spear_1 c_gardien_f_spear_2 c_gardien_f_spear_3 c_gardien_m_hammer_1 c_gardien_m_hammer_2 c_gardien_m_hammer_3 c_gardien_m_spear_1 c_gardien_m_spear_2 c_gardien_m_spear_3 c_gladiateur c_gobelin c_golem c_gorrak c_grishka c_grukk c_guerrier_f_axe_1 c_guerrier_f_axe_2 c_guerrier_f_axe_3 c_guerrier_f_sword_1 c_guerrier_f_sword_2 c_guerrier_f_sword_3 c_guerrier_m_axe_1 c_guerrier_m_axe_2 c_guerrier_m_axe_3 c_guerrier_m_sword_1 c_guerrier_m_sword_2 c_guerrier_m_sword_3 c_ignara c_loup c_mage_f_book_1 c_mage_f_book_2 c_mage_f_book_3 c_mage_f_staff_1 c_mage_f_staff_2 c_mage_f_staff_3 c_mage_m_book_1 c_mage_m_book_2 c_mage_m_book_3 c_mage_m_staff_1 c_mage_m_staff_2 c_mage_m_staff_3 c_mauvenoire c_merevase c_moine c_morcant c_morvath c_naufrageur c_noye c_ours c_pincefer c_pyromancien c_rat c_ravageur c_rodeur_f_bow_1 c_rodeur_f_bow_2 c_rodeur_f_bow_3 c_rodeur_f_crossbow_1 c_rodeur_f_crossbow_2 c_rodeur_f_crossbow_3 c_rodeur_m_bow_1 c_rodeur_m_bow_2 c_rodeur_m_bow_3 c_rodeur_m_crossbow_1 c_rodeur_m_crossbow_2 c_rodeur_m_crossbow_3 c_s_araignee c_s_bandit c_s_crabe c_s_cultiste c_s_gardealdor c_s_gobelin c_s_golem c_s_loup c_s_noye c_s_ours c_s_salamandre c_s_sanglier c_s_serpent c_s_sirene c_s_spectre c_s_squelette c_s_troll c_salamandre c_sanglier c_sanstete c_selene c_serpent c_sirene c_sonneur c_sorciere c_spectre c_squelette c_tisseuse c_troll c_vergue c_ysaure c_ysaure2 l_arene l_bois l_camp l_champs l_cimetiere l_cite l_cote l_cour l_crypte l_forge l_foyer l_icone l_iles l_marais l_mines l_navire l_nuitcamp l_palais l_pic l_puits l_rempart l_ruines l_taverne l_titre l_vallee l_village l_village2 o_arbalete_1 o_arbalete_2 o_arbalete_3 o_arc_1 o_arc_2 o_arc_3 o_baton_1 o_baton_2 o_baton_3 o_cotte_1 o_cotte_2 o_cotte_3 o_epee_1 o_epee_2 o_epee_3 o_grimoire_1 o_grimoire_2 o_grimoire_3 o_hache_1 o_hache_2 o_hache_3 o_harnois_1 o_harnois_2 o_harnois_3 o_lance_1 o_lance_2 o_lance_3 o_marteau_1 o_marteau_2 o_marteau_3 o_masse_1 o_masse_2 o_masse_3 o_pourpoint_1 o_pourpoint_2 o_pourpoint_3 o_robe_1 o_robe_2 o_robe_3 o_sceptre_1 o_sceptre_2 o_sceptre_3 p_ancien p_anselin p_anselme p_aubert p_bran p_cade p_fabc p_fabf p_fabm p_fadc p_fadf p_fadm p_fanc p_fanf p_fanm p_farc p_farf p_farm p_febc p_febf p_febm p_fedc p_fedf p_fedm p_fenc p_fenf p_fenm p_ferc p_ferf p_ferm p_fjbc p_fjbf p_fjbm p_fjdc p_fjdf p_fjdm p_fjnc p_fjnf p_fjnm p_fjrc p_fjrf p_fjrm p_fossoyeur p_fv_c p_fv_f p_fv_m p_garde p_gauthier p_hilda p_liane p_louis p_mabc p_mabf p_mabm p_madc p_madf p_madm p_manc p_manf p_manm p_marc p_marf p_marm p_mauve p_mebc p_mebf p_mebm p_medc p_medf p_medm p_menc p_menf p_menm p_merc p_merf p_merm p_mjbc p_mjbf p_mjbm p_mjdc p_mjdf p_mjdm p_mjnc p_mjnf p_mjnm p_mjrc p_mjrf p_mjrm p_mv_c p_mv_f p_mv_m p_nolwenn p_odile p_page p_thrain u_aubeclaire u_braisier u_cade u_cloche u_crocrouge u_dernier u_ecaillemere u_fou u_langue u_lignee u_linceul u_maree u_mot u_passeur u_rois u_sansrepos u_veilleur u_veuve v_arene v_bois v_camp v_champs v_cimetiere v_cite v_cote v_cour v_crypte v_forge v_foyer v_icone v_iles v_marais v_mines v_navire v_nuitcamp v_palais v_pic v_puits v_rempart v_ruines v_taverne v_titre v_vallee v_village v_village2 x_aube x_fer x_feu x_foudre x_givre x_ombre x_sang".split(" "));
 const au=k=>`art/${k}.webp`,hasArt=k=>ART_K.has(k),swk=o=>o?JSON.stringify(o):"";
 let _swm=null;
 function swMap(){if(_swm)return _swm;const m=_swm=new Map(),P={forge:"hilda",primes:"garde",tavern:"louis",arena:"aubert",cemetery:"fossoyeur",puits:"ancien",build:"anselin"};
@@ -1559,7 +1635,7 @@ function stepDone(s){
   switch(s.k){
     case"flag":return!!G.flags[s.v];case"level":return hero().lvl>=s.v;case"party":return G.party.length>=s.v;
     case"visit":return!!G.visited[s.v];case"champ":return!!G.champs[s.v];case"boss":return!!G.flags["boss_"+s.v];
-    case"kidAge":return kids().some(k=>(k.age||0)>=s.v);case"weapon":return hero().wT>=s.v;
+    case"kidAge":return kids().some(k=>(k.age||0)>=s.v);case"weapon":return hero().wT>=s.v;case"voix":return Object.keys(G.voix||{}).length>=s.v;
   }return false;
 }
 function goalLoc(){const s=curStep();if(!s)return null;if(s.k==="visit")return s.v;if(s.k==="boss")return BOSSES[s.v].loc;if(s.k==="champ")return CHAMPS[s.v].loc;if(s.v==="navire")return"cote";if(["flag","party","weapon"].includes(s.k))return"village";return null;}
@@ -1590,6 +1666,7 @@ async function checkProgress(){
 }
 const grukkAlly=()=>G.choices.grukk==="spared"||(G.worldSnap&&G.worldSnap.grukk==="spared");
 const HOOKS={
+  sacre:()=>sacre6(),
   /* Un familier dès les premiers jours : on choisit, il suit. */
   bete:async()=>{
     if((G.pets||[]).length||(G.eggs||[]).length)return;const K=["loup","ours","follet"],D={loup:"Il mord là où ça fait mal.",ours:"Il protège le plus blessé.",follet:"Il soigne le plus blessé."};
@@ -1697,7 +1774,8 @@ const VAR_LINES={
   fille:{why:"Ignara a la mémoire longue et la rage de son père.",visit:{pic:"« Il ne reste plus qu’à gravir le Pic de Cendre. Sens-tu la chaleur ? Elle est là-haut, et elle t’attend. »"}},
   roi:{why:"Un roi qui a tenu tête à la mort pendant mille ans ne tombera pas devant une épée tremblante."},
   usurpe:{why:"Ysaure n’aura aucune pitié pour ceux qui portent un nom de Valbrume."},
-  veuve:{why:"Le chagrin d’une reine peut noyer une vallée entière."}};
+  veuve:{why:"Le chagrin d’une reine peut noyer une vallée entière."},
+  poids:{why:"Une couronne pèse plus lourd qu’une épée."},trone:{why:"Un trône ne se garde pas à moitié prêt."}};
 function elderLine(s){
   const h=hero(),e=ef(h),p=`prêt${e}`,vid=G.ch<CHAPTERS.length?chap(G.ch).id:null;
   switch(s.k){
@@ -1711,6 +1789,7 @@ function elderLine(s){
     case"champ":return`« ${CHAMPS[s.v].n} t’attend ${LOC_IN[CHAMPS[s.v].loc]}. On ne force pas la porte d’un homme pareil : on le relève. »`;
     case"flag":if(s.v==="navire")return"« La mer ne se traverse pas à pied. Les pêcheurs de la côte savent encore construire un bateau. Il leur manque de l’or, pas du courage. »";if(s.v==="family")return"« La vallée a besoin d’héritiers autant que de héros. Il est temps de penser à fonder une famille : passe au Foyer. »";break;
     case"kidAge":return kids().length?`« Avant d’aller là-haut, emmène ton enfant voir la montagne. Il faut qu’il sache contre quoi tu te bats, au cas où. Attends qu’il ait ${s.v} ans. »`:"« Si tu ne redescends pas, qui se souviendra ? Il te faut un enfant à qui montrer cette montagne. Passe donc au Foyer. »";
+    case"voix":return"« Personne ne se couronne tout seul. Cinq peuples tiennent la vallée : les Corbeval au bois, les gobelins à leur camp, les nains à Karak, les gens de la côte, et Mauve dans son marais. Va les voir. Il te faut trois voix. Et souviens-toi de ce que tu leur as fait : eux s’en souviennent. »";
     case"weapon":return"« Avec ton arme actuelle, tu n’égratignerais même pas une écaille. Le forgeron sait désormais travailler les runes : va le voir. »";
   }
   return`« ${s.t}. »`;
@@ -1737,7 +1816,7 @@ function news(t){t=elid(t);(G.gz=G.gz||[]).push(t);if(G.gz.length>14)G.gz.shift(
 const CORB_SWAP={body:"#2a2230",armor:"#4a4458",plume:"#7a3aa0",cape:"#3a1a4a",headColor:"#4a4458",shieldColor:"#4a2a5a"};
 function rival(){if(!CHR.rival){CHR.rival={gen:1,heir:"Ysmaël",g:"m"};saveChr();}if(!G.rival)G.rival={honor:Math.min(25,3+4*CHR.lineages.length),beaten:0,met:false,allied:false,challenge:0};return G.rival;}
 const course=()=>({moi:Math.max(0,G.honor-(G.honA===undefined?G.honor:G.honA)),eux:G.rival?G.rival.pas||0:0});
-const enCourse=()=>!!(G&&!DAILY&&G.rival&&G.rival.met&&!G.rival.allied);
+const enCourse=()=>!!(G&&!DAILY&&!G.roy&&G.rival&&G.rival.met&&!G.rival.allied);
 /* Au printemps, les Corbeval se fixent un but : ce que ta lignée gagne d’ordinaire, à peu de chose près. */
 function rivAn(){const r=rival(),h=G.honH||[],m=h.length?h.reduce((a,b)=>a+b,0)/h.length:4+G.ch;
   G.honA=G.honor;r.pas=0;r.base=0;r.lead=0;r.but=Math.round(Math.max(3+G.ch,m)*rnd(.55,1)*({d:.8,r:1.2}[SND.d]||1));r.jd=ri(2,4);r.duAn=0;}
@@ -1745,7 +1824,7 @@ function meneur(){if(!enCourse()||G.phase!=="campagne")return;const r=G.rival,{m
   if(l)r.lead=l;}
 function rivGain(n){const r=rival();r.honor=Math.max(0,r.honor+n);r.pas=Math.max(0,(r.pas||0)+n);meneur();}
 function rivJour(d){const dire=t=>{if(t)news(t);};
-  if(!rival().met){if(G.ch>=1&&d>=3)dire(rivalNews());return;}
+  if(G.roy)return;if(!rival().met){if(G.ch>=1&&d>=3)dire(rivalNews());return;}
   if(!enCourse())return;const r=G.rival;if(r.but===undefined)rivAn();const v=Math.round(r.but*d/CAMPAGNE);if(v>r.base){const n=v-r.base;r.base=v;rivGain(n);}
   if(d===r.jd&&!r.challenge&&r.duAn!==G.an)dire(rivalNews());}
 function rivalNews(){
@@ -1962,7 +2041,7 @@ function renderTop(){
   $("#dleft").textContent=G.phase==="campagne"?` · ${G.jours} j`:"";$("#cal").title=G.phase==="campagne"?`${season().n} de l’an ${G.an} : encore ${jTxt(G.jours)} de campagne avant l’hiver`:`${season().n} de l’an ${G.an}`;
 }
 /* Tout ce qui compte maintenant, au même endroit : l’histoire, le contrat, le duel, ce qui vient d’ouvrir. */
-function renderGoal(){const s=curStep(),p=contrat(),R=G.rival,on=G.phase!=="hiver",l=[s?`<b>Objectif</b> ${esc(s.t)}`:"<b>Objectif</b> L’histoire est accomplie. Reste la lignée."];
+function renderGoal(){const s=curStep(),p=contrat(),R=G.rival,on=G.phase!=="hiver",l=[s?`<b>Objectif</b> ${esc(s.t)}${s.k==="voix"?` (${voixN()}/3) <span class="muted">· toucher pour la liste</span>`:""}`:G.roy?`<b>Royaume</b> ${royResume()}`:"<b>Objectif</b> L’histoire est accomplie. Reste la lignée."];
   if(G.cour&&on&&nuitDans()===0){const q=nuitP();l.push(`<b>Cet hiver</b> 🌑 Longue Nuit : <span class="${nuTxt(q)[1]}">${pct(q)} de chances de tenir</span>`);}
   if(occ()&&on)l.push(`<b>Occupé</b> <span class="neg">${esc(lordName(lordOf(G.occ.id)))} tient ${LOCS[G.occ.loc].n}</span>`);
   if(p&&on)l.push(p.st==="on"?`<b>Contrat</b> ${primeTxt(p)}${p.n>1?` (${Math.min(p.c,p.n)}/${p.n})`:""}, avant la fin du jour ${p.d}`:`<span class="muted"><b>Contrat</b> ${p.st==="done"?"rempli ✔":p.st==="pris"?"pris par les Corbeval":"délai dépassé"}</span>`);
@@ -1989,7 +2068,7 @@ function renderMap(){
       <circle class="ring" cx="${L.x}" cy="${L.y}" r="22"/>
       ${(v=>v?`<image href="${au(v)}" x="${L.x-19}" y="${L.y-19}" width="38" height="38" clip-path="url(#mc)"/><circle class="md" cx="${L.x}" cy="${L.y}" r="19"/>`:`<image href="${spr(k)}" x="${L.x-16}" y="${L.y-16}" width="32" height="32"/>`)(artKey(k))}
       <text class="nl" x="${L.x}" y="${L.y+(k==="iles"?33:36)}" text-anchor="middle">${esc(L.s)}</text>
-      ${k===goal&&k!==G.loc?`<text class="mk" x="${L.x+14}" y="${L.y-12}">❗</text>`:""}
+      ${voixAt(k)?`<text class="mk" x="${L.x+13}" y="${L.y-12}">👑</text>`:""}${k===goal&&k!==G.loc?`<text class="mk" x="${L.x+14}" y="${L.y-12}">❗</text>`:""}
       ${k===nl?`<text class="mk" x="${L.x-30}" y="${L.y-12}">💀</text>`:""}${CHR.legends.some(l=>!l.slain&&l.loc===k)||CHR.souls.some(x=>!x.freed&&x.loc===k)?`<text class="mk" x="${L.x-7}" y="${L.y-25}">☠️</text>`:""}
       ${questMarker(k)?`<circle class="qd" cx="${L.x+20}" cy="${L.y+12}" r="7"/><text class="qt" x="${L.x+20}" y="${L.y+16}" text-anchor="middle">?</text>`:""}</g>`;}
   h+=courMarks(un);
@@ -2019,7 +2098,7 @@ async function placeIntro(a){if(!PLACE_INTRO[a]||(CHR.seen&&CHR.seen[a]))return;
   await modal(`<div class="intro">${img(P.sp,P.sw,56)}<h3 style="margin:0">${esc(P.who)}</h3></div><p class="dlg">${esc(P.t)}</p>`,[{l:"Continuer",cls:"primary"}],{dismiss:false});renderLoc();}
 /* Puissance conseillée d’un lieu, à comparer à celle du héros. */
 const zonePow=k=>{const L=LOCS[k];return charPow({kind:"ref",refc:true,cls:hero().cls,lvl:Math.round((L.lv[0]+L.lv[1])/2),wT:ZT[k],aT:ZT[k],traits:[]});};
-const bossPow=id=>{const b=BOSSES[id];return Math.round(charPow({kind:"ref",refc:true,cls:hero().cls,lvl:b.lvl,wT:ZT[b.loc],aT:ZT[b.loc],traits:[]})*BP_K*(BP[id]||1.1)/5)*5;},BP_K=1.12,BP={grukk:1.12,fangenoir:1.12,grishka:1.12,ignarath:1.25,ignara:1.25,vergue:1.42,sonneur:1.5,aldemar:1.42,ysaure:1.42};
+const bossPow=id=>{const b=BOSSES[id];return Math.round(charPow({kind:"ref",refc:true,cls:hero().cls,lvl:b.lvl,wT:ztB(id),aT:ztB(id),traits:[]})*BP_K*(BP[id]||1.1)/5)*5;},BP_K=1.12,BP={roibrume:1.78,grukk:1.12,fangenoir:1.12,grishka:1.12,ignarath:1.25,ignara:1.25,vergue:1.42,sonneur:1.5,aldemar:1.42,ysaure:1.42};
 const zoneTxt=k=>{const z=zonePow(k),p=charPow(hero());return `Puissance conseillée : <b class="${p>=z*.97?"pos":p>=z*.8?"warn":"neg"}">${z}</b>`;};
 function renderLoc(){
   const k=G.loc,L=LOCS[k];let acts="";
@@ -2043,6 +2122,7 @@ function renderLoc(){
     const las=partyChars().some(c=>c.hp<charStats(c).hp*.6);
     acts+=`<button class="btn${las?"":" primary"} wide" data-a="explore">🔎 Fouiller les environs<br><small>${G.jours>1?`1 jour · il en reste ${G.jours}`:"dernier jour avant l’hiver"}</small></button><button class="btn${las?" primary":""} wide" data-a="reposer">⛺ Se reposer<br><small>1 jour · environ deux tiers des PV rendus</small></button><p class="muted wide" style="margin:2px 0 0;font-size:.9rem">🥾 Pour voyager, touche un lieu sur la carte.</p>`;
     const s=curStep();
+    if(voixAt(k))acts+=`<button class="btn primary wide" data-a="voix">👑 Demander la voix ${esc(PEUPLES[voixAt(k)].de)}<br><small>${voixN()} voix sur 3</small></button>`;
     if(s&&s.v==="navire"&&k==="cote")acts+=`<button class="btn primary wide" data-a="navire">⛵ Armer un navire<br><small>à partir de ${navPrix("mouette")} 🪙</small></button>`;
     if(s&&s.k==="champ"&&CHAMPS[s.v].loc===k)acts+=`<button class="btn danger wide" data-a="b:champ">⚔️ Affronter ${esc(CHAMPS[s.v].n)}</button>`;
     if(G.ch>3)for(const id in MINI)if(BOSSES[id].loc===k&&!G.flags["boss_"+id])acts+=`<button class="btn danger wide" data-a="b:${id}">⚔️ Affronter ${esc(BOSSES[id].n)}</button>`;
@@ -2156,7 +2236,7 @@ function badges(){
   document.querySelector('.tabs [data-tab="family"]').classList.toggle("dot",fam&&!$("#tab-family").classList.contains("active"));
   document.querySelector('.tabs [data-tab="journal"]').classList.toggle("dot",jr&&!$("#tab-journal").classList.contains("active"));
 }
-function renderAll(){if(!hero()||DAILY)return;if(!C&&!RUN&&LOCS[G.loc].safe){for(const c of partyChars())c.hp=charStats(c).hp;G.potions=Math.max(G.potions,potMax());}applyLocs();ensureYear();ensureGear();besace();renderTop();renderGoal();renderDays();renderBr();renderMap();renderStrip();renderLoc();badges();
+function renderAll(){if(!hero()||DAILY)return;if(!C&&!RUN&&LOCS[G.loc].safe){for(const c of partyChars())c.hp=charStats(c).hp;G.potions=Math.max(G.potions,potMax());}applyLocs();ensureYear();ensureGear();besace();renderTop();renderGoal();renderDays();renderBr();renderMap();renderStrip();renderLoc();badges();$("#tbroy").hidden=!G.roy;$("#tbroy").parentElement.style.gridTemplateColumns=G.roy?"repeat(4,1fr)":"";if(G.roy)$("#tbroy").classList.toggle("dot",royAbs()[0]>=2);
   if($("#tab-family").classList.contains("active"))renderFamily();
   if($("#tab-journal").classList.contains("active"))renderJournal();}
 
@@ -2182,13 +2262,14 @@ const refFixe=(lvl,rt)=>partyChars().map((c,i)=>mkAlly({id:"ref"+i,refHero:i===0
 function caler(en,tg,L,rt){if(!hero()||DAILY||RUN)return en;const P=refFixe(L,rt),b0=en.map(e=>[e.hp,e.atk]),set=k=>en.forEach((e,i)=>{e.hp=Math.max(4,Math.round(b0[i][0]*kHp(k)));e.atk=Math.max(1,Math.round(b0[i][1]*kAt(k)));}),p=N=>{let w=0;for(let i=0;i<N;i++)if(simBattle(en,P))w++;return w/N;};
   tg=Math.max(.12,Math.min(.95,tg+dif().t));let lo=Math.log(.12),hi=Math.log(14);for(let i=0;i<10;i++){const k=(lo+hi)/2;set(Math.exp(k));if(p(i<5?70:170)>=tg)lo=k;else hi=k;}set(Math.exp((lo+hi)/2));return en;}
 /* Les chances visées pour un groupe modèle, sans parade ni potion : bien jouer les dépasse largement. */
-const BOSS_TG={grukk:.5,fangenoir:.5,morvath:.42,selene:.42,ignarath:.36,ignara:.36,vergue:.44,sonneur:.38,aldemar:.3,ysaure:.3};
+const ztB=id=>BOSSES[id].zt??ZT[BOSSES[id].loc];
+const BOSS_TG={roibrume:.3,grukk:.5,fangenoir:.5,morvath:.42,selene:.42,ignarath:.36,ignara:.36,vergue:.44,sonneur:.38,aldemar:.3,ysaure:.3};
 /* Un groupe complet est un vrai avantage ; partir seul, un vrai risque. */
 const renfort=()=>.07*(partyChars().length-2);
 /* Ce que le modèle n’a pas : un familier, des parades, le style d’une arme. Le boss, lui, en tient compte. */
-const FORCE={grukk:2.2,fangenoir:2.2,grishka:2.2,morvath:1.6,selene:1.6,ignarath:2.3,ignara:2.3,vergue:2.3,sonneur:2.9,aldemar:2.8,ysaure:2.8};
+const FORCE={roibrume:4.4,grukk:2.2,fangenoir:2.2,grishka:2.2,morvath:1.6,selene:1.6,ignarath:2.3,ignara:2.3,vergue:2.3,sonneur:2.9,aldemar:2.8,ysaure:2.8};
 const plusFort=(en,k)=>{for(const e of en){e.hp=Math.round(e.hp*kHp(k));e.atk=Math.round(e.atk*kAt(k));}return en;};
-const calBoss=(id,en,plus=0)=>plusFort(caler(en,(BOSS_TG[id]||.4)+plus+renfort(),BOSSES[id].lvl,ZT[BOSSES[id].loc]),DAILY||RUN?1:FORCE[id]||1.5);
+const calBoss=(id,en,plus=0)=>plusFort(caler(en,(BOSS_TG[id]||.4)+plus+renfort(),BOSSES[id].lvl,ztB(id)),DAILY||RUN?1:FORCE[id]||1.5);
 const calGrand=(en,tg)=>caler(en,tg+renfort(),Math.max(...en.map(e=>e.lvl)),refTier());
 function pickTarget(){let r=Math.random();for(const [w,t] of TIER_W)if((r-=w)<0)return t;return .76;}
 function refParty(base,rt){const H=hero().lvl;return partyChars().map((c,i)=>{const lvl=Math.max(1,base-Math.max(0,H-c.lvl));return mkAlly({id:"ref"+i,refHero:i===0,kind:"ref",refc:true,cls:c.cls,lvl,spec:c.spec,traits:[],perk:c.perk,wT:rt,aT:rt,hp:99999});});}
@@ -2248,14 +2329,14 @@ async function runEvent(ev,L){
 
 /* ---------- Actions ---------- */
 async function locAction(a){
-  if(!traveling&&a==="navire")return navirePage();if(!traveling&&a==="b:champ")return champPreview(curStep().v);if(!traveling&&a.startsWith("b:"))return bossPreview(a.slice(2));
+  if(!traveling&&a==="navire")return navirePage();if(!traveling&&a==="voix"){const x=voixAt(G.loc);return x?voixPage(x):null;}if(!traveling&&a==="b:champ")return champPreview(curStep().v);if(!traveling&&a.startsWith("b:"))return bossPreview(a.slice(2));
   if(traveling||!(placeOpen(a)||a==="hiver"&&G.phase==="campagne"))return;
   await placeIntro(a);
   if(a==="elder"){
-    const first=!G.flags.elder1;G.flags.elder1=true;if(G.ch===3)G.flags.elder4=true;
+    const first=!G.flags.elder1;G.flags.elder1=true;if(G.ch===3)G.flags.elder4=true;if(G.ch===4)G.flags.elder5=true;
     if(G.ch<CHAPTERS.length){const cs=curStep(),nx=(cs.k==="flag"&&/^elder/.test(cs.v)&&(chap(G.ch).steps.slice(G.step+1).find(s=>!stepDone(s))||chap(G.ch).steps[G.step+1]))||cs;const goal=elderLine(nx);
       await story("L’Ancien de Valbrume",(G.ch===0&&first?txt(chap(0).intro).concat([goal]):[goal]).concat(G.ch===3&&CHR.aldorDone&&G.step===0?["« Attends. Ce sceau que ta famille garde… C’est celui des rois. S’il le voit, il hésitera. »"]:[]).concat(elderNudge()).concat(rumors()));}
-    else await story("L’Ancien de Valbrume",["« La vallée respire enfin. Repose-toi, entraîne tes enfants. Et si tu t’ennuies… le Puits, lui, n’a pas fini de parler. »"].concat(rumors()));
+    else await story("L’Ancien de Valbrume",[G.roy?pick(["« Un roi qui vient encore voir un vieux. Bien. Assieds-toi. Non, pas là, c’est mon siège. »","« On m’a demandé d’être ton chancelier. J’ai dit que j’étais mort. Ils ont failli me croire. »","« Une couronne, ça se porte sur la tête. Ne la laisse pas descendre plus bas. »"]):"« La vallée respire enfin. Repose-toi, entraîne tes enfants. Et si tu t’ennuies… le Puits, lui, n’a pas fini de parler. »"].concat(rumors()));
     checkProgress();
   }
   else if(a==="reposer")await reposer();
@@ -2333,6 +2414,7 @@ async function home(){
     cands.map((c,i)=>({l:`<span class="nm">${esc(c.name)}</span> <span class="jb">· ${esc(c.job)}</span>${tl(c)}`,cls:"pick",v:i})).concat([{l:"Plus tard",v:null}]));
   if(v===null||v===undefined)return;
   const partner=cands[v].name;G.partner=cands[v];conj();fait("💍",`${hero().name} épouse ${partner}, ${cands[v].job}.`);mem(hero(),`Épouse ${partner}, ${cands[v].job}.`);
+  if(cands[v].corb&&G.roy)royMariage();
   if(cands[v].corb){G.rival.allied=true;G.rival.challenge=0;addHonor(3);deed(`Alliance avec les Corbeval`);news(`Les ${G.family.name} et les Corbeval s’unissent par le mariage. Toute la vallée en parle.`);}
   G.married=true;G.flags.family=true;G.tries=0;G.expecting=false;save();
   sfx("legend");await scene({art:"village2",who:[hero(),visage(G.partner)],z:88,t:`${hero().name} et ${partner}`,p:["Tout Valbrume est là. Pour une soirée, on oublie les pillards et les sorciers.",cands[v].corb?"Au premier rang, les Corbeval applaudissent du bout des doigts.":"Mère Odile a sorti son violon. Elle n’aurait pas dû.","Au Foyer, vous pourrez désormais agrandir la famille : deux enfants au plus. Ils grandiront pendant tes campagnes, et l’un d’eux te succédera."]});
@@ -2347,16 +2429,16 @@ const mkGroup=(tpl,L,n)=>foes([tpl],n);
 /* Un boss face à un groupe : plus de PV et un coup de plus par compagnon, pour garder l’affrontement tendu. */
 const BOSS_N={hp:[1,1.75,2.5],hits:[0,1,2]};
 /* Attaque des boss selon la taille du groupe (réglée par simulation : environ 75 à 80 % de victoires au niveau du boss, équipement du chapitre). */
-const BOSS_K={grukk:[3.8,4.05,4.6],morvath:[3.85,5.3,6.7],ignarath:[2.65,3.75,4.95],aldemar:[4.45,5.1,6.25],ysaure:[4.45,5.1,6.7],vergue:[3.35,4,5],sonneur:[3.7,4.4,5.5]};
-const BOSS_H={grukk:2.1,morvath:2.4,ignarath:1.9,aldemar:1.95,ysaure:2.05,vergue:1.75,sonneur:1.95},CHAMP_K=[1,1];
-const BOSS_FAM={grukk:"grukk",grishka:"grukk",fangenoir:"grukk",morvath:"morvath",selene:"morvath",ignarath:"ignarath",ignara:"ignarath",aldemar:"aldemar",ysaure:"ysaure",vergue:"vergue",sonneur:"sonneur"};
+const BOSS_K={roibrume:[4.45,5.1,6.25],grukk:[3.8,4.05,4.6],morvath:[3.85,5.3,6.7],ignarath:[2.65,3.75,4.95],aldemar:[4.45,5.1,6.25],ysaure:[4.45,5.1,6.7],vergue:[3.35,4,5],sonneur:[3.7,4.4,5.5]};
+const BOSS_H={roibrume:1.95,grukk:2.1,morvath:2.4,ignarath:1.9,aldemar:1.95,ysaure:2.05,vergue:1.75,sonneur:1.95},CHAMP_K=[1,1];
+const BOSS_FAM={roibrume:"roibrume",grukk:"grukk",grishka:"grukk",fangenoir:"grukk",morvath:"morvath",selene:"morvath",ignarath:"ignarath",ignara:"ignarath",aldemar:"aldemar",ysaure:"ysaure",vergue:"vergue",sonneur:"sonneur"};
 function makeBoss(id){const b=BOSSES[id],n=Math.min(3,partyChars().length);let hp=b.hp*BOSS_N.hp[n-1]*BOSS_H[BOSS_FAM[id]],atk=b.atk*(BOSS_K[BOSS_FAM[id]]||[1,1.5,2])[n-1];const v=chap(G.ch);
   if(v&&v.bossMod&&!MINI[id]){hp*=v.bossMod.hp||1;atk*=v.bossMod.atk||1;}
   if((id==="morvath"||id==="selene")&&G.choices.pact==="accepted")hp*=.7;
   if((id==="ignarath"||id==="ignara")&&grukkAlly())hp*=.8;
   if(id==="aldemar"&&CHR.aldorDone)hp*=.8;
   if(id==="aldemar"&&G.choices.dragon==="pact")atk*=1.07;
-  return {bossId:id,boss:true,big:true,named:true,n:b.n,sp:b.sp,lvl:b.lvl,hp:Math.round(hp),atk:Math.round(atk),def:b.def,tags:b.tags,xp:b.xp,gold:b.gold,extra:BOSS_N.hits[n-1]};}
+  return {bossId:id,boss:true,big:true,named:true,n:id==="roibrume"&&couronneG()?`Le reflet ${deN(hero().name)}`:b.n,sp:b.sp,lvl:b.lvl,hp:Math.round(hp),atk:Math.round(atk),def:b.def,tags:b.tags,xp:b.xp,gold:b.gold,extra:BOSS_N.hits[n-1]};}
 function makeChampion(id,lvl){const c=CHAMPS[id];return {...makeEnemy(c.tpl,lvl||c.lvl,{n:c.n,swap:c.swap,hp:3*CHAMP_K[0],atk:1.4*CHAMP_K[1],r:3,big:true}),champ:id,named:true};}
 /* ---------- Moteur de combat (partagé par l’estimation et le vrai combat) ---------- */
 function resMult(tags,type){let m=1;if(type==="phys"&&tags.includes("phys"))m*=2/3;if(type==="magie"&&tags.includes("magie"))m*=2/3;if(type==="lumiere"&&tags.includes("lumiere"))m*=1.5;return m;}
@@ -2623,7 +2705,8 @@ async function bossPreview(q){
   const notes=[];
   if((id==="morvath"||id==="selene")&&G.choices.pact==="accepted"){tg+=.08;notes.push("Le sortilège de Mauve l’a affaibli.");}
   if((id==="ignarath"||id==="ignara")&&grukkAlly()){tg+=.06;notes.push("Fidèles à la promesse de Grukk, ses gobelins ont harcelé le dragon toute la nuit : il est blessé.");}
-  if(PH2[id]){if(G.choices.cloche==="sonnee"){min=[];tg+=.05;notes.push("Depuis le dernier coup de cloche, sa garde repose en paix.");}if(G.choices.navire==="hirondelle"){tg+=.05;notes.push("L’Hirondelle pilonne la voûte depuis l’aube.");}}
+  if(id==="roibrume"){const n=voixN();if(couronneG()){tg-=.03;notes.push("Il porte ton visage, et la couronne le nourrit.");}tg+=.03*Math.max(0,n-2);notes.push(n>3?"Dans le noir, plus loin, ceux qui t’ont donné leur voix ont allumé des feux. Beaucoup de feux.":"Dans le noir, plus loin, ceux qui t’ont donné leur voix ont allumé des feux.");}
+  else if(PH2[id]){if(G.choices.cloche==="sonnee"){min=[];tg+=.05;notes.push("Depuis le dernier coup de cloche, sa garde repose en paix.");}if(G.choices.navire==="hirondelle"){tg+=.05;notes.push("L’Hirondelle pilonne la voûte depuis l’aube.");}}
   if(id==="aldemar"&&CHR.aldorDone){tg+=.05;notes.push("Le Sceau d’Aldor brille à ton cou : en le voyant, le roi hésite.");}
   if(id==="aldemar"&&G.choices.dragon==="pact")notes.push("Le dragon que tu as laissé partir tourne au-dessus des tours : il redonne courage à son père.");
   if(id==="ysaure"&&cv&&cv.id==="usurpe")notes.push("Le vol de la couronne a décuplé sa colère.");
@@ -3087,6 +3170,7 @@ function endLineage(end,h){
   if(nem&&nem.legend){const lg=CHR.legends.find(l=>l.id===nem.legend);if(lg)legend=lg;}
   else if(nem&&!nem.boss&&nem.tpl&&EN[nem.tpl]){legend={id:rid(),n:nem.n,kind:nem.kind||EN[nem.tpl].n,tpl:nem.tpl,sp:nem.sp||EN[nem.tpl].sp,swap:nem.swap,lvl:nem.lvl+1,loc:nem.loc,victims:nem.victims.slice(),lineage:G.family.name,relic:h?`${CLASSES[h.cls].w.toLowerCase()==="épée"?"l’épée":"l’arme"} ${deN(h.name)}`:"une relique familiale",slain:false};CHR.legends.push(legend);}
   CHR.lineages.push({name:G.family.name,gens:G.family.gen,end,reached:G.ch<CHAPTERS.length?chap(G.ch).t:"Toutes les épreuves accomplies",deeds:G.deeds.slice(),an:G.an});
+  if(G.roy)CHR.roy={n:G.family.name,sur:G.roy.sur,an:G.an,terres:royMine().length};
   const bt=gears().filter(i=>i.s==="b").sort((a,b)=>b.r-a.r||b.lv-a.lv)[0];if(bt)CHR.heirloom={k:bt.b,lv:bt.lv,own:bt.own.slice(-3)};else delete CHR.heirloom;
   {const w=h&&gears().filter(i=>i.s==="w"&&(i.by===h.id||i.nm)).sort((a,b)=>(b.by===h.id)-(a.by===h.id))[0];if(w&&(w.r||memRank(w)||w.nm))CHR.heirW={...JSON.parse(JSON.stringify(w)),by:null,up:0,own:(w.own||[]).slice(-2)};else delete CHR.heirW;}
   CHR.bq=Math.floor(Math.min(G.gold,abri())/2);saveChr();return legend;
@@ -3124,13 +3208,14 @@ async function heroDeath(c){
   if(["ruines","crypte","marais"].includes(G.loc)&&c.ctx.type!=="soul"){soul={id:tomb.id,g:h.g,n:h.name,full:tomb.n,loc:G.loc,lvl:h.lvl+2,freed:false,lineage:G.family.name};CHR.souls.push(soul);}
   if(c.ctx.type==="legend"){const lg=CHR.legends.find(l=>l.id===c.ctx.id);if(lg){lg.victims.push(h.name);lg.lvl++;}}
   saveChr();
-  if(!G.nemesis&&ld)G.nemesis={cour:ld.id,n:lordName(ld),kind:EN[ld.tpl].n,tpl:ld.tpl,swap:ld.sw,lvl:k.lvl,loc:ld.loc,victims:[h.name]};
+  const nemR=c.ctx.type==="roy"?{boss:1,n:k.n,victims:[h.name]}:null;if(nemR){const F=G.roy&&G.roy.F[c.ctx.id];if(F)(F.sang=F.sang||[]).push(h.name);}
+  else if(!G.nemesis&&ld)G.nemesis={cour:ld.id,n:lordName(ld),kind:EN[ld.tpl].n,tpl:ld.tpl,swap:ld.sw,lvl:k.lvl,loc:ld.loc,victims:[h.name]};
   else if(!G.nemesis){G.nemesis=k.boss?{boss:k.bossId,n:k.n,sp:k.sp,victims:[h.name]}
     :c.ctx.type==="legend"?{legend:c.ctx.id,n:k.n,kind:EN[k.tpl].n,tpl:k.tpl,sp:k.sp,swap:k.swap,lvl:k.lvl,loc:G.loc,victims:[h.name]}
     :{n:k.named?k.n:pick(NEM_NAMES),kind:EN[k.tpl]?EN[k.tpl].n:k.n,tpl:k.tpl,sp:k.sp,swap:k.swap,lvl:k.lvl+2,loc:G.loc,victims:[h.name]};}
   else{G.nemesis.victims.push(h.name);if(!G.nemesis.boss)G.nemesis.lvl++;}
   delete G.chars[h.id];
-  const nem=G.nemesis,first=nem.victims.length===1;
+  const nem=nemR||G.nemesis,first=nem.victims.length===1;
   fait("⚱️",`${h.name}, ${Math.floor(h.age||0)} ans, tombe face à ${k.n}.`);news(`⚱️ ${h.name} est tombé${ef(h)} face à ${k.n}.`);
   await sceneMort(h,[`${h.name} s’effondre face à ${k.n}. Ses compagnons ramènent son corps à Valbrume.`,first&&!nem.boss&&!nem.cour&&!k.named?`Les survivants n’oublieront jamais cette bête : ils l’appellent désormais ${nem.n}.`:ld&&first?`Dans la brume, quelqu’un applaudit lentement.`:`${nem.n} compte une victime de plus dans ta famille.`].concat(lt).concat(soul?[`Son âme, prisonnière des brumes de ${LOCS[soul.loc].n}, ne trouvera pas le repos…`]:[]));
   await succession(h,{end:`éteinte face à ${k.n}`,death:true});
@@ -3196,6 +3281,7 @@ async function succession(h,o){
   if(o.death&&nem)lines.push(nem.boss?`Vaincre ${nem.n} accomplira à la fois la quête et la vengeance.`:`On dit ${queN(nem.n)} rôde toujours vers ${LOCS[nemLoc()||nem.loc].n}. Un crâne 💀 marque l’endroit sur la carte.`);
   lines.push(...gearT);if(talT)lines.push(talT);
   await scene({art:o.retire?"village2":"cimetiere",who:[heir],z:100,t:`${heir.name} ${G.family.name}`,p:lines});
+  if(G.roy)await royHerite(h,heir,!!o.retire);
 }
 
 async function askName(cur,title){
@@ -4297,11 +4383,11 @@ function nuitPlay(D,o){return new Promise(res=>{
       else if(v.k==="pow"){sfx(v.p==="cloche"?"parry":"ult");flash({feu:"#ff7a2c",cloche:"#bfe0ff",aube:"#fff0b0"}[v.p]);shakeN();say({feu:"Feu grégeois !",cloche:"La cloche de Valbrume !",aube:"L’aube, un instant !"}[v.p]);if(v.p==="feu"){const l=F.querySelectorAll(".nl")[N.d[0].lane];l.classList.remove("fl0");void l.offsetWidth;l.classList.add("fl0");}}}N.ev.length=0;};
   const shakeN=()=>{F.classList.remove("shake");void F.offsetWidth;F.classList.add("shake");};
   const wv=[15,29,43,56],wn=["Deuxième vague","Troisième vague","Quatrième vague","Dernière vague !"];let wi=0;
-  const fin=()=>{if(stop)return;stop=true;F.onpointerdown=null;el.classList.add(N.over==="win"?"won":"lost");say(N.over==="win"?"L’aube se lève !":"La palissade cède…",N.over==="win"?"good":"bad");sfx(N.over==="win"?"legend":"lose");setTimeout(()=>{el.hidden=true;el.className="nuit";el.innerHTML="";res(N);},1700*Math.max(.05,PACE));};
+  const fin=()=>{if(stop)return;stop=true;F.onpointerdown=null;el.classList.add(N.over==="win"?"won":"lost");say(N.over==="win"?"L’aube se lève !":"La palissade cède…",N.over==="win"?"good":"bad");sfx(N.over==="win"?"legend":"lose");setTimeout(()=>{if(el._n===moi){el.hidden=true;el.className="nuit";el.innerHTML="";}res(N);},1700*Math.max(.05,PACE));};
   say("Ils arrivent !","bad");sfx("charge");
-  const loop=ts=>{if(stop)return;if(G!==A){stop=true;el.hidden=true;return;}const dt=Math.min(.05,(ts-(last||ts))/1000)/Math.max(.02,PACE);last=ts;if(!document.hidden&&!paused){let r=dt;while(r>0&&!N.over){const q=Math.min(.05,r);nuitStep(N,q);r-=q;if(window.NUBOT)nuitBot(N,q,.8,window.NUBOT);}while(wi<4&&N.t>=wv[wi]){say(wn[wi]);wi++;}events();draw();}if(N.over)return fin();requestAnimationFrame(loop);};requestAnimationFrame(loop);});}
+  const moi=el._n={};const loop=ts=>{if(stop)return;if(el._n!==moi){stop=true;return;}if(G!==A){stop=true;el.hidden=true;return;}const dt=Math.min(.05,(ts-(last||ts))/1000)/Math.max(.02,PACE);last=ts;if(!document.hidden&&!paused){let r=dt;while(r>0&&!N.over){const q=Math.min(.05,r);nuitStep(N,q);r-=q;if(window.NUBOT)nuitBot(N,q,.8,window.NUBOT);}while(wi<4&&N.t>=wv[wi]){say(wn[wi]);wi++;}events();draw();}if(N.over)return fin();requestAnimationFrame(loop);};requestAnimationFrame(loop);});}
 const nuitDue=()=>!!(G.cour&&G.nuitAn&&G.an>=G.nuitAn&&placeOpen("cour"));
-function nuitArgs(tr){const D=nuitTeam().map(c=>({c,cls:c.cls,p:nuPow(c)})),z=courZones(),pool=[...new Set(z.flatMap(k=>LOCS[k].en))].slice(-7);return[D,{lords:tr?[]:lords(),pal:bld("palissade"),kids:kids().filter(k=>!k.cls&&k.age>=5).length,pool,df:tr?.86:[.9,1,1.05,1.1,1.15][Math.min(4,G.family.nuits||0)]}];}
+function nuitArgs(tr){const D=nuitTeam().map(c=>({c,cls:c.cls,p:nuPow(c)})),z=courZones(),pool=[...new Set(z.flatMap(k=>LOCS[k].en))].slice(-7);return[D,{lords:tr?[]:lords(),pal:bld("palissade"),kids:kids().filter(k=>!k.cls&&k.age>=5).length,pool,df:(tr?.86:[.9,1,1.05,1.1,1.15][Math.min(4,G.family.nuits||0)])*(G.roy?royNuit():1)}];}
 /* Les chances de la nuit, pour un joueur ordinaire, et ce qui les ferait bouger. Le calcul est gardé tant que rien ne change. */
 let NUC={};
 function nuitP(sans,pal){const [D,o]=nuitArgs();if(sans)o.lords=o.lords.filter(l=>l.id!==sans);if(pal)o.pal=pal;o.lords=o.lords||[];const k=[D.map(d=>d.cls+d.p.toFixed(2)),o.lords.map(l=>l.id+l.rk+l.f),o.pal,o.kids,o.df].join();if(NUC.k0!==G.an)NUC={k0:G.an};if(NUC[k]===undefined){let w=0;for(let i=0;i<40;i++)w+=nuitSim(D,o,.6).over==="win"?1:0;NUC[k]=w/40;}return NUC[k];}
@@ -4338,6 +4424,7 @@ const SND_KEY="valbrume-son";
 let SND={s:1,m:1,p:1,f:0};try{SND={...SND,...JSON.parse(localStorage.getItem(SND_KEY)||"{}")};}catch(e){}
 let AC=null,busM=null,busS=null,musT=0,musI=0,motif=null,motifM="";
 const MOODS={
+  royaume:{b:88,r:174.61,sc:[0,2,4,5,7,9,11],w:"triangle",v:.45,den:.65},
   titre:{b:62,r:146.83,sc:[0,2,3,5,7,9,10],w:"triangle",v:.5,den:.6},
   village:{b:80,r:196,sc:[0,2,4,5,7,9,10],w:"triangle",v:.45,den:.7},
   sauvage:{b:70,r:146.83,sc:[0,2,3,5,7,8,10],w:"triangle",v:.42,den:.5},
@@ -4346,7 +4433,7 @@ const MOODS={
   nuit:{b:52,r:110,sc:[0,2,3,7,8,10,12],w:"sine",v:.55,den:.35},
   boss:{b:142,r:123.47,sc:[0,1,3,5,6,8,11],w:"sawtooth",v:.2,den:.85,dr:1},
   combat:{b:126,r:146.83,sc:[0,2,3,5,7,8,11],w:"triangle",v:.4,den:.75,dr:1}};
-function mood(){const t=$("#title");if(t&&!t.hidden)return"titre";if(!$("#nuit").hidden)return"boss";if(C)return["boss","legend","lord"].includes(C.ctx.type)?"boss":"combat";if(RUN)return"puits";if(!G||!hero())return"titre";return G.nuit?"nuit":LOCS[G.loc].safe?"village":["cote","cite"].includes(G.loc)?"mer":"sauvage";}
+function mood(){const t=$("#title");if(t&&!t.hidden)return"titre";if(!$("#nuit").hidden||!$("#bat").hidden)return"boss";if(!C&&!$("#roy").hidden)return"royaume";if(C)return["boss","legend","lord","roy"].includes(C.ctx.type)?"boss":"combat";if(RUN)return"puits";if(!G||!hero())return"titre";return G.nuit?"nuit":LOCS[G.loc].safe?"village":["cote","cite"].includes(G.loc)?"mer":"sauvage";}
 function audioInit(){
   if(AC){if(AC.state!=="running"&&!document.hidden)AC.resume().catch(()=>{});return;}
   const K=window.AudioContext||window.webkitAudioContext;if(!K||(!SND.s&&!SND.m))return;
@@ -4408,22 +4495,500 @@ const SEA=`<g><path d="M0 312 Q45 300 90 310 T180 306 T270 304 T360 296 L360 400
 
 /* ---------- Épilogue et nouveautés ---------- */
 async function epilogue(){
-  const g=G.family.gen,roi=G.choices.roi;treeSync();sfx("win");
-  await modal(`<div class="center">${img("cite",null,96)}</div><h3 class="center">Épilogue</h3><div class="story">
-    <p>${roi==="couronne"?`On raconte que, certains soirs, une lumière brûle au sommet d’Aldor-la-Noyée, et que les ${esc(G.family.name)} y tiennent conseil avec la brume.`:"Ce matin-là, pour la première fois depuis mille ans, on a vu la mer depuis le clocher de Valbrume."}</p>
+  const g=G.family.gen;treeSync();sfx("win");
+  const v=await modal(`${hasArt("l_royaume")?`<div class="mban" style="background-image:url(${au("l_royaume")});height:190px"></div>`:""}<h3 class="center">Le royaume de Valbrume</h3><div class="story">
     <p>Il aura fallu ${g} génération${g>1?"s":""}, ${G.an} année${G.an>1?"s":""} et ${G.family.history.length?`${G.family.history.length} nom${G.family.history.length>1?"s":""} gravé${G.family.history.length>1?"s":""} dans l’histoire de la famille`:"une seule vie"}.</p>
-    <p>${esc(hero().name)} s’assoit sur la margelle du vieux puits. En bas, quelqu’un fredonne une chanson que l’on chantait déjà chez les ${esc(G.family.name)}.</p></div>
-    <p class="muted">L’histoire est terminée, mais pas ta lignée : le Puits des Brumes n’a pas de fond, et ce que tu as choisi pèsera sur ceux qui viendront après toi.</p>`,[{l:"🌳 Voir l’arbre de la famille",v:"tree"},{l:"Continuer",cls:"primary",v:"ok"}],{dismiss:false}).then(v=>v==="tree"?treePage():null);
+    <p>Du balcon, on voit toute la vallée. Les champs, le bois, le marais, la mer. ${esc(hero().name)} connaît chaque chemin : il n’y en a pas un où quelqu’un n’a pas essayé de l’abattre.</p>
+    <p>Certains de ceux-là attendent en bas, le genou à terre. Les autres attendent plus loin, debout.</p></div>
+    <p class="muted">Le trône est ouvert : un nouvel onglet <b>Royaume</b>, et un bouton sur l’écran d’accueil.</p>`,[{l:"👑 Monter sur le trône",cls:"primary",v:"roy"},{l:"Plus tard",v:"ok"}],{dismiss:false});
+  if(v==="roy")setTimeout(()=>openRoy(),60);
 }
 function markVer(){CHR.ver=VERSION;saveChr();}
 async function nouveautes(){
-  const l=(G&&G.m51)||[];
-  await modal(`${hasArt("l_titre")?`<div class="mban" style="background-image:url(${au("l_titre")});height:150px"></div>`:""}<h3>${VERSION_N}</h3><p class="muted">Mise à jour ${VERSION}. Rien de plus à lire : les règles d’avant, qui tiennent enfin leurs promesses.</p>
-    ${[["🌱","Une campagne, deux ans","Tes enfants grandissent pendant que tu joues. Chaque hiver, tu choisis ce qu’ils apprennent. Et toi, tu vieillis."],["⛰️","Des lieux qui ne bougent plus","Chaque lieu a sa force, fixée une fois pour toutes. Trop fort pour eux ? Ils s’enfuient. Les grands ennemis, eux, t’attendent."],["⚔️","Deux armes par classe, deux façons de jouer","Chaque objet a un seul pouvoir, dit en une phrase. L’épée riposte, la hache achève. Avant un boss, tu choisis."],["🌑","Une Longue Nuit qu’on peut perdre","Tes chances s’affichent dès le printemps. Chasse la Cour, bâtis, recrute, ou des maisons brûleront."],["🔥","Les braises, au Puits seulement","Une descente par campagne. Le feu brûle le temps de la descente. À la retraite, tu lègues un trait, pas une braise."],["🗺️","Le jour, et c’est tout","Voyager, fouiller, te reposer. La nuit rend un tiers des forces, le village rend tout."]].map(([i,n,d])=>`<div class="card item"><span class="pic">${i}</span><span class="eqt"><span class="nm">${n}</span><span class="tl muted">${d}</span></span></div>`).join("")}
-    ${l.length?`<h4>Ce qui a changé dans ta partie</h4>${l.map(x=>`<p class="tl">${esc(x)}</p>`).join("")}`:""}`,[{l:"Reprendre",cls:"primary"}],{dismiss:false});
+  const l=(G&&G.m51)||[],v=G&&hero()&&!G.roy&&G.ch===4?VOIX.map(k=>`${PEUPLES[k].n} : ${souvenir(k).charAt(0).toLowerCase()+souvenir(k).slice(1)}`):[];
+  await modal(`${hasArt("l_sacre")?`<div class="mban" style="background-image:url(${au("l_sacre")});height:150px"></div>`:""}<h3>${VERSION_N}</h3><p class="muted">Mise à jour ${VERSION}. L’histoire ne s’arrête plus au bord de la mer.</p>
+    ${[["👑","Chapitre V : monter sur le trône","Cinq peuples, trois voix à gagner, et une nuit sur le vieux trône. Puis le sacre."],["🗺️","Un nouveau mode : le Royaume","La même vallée, vue d’en haut. Des terres à prendre, à bâtir, à défendre. Un bouton l’ouvre depuis l’écran d’accueil."],["🏴","Tes adversaires de toujours","Les Corbeval, les gobelins, la Cour, le dragon : ils se souviennent de ce que tu leur as fait. Certains te suivront, d’autres non."],["🚩","Ta famille mène les troupes","Ton héros, tes grands enfants, tes compagnons et tes vassaux portent chacun une bannière. Ton équipement compte toujours."],["🌫️","La couronne a un prix","Gardée, elle te donne une armée de noyés, et veut régner à ta place. Brisée, tu ne tiens que par la confiance des gens."],["🌙","Le royaume travaille sans toi","Récoltes et expéditions continuent quand le jeu est fermé."]].map(([i,n,d])=>`<div class="card item"><span class="pic">${i}</span><span class="eqt"><span class="nm">${n}</span><span class="tl muted">${d}</span></span></div>`).join("")}
+    ${v.length?`<h4>Ce qu’ils ont retenu de toi</h4>${v.map(x=>`<p class="tl">${esc(x)}</p>`).join("")}`:l.length?`<h4>Ce qui a changé dans ta partie</h4>${l.map(x=>`<p class="tl">${esc(x)}</p>`).join("")}`:""}`,[{l:"Reprendre",cls:"primary"}],{dismiss:false});
   if(G)delete G.m51;markVer();save();
 }
 
+/* =====================================================================
+   LA COURONNE (6.0) — chapitre V : cinq voix, un vieux trône, un sacre.
+   Chaque peuple se souvient de ce que la lignée a fait pendant la campagne.
+   ===================================================================== */
+const couronneG=()=>!!G&&(G.choices.roi?G.choices.roi==="couronne":!!(G.variants&&G.variants[3]!==undefined&&chap(3).id==="usurpe"));
+const souv=(c=hero())=>c&&c.g==="f"?"reine":"roi",leSouv=(c=hero())=>c&&c.g==="f"?"la reine":"le roi";
+/* Une image peinte par son nom, avec l’ancien dessin en secours. */
+const paint=(k,size,sp,sw,cls="")=>hasArt(k)?ptag(k,size,cls,sp,sw):img(sp,sw,size,cls);
+const dragonVif=()=>G.choices.dragon==="pact";
+const questOk=k=>!!(G.quests[k]&&G.quests[k].st==="done");
+/* Les peuples de la vallée. ch() : leur chef, tel que la campagne l’a laissé. */
+const PEUPLES={
+  corb:{n:"Les Corbeval",de:"des Corbeval",c:"#7a4ab0",loc:["bois"],tpl:"chevalier",q:1.12,aime:"charge",vie:"noble",
+    ch:()=>{const R=(rival(),CHR.rival),f=R.g==="f";return{n:`${R.heir} Corbeval`,p:f?"p_corbevale":"p_corbeval",c:f?"c_corbevale":"c_corbeval",sp:"chevalier",sw:CORB_SWAP,g:R.g,cls:"guerrier"};},
+    connu:()=>(G.rival&&G.rival.beaten>0)||(G.rival&&G.rival.allied)},
+  gob:{n:"Le clan gobelin",de:"du clan gobelin",c:"#6f9a3a",loc:["camp"],tpl:"gobelin",q:.98,aime:"charge",vie:"clan",
+    ch:()=>grukkAlly()?{n:G.choices.grukk==="spared"?"Grukk":"Grukk le Vieux",p:"c_grukk",c:"c_grukk",sp:"grukk",g:"m",cls:"guerrier"}:G.variants[0]!==undefined&&chap(0).id==="fils"?{n:"Vrakka, fille de Grukk",p:"c_grishka",c:"c_grishka",sp:"grishka",g:"f",cls:"rodeur"}:{n:"Grishka, fils de Grukk",p:"c_grishka",c:"c_grishka",sp:"grishka",g:"m",cls:"guerrier"},
+    connu:()=>!!(G.flags.boss_grukk||G.flags.boss_grishka||G.flags.boss_fangenoir)},
+  nain:{n:"Les nains de Karak",de:"des nains de Karak",c:"#c08a3a",loc:["mines"],tpl:"golem",q:1.15,aime:"tenir",vie:"clan",
+    ch:()=>({n:"Borin, roi de Karak",p:"p_karak",c:"c_karak",sp:"villager",sw:NPCS.thrain.swap,g:"m",cls:"gardien"}),connu:()=>questOk("golems")},
+  cote:{n:"Les gens de la côte",de:"des gens de la côte",c:"#3f8aa8",loc:["cote"],tpl:"naufrageur",q:1.02,aime:"harcele",vie:"port",
+    ch:()=>G.choices.vergue==="barre"?{n:"Vergue-Noire",p:"c_vergue",c:"c_vergue",sp:"vergue",g:"f",cls:"rodeur"}:{n:"Nolwenn, du phare",p:"p_nolwenn",c:"p_nolwenn",sp:"rodeur",sw:NPCS.nolwenn.swap,g:"f",cls:"rodeur"},
+    connu:()=>!!(G.flags.boss_vergue||questOk("phare"))},
+  sorc:{n:"Les sorcières du marais",de:"des sorcières du marais",c:"#3aa07a",loc:["marais"],tpl:"sorciere",q:1.1,aime:"harcele",vie:"cercle",
+    ch:()=>({n:"Mauve",p:"p_mauve",c:"p_mauve",sp:"mage",sw:NPCS.mauve.swap,g:"f",cls:"mage"}),connu:()=>questOk("follets")||G.choices.pact==="accepted"},
+  cour:{n:"La Cour de la Brume",de:"de la Cour",c:"#8a2f5a",loc:["crypte","ruines"],tpl:"spectre",q:1.2,aime:"charge",vie:"cour",
+    ch:()=>{const l=sireRoy();return{n:lordName(l),lord:l,sp:EN[l.tpl].sp,sw:l.sw,g:"m",cls:"guerrier"};},connu:()=>{const l=sireRoy();return!!(l.met||l.lost||l.won);}},
+  cendre:{n:"La Cendre",de:"de la Cendre",c:"#c8482a",loc:["pic"],tpl:"salamandre",q:1.25,aime:"charge",vie:"cendre",
+    ch:()=>{const ig=G.variants[2]!==undefined&&chap(2).id==="fille";return dragonVif()?{n:ig?"Ignara":"Ignarath",p:ig?"c_ignara":"c_dragon",c:ig?"c_ignara":"c_dragon",sp:ig?"ignara":"dragon",g:ig?"f":"m",cls:"mage",dragon:1}:{n:"Sœur Braise",p:"c_cultiste",c:"c_cultiste",sp:"cultiste",sw:null,g:"f",cls:"mage"};},
+    connu:()=>!!(G.flags.boss_ignarath||G.flags.boss_ignara)},
+  mer:{n:"La garde noyée",de:"de la garde noyée",c:"#2f6f9a",loc:["palais","cite","iles"],tpl:"gardealdor",q:1.18,aime:"tenir",vie:"mer",
+    ch:()=>({n:"Oriane, régente d’Aldor",p:"c_sirene",c:"c_sirene",sp:"sirene",g:"f",cls:"clerc"}),connu:()=>!!G.champs.morcant}
+};
+const PK=Object.keys(PEUPLES),VOIX=["corb","gob","nain","cote","sorc"];
+/* Le sire de la Cour : le plus haut seigneur encore debout. S’il n’en reste aucun, la brume en envoie un autre. */
+function sireRoy(){if(!G.cour)G.cour={l:[],log:[],t:0};let l=lords().slice().sort((a,b)=>b.rk-a.rk||b.f-a.f)[0];if(!l){l=mkLord(2);G.cour.l.push(l);}return l;}
+const chefDe=k=>G.roy&&G.roy.F[k]&&G.roy.F[k].ch||PEUPLES[k].ch();
+const chefImg=(c,size)=>c.lord?lordImg(c.lord,size):paint(c.p,size,c.sp,c.sw||null);
+/* ---------- Les voix ---------- */
+const voix=()=>G.voix||(G.voix={}),voixN=()=>Object.keys(voix()).length;
+/* Les voix se demandent jusqu’au sacre : rien n’oblige à s’arrêter à trois. */
+const voixDue=()=>{const s=curStep();return!!s&&!G.roy&&(s.k==="voix"||s.v==="roibrume")&&voixN()<5;};
+const voixAt=k=>voixDue()?VOIX.find(v=>PEUPLES[v].loc[0]===k&&!voix()[v]):null;
+const VX={
+  corb:{ok:()=>G.rival&&G.rival.allied,okT:"Le mariage a fait de vous une seule famille.",art:"bois",
+    p:c=>["Le manoir des Corbeval se tient à la lisière du bois, tous volets clos. On te fait attendre dans l’entrée, exprès.",`« Tu veux ma voix ? ${G.rival&&G.rival.beaten?"Tu m’as déjà mis":"Tu voudrais me mettre"} à genoux devant tout Valbrume, et maintenant tu demandes poliment. »`],
+    okP:()=>["Au manoir des Corbeval, on a mis la grande table et sorti la vaisselle du mariage.","« Une couronne dans la famille, dit-on au bout de la table. Il était temps. »"],
+    prix:{or:3000},prixT:"Leur rendre les terres du père"},
+  gob:{ok:()=>grukkAlly(),okT:"Tu as épargné Grukk. Un gobelin n’oublie pas.",art:"camp",
+    p:c=>["Les palissades sont neuves. Dessus, un crâne de sanglier peint aux couleurs de Grukk.",`${c.n} crache par terre. « Mon père a demandé pitié. Je le sais, j’étais dans le buisson. »`],
+    okP:c=>["Trois petits gobelins te suivent depuis le bois en se cachant très mal.",`${c.n} pose sa hache à tes pieds. « Grukk doit une vie. Grukk paie toujours. »`],
+    prix:{or:2500},prixT:"Payer le prix du sang"},
+  nain:{ok:()=>questOk("golems"),okT:"Tu as rouvert leurs galeries, avec Thrain.",art:"mines",
+    p:()=>["Au fond de la troisième galerie, les nains sont revenus. Ils te regardent comme on regarde un poêle mal installé.","« Pendant qu’on fuyait, tu passais dans nos mines sans même éteindre les golems. Et maintenant, une voix ? »"],
+    okP:()=>["On t’attendait : Thrain a raconté l’histoire des golems. Trois fois. Avec les gestes.","Borin te serre la main à la broyer. « Karak paie ses dettes. En pierre, en fer, et en voix. »"],
+    prix:{sh:140},prixT:"Offrir des éclats de brume figée"},
+  cote:{ok:()=>!!G.choices.vergue,okT:"",art:"cote",
+    p:()=>["Sur la jetée, les filets sèchent. Personne ne lève les yeux.","« Un roi, ici ? On en a eu un. Il a noyé tout le monde. »"],
+    okP:()=>G.choices.vergue==="barre"?["Vergue-Noire t’attend sur la jetée, un pied sur un tonneau. Derrière elle, les pêcheurs font une drôle de tête.","« J’ai parlé avec eux. Longtemps. Ils sont d’accord. » Elle range son couteau."]:["Nolwenn descend du phare avec tout le port derrière elle.","« Tu nous as livré celle qui éteignait les lampes. On ne sait pas dire merci. On sait voter. »"],
+    prix:{or:2500},prixT:"Payer trois barques neuves"},
+  sorc:{ok:()=>G.choices.pact==="accepted",okT:"Tu as tenu le pacte de la crypte.",art:"marais",
+    p:()=>["Mauve remue une marmite qui ne sent pas la soupe.","« Tu as refusé ma main, dans les ruines. Je ne suis pas rancunière. Je suis chère. »"],
+    okP:()=>["La crypte est à Mauve, comme promis. Elle y a mis des rideaux.","« Tu m’as laissé mes morts, je te laisse ma voix. C’est ainsi que commencent les bons règnes. Et les mauvais. »"],
+    prix:{sh:120},prixT:"Donner des éclats de brume figée"}
+};
+const vxPrixT=p=>p.or?`${p.or} 🪙`:`${p.sh} ⛏️`,vxPeut=p=>p.or?G.gold>=p.or:(G.shards||0)>=p.sh;
+async function voixPage(id){const V=VX[id],P=PEUPLES[id],c=P.ch(),ok=V.ok();
+  const v=await modal(`${hasArt("l_"+V.art)?`<div class="mban" style="background-image:url(${au("l_"+V.art)});height:140px"></div>`:""}<div class="lordh"><span class="lg">${chefImg(c,96)}</span><div><small>${esc(P.n)}</small><h3>${esc(c.n)}</h3></div></div>${(ok?V.okP(c):V.p(c)).map(t=>`<p>${esc(t)}</p>`).join("")}${ok&&V.okT?`<p class="pos">✔ ${esc(V.okT)}</p>`:""}<p class="muted">Une voix gagnée, c’est un vassal pour demain. Une voix laissée, c’est un rival.</p>`,
+    [...(ok?[{l:"🤝 Accepter sa voix",cls:"primary",v:"ok"}]:[{l:`${V.prixT} · ${vxPrixT(V.prix)}`,cls:vxPeut(V.prix)?"primary":"",v:"prix",dis:!vxPeut(V.prix)},{l:"⚔️ Le convaincre par les armes<br><small>Il suivra le plus fort, mais à contrecœur</small>",v:"duel"}]),{l:"Partir",v:null}],{dismiss:false});
+  if(!v)return;const gen=G;
+  if(v==="prix"){if(!vxPeut(V.prix))return;if(V.prix.or)G.gold-=V.prix.or;else G.shards-=V.prix.sh;}
+  if(v==="duel"){const r=await duelRoy(id,c,"voix");if(G!==gen||!hero()||r!=="win")return;}
+  voix()[id]=v;if(id==="cote"&&G.choices.vergue==="barre")addHonor(-1);
+  deed(`${P.n} : une voix pour la couronne`);fait("🗳️",`${P.n} donnent leur voix à ${hero().name}.`.replace("Le clan gobelin donnent","Le clan gobelin donne"));sfx("epic");save();renderAll();
+  await story("Une voix",[{ok:`${c.n} donne sa voix, et sa main.`,prix:`${c.n} compte deux fois, puis hoche la tête. Marché conclu.`,duel:`${c.n} se relève en grimaçant. « D’accord. D’accord. On fera comme ça. »`}[v],voixN()<3?`Il t’en faut encore ${3-voixN()}.`:voixN()===3?"Trois voix. C’est assez pour monter sur un trône. Pas pour y rester. Tu peux encore en gagner avant le sacre : ce sera un vassal de plus, et un rival de moins.":voixN()===4?"Quatre voix. On commence à parler de toi comme si c’était fait.":"Les cinq. Même Aldor n’avait pas fait ça."]);
+  checkProgress();}
+const voixListe=()=>modal(`<h3>👑 Trois voix pour une couronne</h3><p class="muted">Cinq peuples, trois voix à gagner. Ceux que tu rallies te serviront. Les autres garderont leurs terres, et leurs armes.</p>${VOIX.map(id=>{const P=PEUPLES[id],c=P.ch(),a=voix()[id];return `<div class="card vxl"><span>${chefImg(c,48)}</span><div class="grow1" style="display:block"><b>${esc(P.n)}</b><small>${esc(c.n)} · ${esc(LOCS[P.loc[0]].n)}</small><small class="${a||VX[id].ok()?"pos":"muted"}">${a?"✔ Voix gagnée":VX[id].ok()?"Tu lui as laissé un bon souvenir":`${VX[id].prixT} (${vxPrixT(VX[id].prix)}), ou les armes`}</small></div></div>`;}).join("")}`,[{l:"Compris",cls:"primary"}]);
+/* ---------- Un vrai duel, contre un chef. L’équipement du héros compte. ---------- */
+const DUEL_K={corb:7,gob:6.8,nain:7.4,cote:7,sorc:7.4,cour:9,cendre:8.4,mer:8.8,inv:8.6,brume:9.4};
+/* Un héritier encore tendre trouve en face un chef épuisé par le siège. Personne ne grandit avec toi, en revanche. */
+const siegeK=()=>Math.min(1,Math.max(.3,.1+.9*charPow(hero())/1700));
+function foeRoy(id,c,k=1){const P=PEUPLES[id]||{tpl:c.tpl||"chevalier"},L=Math.max(16,Math.min(21,hero().lvl)),e=makeEnemy(P.tpl,L+1,{n:c.n,swap:c.sw||undefined,hp:2.6,atk:1.15,r:7,big:true,...(c.lord?{els:c.lord.tr}:{})});
+  e.sp=c.c&&hasArt(c.c)&&c.c.startsWith("c_")?c.c.slice(2):c.sp;if(e.sp!==c.sp||!c.sw)e.swap=c.c&&c.c.startsWith("c_")&&hasArt(c.c)?undefined:c.sw;e.named=true;if(c.lord)e.els=c.lord.tr.concat(c.lord.wk);
+  return plusFort(caler([e],.42+renfort(),18,4),(DUEL_K[id]||7)*k*siegeK());}
+async function duelRoy(id,c,ou){const loc=G.loc,en=foeRoy(id,c,ou==="voix"?.86:1),d=difficulty(en),ctx={type:"roy",id,est:d[0],honor:ou==="voix"?2:4};
+  const go=await modal(`<div class="lordh"><span class="lg">${chefImg(c,104)}</span><div><small>${ou==="voix"?"Sa voix contre ton épée":"Le dernier carré"}</small><h3>${esc(c.n)}</h3><span class="muted">niv. ${en[0].lvl}</span></div></div>${advice(en)}${gauge(d)}${risqueTxt(ctx,en)}`,[{l:"⚔️ En garde",cls:"primary",v:"fight"},...(armes().length?[{l:"🔄 Changer d’arme",v:"arme"}]:[]),{l:ou==="voix"?"Pas aujourd’hui":"Se retirer",v:null}],{dismiss:false});
+  if(go==="arme"){await changerArme(en);return duelRoy(id,c,ou);}
+  if(!go)return"avoid";for(const x of partyChars())x.hp=charStats(x).hp;return startCombat(en,ctx);}
+/* ---------- Le sacre ---------- */
+const SERMENTS={
+  pain:{ic:"o_r_ferme",e:"🌾",n:"Le serment du pain",d:"Personne n’aura faim. Vivres +40 %, et les vassaux restent fidèles plus longtemps."},
+  fer:{ic:"o_r_caserne",e:"⚔️",n:"Le serment du fer",d:"Personne n’aura peur. +4 recrues par saison, et chaque bannière porte 10 soldats de plus."},
+  sang:{ic:"o_r_couronne",e:"👑",n:"Le serment du sang",d:"La famille d’abord. Ton héros et tes enfants mènent leurs troupes 20 % mieux."}};
+function surnoms(){const h=hero(),f=h.g==="f",l=[];const a=(m,x)=>l.push(f?x:m);
+  if(couronneG())a("le Couronné de Brume","la Couronnée de Brume");else a("le Briseur de Couronne","la Briseuse de Couronne");
+  if(G.honor>=60)a("le Juste","la Juste");else a("le Redouté","la Redoutée");
+  if(dragonVif())a("l’Ami du Dragon","l’Amie du Dragon");else a("le Tueur de Dragon","la Tueuse de Dragon");
+  if(grukkAlly())a("le Clément","la Clémente");if((h.cic||0)>0)a("le Balafré","la Balafrée");
+  return l.slice(0,4);}
+async function sacre6(){const h=hero(),g=couronneG(),R0=VOIX.filter(k=>voix()[k]);
+  await scene({art:hasArt("l_sacre")?"sacre":"village2",who:R0.length?[]:[h],t:"Le matin du sacre",html:`<div class="courh">${R0.map(k=>`<span>${chefImg(PEUPLES[k].ch(),62)}</span>`).join("")}</div>`,p:["Il n’y a pas eu de roi à Valbrume depuis mille ans. Personne ne sait vraiment comment on fait. Mère Odile a repassé une nappe.",g?"La couronne d’Aldor, elle, sait très bien. Elle est tiède. Elle attend.":"La couronne d’Aldor est en morceaux au fond de la mer. Alors Hilda en a forgé une autre cette nuit, avec le fer de la vieille cloche et un peu d’or fondu. Elle est lourde, et un peu de travers.",`L’Ancien tient à peine debout. « Baisse la tête, ${h.name}. Je ne suis plus assez grand. »`]});
+  const o=await modal(`<h3 class="center">Le serment</h3><p>La place se tait. Il faut promettre quelque chose. Tu y seras tenu${ef(h)}.</p>`,Object.entries(SERMENTS).map(([k,S])=>({l:`<span class="grow1">${hasArt(S.ic)?`<img src="${au(S.ic)}" width="56" height="56" alt="" style="border-radius:10px">`:`<span style="font-size:2rem">${S.e}</span>`}<span class="eqt"><span class="nm">${S.n}</span><span class="tl">${S.d}</span></span></span>`,cls:"pick",v:k})),{dismiss:false});
+  const s=await modal(`<h3 class="center">Comment t’appellera-t-on ?</h3><p class="center muted">${esc(h.name)} ${esc(G.family.name)}…</p>`,surnoms().map(x=>({l:`${esc(h.name)} ${esc(x)}`,v:x})),{dismiss:false});
+  royInit(SERMENTS[o]?o:"pain",s&&s!==true?s:surnoms()[0]);
+  sfx("legend");flash(g?"#7fe0ff":"#ffd84a");
+  await modal(`<div class="sacre${g?" br":""}"><div class="rays"></div><span class="scr">${hasArt("o_r_couronne")&&!g?COURONNE_SVG:COURONNE_SVG}</span><span class="scp">${charImg(h,150)}</span></div><h3 class="center scn">${maj(souv())} ${esc(h.name)} ${esc(G.roy.sur)}</h3><p class="center">${g?"Un froid descend sur la place. Au loin, dans la mer, mille lampes s’allument. Et la foule crie quand même.":"La cloche sonne, un peu fêlée. Quelqu’un crie. Puis tout le monde crie."}</p><p class="center"><b>« Vive ${leSouv()} ! »</b></p>`,[{l:"Se relever",cls:"primary"}],{dismiss:false});
+  mem(h,`Devient ${souv()} de Valbrume, sous le nom de ${h.name} ${G.roy.sur}.`);fait("👑",`${h.name} ${G.roy.sur} est couronné${ef(h)} ${souv()} de Valbrume.`);deed(`${h.name} ${G.roy.sur}, premi${h.g==="f"?"ère reine":"er roi"} de Valbrume depuis mille ans`);news(`👑 Vive ${leSouv()} ${h.name} ${G.roy.sur} !`);addHonor(10);world("royaume",g?"brume":"libre");save();}
+const COURONNE_SVG=`<svg viewBox="0 0 120 80" width="104" height="70" aria-hidden="true"><defs><linearGradient id="cog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--c1,#ffe9a0)"/><stop offset=".5" stop-color="var(--c2,#e2a93b)"/><stop offset="1" stop-color="var(--c3,#8a5a14)"/></linearGradient></defs><path d="M12 66 L6 22 L34 42 L60 8 L86 42 L114 22 L108 66 Z" fill="url(#cog)" stroke="#2a1a08" stroke-width="3" stroke-linejoin="round"/><rect x="11" y="60" width="98" height="14" rx="3" fill="url(#cog)" stroke="#2a1a08" stroke-width="3"/><g fill="var(--c4,#c0302a)" stroke="#2a1a08" stroke-width="2"><circle cx="6" cy="20" r="5"/><circle cx="60" cy="8" r="6"/><circle cx="114" cy="20" r="5"/><circle cx="34" cy="67" r="4"/><circle cx="60" cy="67" r="5"/><circle cx="86" cy="67" r="4"/></g></svg>`;
+/* =====================================================================
+   LE ROYAUME (6.0) — la même vallée, vue du trône.
+   Une saison ici vaut un jour de campagne : huit saisons, et c’est l’hiver, comme d’habitude.
+   Tout part de la campagne : les vassaux, les rivaux, l’or, l’équipement du héros, la famille.
+   ===================================================================== */
+PEUPLES.inv={n:"Ceux d’au-delà du col",de:"de ceux d’au-delà du col",c:"#8a8f9c",loc:[],tpl:"chevalier",q:1.25,aime:"charge",vie:"loin",ch:()=>envahisseur(),connu:()=>false};
+PK.push("inv");
+const TERRES=["village","champs","bois","camp","marais","ruines","crypte","mines","pic","cote","iles","cite","palais"];
+/* Ce que donne une terre sans rien y bâtir, et la vocation qui lui va le mieux. */
+const TER={village:{or:14,vi:8,so:3,nat:"marche"},champs:{or:4,vi:17,nat:"ferme"},bois:{or:8,vi:6,nat:"caserne"},camp:{or:4,vi:3,so:3,nat:"caserne"},marais:{or:7,vi:6,nat:"ferme"},ruines:{or:11,vi:2,nat:"fort"},crypte:{or:9,so:2,nat:"fort"},mines:{or:20,nat:"marche"},pic:{or:13,so:1,nat:"fort"},cote:{or:8,vi:12,nat:"ferme"},iles:{or:6,vi:7,nat:"fort"},cite:{or:16,vi:4,nat:"marche"},palais:{or:22,nat:"marche"}};
+const VOC={ferme:{n:"Fermes",e:"🌾",ic:"o_r_ferme",r:"vi",v:[0,11,24,40],d:"vivres"},marche:{n:"Marché",e:"🪙",ic:"o_r_marche",r:"or",v:[0,9,19,31],d:"or"},caserne:{n:"Caserne",e:"⚔️",ic:"o_r_caserne",r:"so",v:[0,2,4,6],d:"recrues"},fort:{n:"Fort",e:"🏰",ic:"o_r_fort",r:"mi",v:[0,14,30,50],d:"défenseurs"}};
+const VOC_C=[150,400,900],MANGE=.3,SOLDE=.28;
+const SAIS=[{n:"Printemps",ic:"🌸"},{n:"Été",ic:"☀️"},{n:"Automne",ic:"🍂"},{n:"Hiver",ic:"❄️"}],saiN=()=>G.phase==="campagne"?Math.max(0,CAMPAGNE-G.jours)%4:0,sais=()=>SAIS[saiN()],anR=()=>G.an+(G.phase==="campagne"&&CAMPAGNE-G.jours>3?1:0);
+const EXPE={caravane:{n:"Escorter une caravane",e:"🐪",t:1,d:o=>`+${expOr(o)} 🪙`},recrue:{n:"Recruter au-delà du col",e:"📯",t:2,d:()=>"+18 recrues"},fouille:{n:"Fouiller les vieux tombeaux",e:"🗝️",t:3,d:()=>"un bel objet pour ta famille, et des ⛏️"}};
+const expOr=o=>Math.round(90*valeur(o)/5)*5;
+/* ---------- Les frontières : chaque terre s’étend jusqu’à mi-chemin de ses voisines. ---------- */
+let RGEO=null;
+function geo(){if(RGEO)return RGEO;
+  const O=[[10,22],[70,9],[150,16],[235,8],[325,18],[352,95],[346,200],[353,290],[347,372],[262,390],[168,386],[70,391],[9,374],[14,285],[7,190],[12,100]],S=TERRES.map(k=>({k,x:LOCS_BASE[k].x,y:LOCS_BASE[k].y})),P={},N={};
+  const clip=(p,a,b)=>{const mx=(a.x+b.x)/2,my=(a.y+b.y)/2,dx=b.x-a.x,dy=b.y-a.y,s=q=>(q[0]-mx)*dx+(q[1]-my)*dy,o=[];for(let i=0;i<p.length;i++){const u=p[i],v=p[(i+1)%p.length],su=s(u),sv=s(v);if(su<=0)o.push(u);if(su<0&&sv>0||su>0&&sv<0){const t=su/(su-sv);o.push([u[0]+(v[0]-u[0])*t,u[1]+(v[1]-u[1])*t]);}}return o;};
+  for(const a of S){let p=O;for(const b of S)if(b!==a)p=clip(p,a,b);P[a.k]=p.map(q=>[Math.round(q[0]*5)/5,Math.round(q[1]*5)/5]).filter((q,i,l)=>{const r=l[(i+1)%l.length];return Math.hypot(q[0]-r[0],q[1]-r[1])>1;});N[a.k]=[];}
+  const eq=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])<2.2,non=["palais-village","champs-iles"];
+  for(const a of TERRES)for(const b of TERRES)if(a<b&&!non.includes(a+"-"+b)){const c=P[a].filter(q=>P[b].some(r=>eq(q,r)));if(c.length>1&&Math.hypot(c[0][0]-c[c.length-1][0],c[0][1]-c[c.length-1][1])>14){N[a].push(b);N[b].push(a);}}
+  /* Un tracé de main tremblante, le même des deux côtés d’une frontière. */
+  const rug=(a,b,n)=>{const l=Math.hypot(a[0]-b[0],a[1]-b[1]);if(n<=0||l<9)return[a];const f=a[0]<b[0]||a[0]===b[0]&&a[1]<b[1],[u,v]=f?[a,b]:[b,a],h=(hsh([u[0]|0,u[1]|0,v[0]|0,v[1]|0].join())%100/100-.5)*l*.24,m=[(a[0]+b[0])/2-(v[1]-u[1])/l*h,(a[1]+b[1])/2+(v[0]-u[0])/l*h];return[...rug(a,m,n-1),...rug(m,b,n-1)];};
+  const D={};for(const k of TERRES){const p=P[k];D[k]="M"+p.flatMap((q,i)=>rug(q,p[(i+1)%p.length],3)).map(q=>q[0].toFixed(1)+" "+q[1].toFixed(1)).join("L")+"Z";}
+  return RGEO={D,N};}
+const vois=k=>geo().N[k];
+/* ---------- État ---------- */
+const royMine=()=>TERRES.filter(k=>G.roy.T[k].o==="moi"),terresDe=k=>TERRES.filter(l=>G.roy.T[l].o===k);
+const siege=k=>{const l=terresDe(k);return PEUPLES[k].loc.find(x=>l.includes(x))||l[0];};
+const royLog=(t,c)=>{const R=G.roy;R.log.unshift({an:anR(),s:saiN(),t:elid(t),c});R.log.length=Math.min(R.log.length,40);};
+const difR=()=>({d:.75,r:1.25}[SND.d]||1);
+function royInit(o,sur){const g=couronneG(),v=voix();
+  const R=G.roy={o,sur,t:0,j:g?12:Math.min(72,48+Math.floor(G.honor/6)),brise:!g,vi:90,so:12,T:{},L:{},F:{},log:[],plan:[],ev:null,vu:Date.now(),st:{vic:0,def:0},leve:0};
+  for(const k of TERRES)R.T[k]={o:"moi",g:0,v:null,lv:0};
+  for(const k of PK){const P=PEUPLES[k],vs=!!v[k];if(k==="inv"){R.F.inv={et:"loin",ch:null,loy:0};continue;}R.F[k]={et:vs?"vassal":"rival",ch:P.ch(),loy:vs?{ok:75,prix:58,duel:42}[v[k]]:0};if(!vs)for(const l of P.loc)R.T[l]={o:k,g:garde0(k,l),v:null,lv:0};}
+  if(g){R.T.cite={o:"moi",g:0,v:null,lv:0};}
+  if(dragonVif()){R.F.cendre.et="paix";R.F.cendre.paix=8;}
+  R.T.village.v="marche";R.T.village.lv=1;offs();if(G.rival)G.rival.tete=1;
+  royLog(`${hero().name} ${sur} monte sur le trône.`,"or");}
+const garde0=(k,l)=>Math.round(({village:0,ruines:58,crypte:82,palais:104,cite:66,iles:56,pic:dragonVif()?120:94}[l]||68)*difR()+ri(-3,3));
+/* Ceux qui portent une bannière : le héros, ses grands enfants, ses compagnons, ses vassaux. */
+function offs(){const R=G.roy,l=[];
+  for(const c of Object.values(G.chars))if(c.cls&&(c.id===G.heroId||c.kind==="comp"||c.kind==="child"&&(c.age||0)>=14))l.push({id:c.id,n:c.name,c,cls:c.cls,roi:c.id===G.heroId,fam:isFam(c)});
+  l.sort((a,b)=>b.roi-a.roi||b.fam-a.fam);
+  for(const k of PK)if(R.F[k].et==="vassal")l.push({id:"f:"+k,n:R.F[k].ch.n,k,ch:R.F[k].ch,cls:R.F[k].ch.cls});
+  for(const o of l){if(!R.L[o.id])R.L[o.id]={loc:o.k&&siegeV(o.k)||"village",n:o.roi?26:o.k?16:10,u:-1};o.L=R.L[o.id];if(R.T[o.L.loc].o!=="moi")o.L.loc="village";}
+  for(const id in R.L)if(!l.some(o=>o.id===id))delete R.L[id];return l;}
+const siegeV=k=>PEUPLES[k].loc.find(l=>G.roy.T[l].o==="moi");
+const offOf=id=>offs().find(o=>o.id===id);
+const offImg=(o,s)=>o.c?charImg(o.c,s):chefImg(o.ch,s);
+const offAt=k=>offs().filter(o=>o.L.loc===k&&!o.L.ex);
+const DON=100,libreO=o=>!o.L.ex&&o.L.u!==G.roy.t;
+/* Ce que vaut un chef de guerre : la puissance du personnage, rien d’autre à retenir. */
+function valeur(o){const R=G.roy;let v;if(o.c){const r=charPow({kind:"ref",refc:true,cls:o.cls,lvl:18,wT:4,aT:4,traits:[]});v=Math.max(.8,Math.min(1.3,.65+.33*charPow(o.c)/r));if(R.o==="sang"&&o.fam)v*=1.2;}else v=PEUPLES[o.k].q*(.86+.2*Math.min(1,R.F[o.k].loy/70));return v;}
+const etoiles=v=>{const n=Math.max(1,Math.min(5,Math.round((v-.7)/.17)));return"★".repeat(n)+"☆".repeat(5-n);};
+const plafond=o=>(o.roi?44:o.k?30:26)+(G.roy.o==="fer"?10:0)+(o.c&&!o.roi?4*bondLvl(o.c):0);
+const milice=k=>{const t=G.roy.T[k];return 8+(k==="village"?14+6*bld("palissade"):0)+(t.v==="fort"?Math.round(VOC.fort.v[t.lv]*(TER[k].nat==="fort"?1.5:1)):0);};
+const murs=k=>{const t=G.roy.T[k];return 1.08+(t.v==="fort"?.1*t.lv:0)+(t.o==="nain"?.06:0);};
+/* ---------- La jauge : la Brume si la couronne est gardée, la Légitimité si elle est brisée. ---------- */
+const jN=()=>G.roy.brise?"Légitimité":"Brume",jIc=()=>G.roy.brise?"⚖️":"🌫️";
+/* jauge(+) : toujours une bonne nouvelle. */
+function jauge(n){const R=G.roy;R.j=Math.max(0,Math.min(100,R.j+(R.brise?n:-n)));}
+const jTxt6=()=>{const j=G.roy.j;return G.roy.brise?(j>=75?["Le peuple te suivrait au bout du monde : récoltes +15 %, volontaires","pos"]:j>=30?["On te respecte","muted"]:["On murmure contre toi : récoltes −20 %, vassaux inquiets","neg"]):(j<40?["Elle dort sous la couronne","muted"]:j<70?["Elle monte : une terre par saison disparaît dans la brume","warn"]:["Elle choisit à ta place. Les noyés n’obéissent plus","neg"]);};
+/* ---------- Récoltes ---------- */
+function prodT(k,sn=saiN()){const R=G.roy,t=R.T[k],B=TER[k],o={or:B.or||0,vi:B.vi||0,so:B.so||0};if(t.v&&t.v!=="fort"){const V=VOC[t.v];o[V.r]+=V.v[t.lv]*(B.nat===t.v?1.5:1);}
+  const g=offAt(k).length?1.4:1,j=R.brise?(R.j>=75?1.15:R.j<30?.8:1):1,s=[1,1,1.5,.5][sn];o.or*=g*j;o.so*=g;o.vi*=g*j*s*(R.o==="pain"?1.4:1);if(t.rav>=R.t)o.or=o.vi=o.so=0;return o;}
+const soldats=()=>offs().reduce((a,o)=>a+o.L.n,0)+G.roy.so;
+function royProd(moy){const R=G.roy,T={or:0,vi:0,so:R.o==="fer"?4:0};
+  const un=n=>{for(const k of royMine()){const p=prodT(k,n);T.or+=p.or;T.vi+=p.vi;T.so+=p.so;}};
+  if(moy){for(let i=0;i<4;i++)un(i);T.or/=4;T.vi/=4;T.so=(T.so-(R.o==="fer"?4:0))/4+(R.o==="fer"?4:0);}else un(saiN());
+  for(const k in R.F)if(R.F[k].et==="vassal"&&k==="gob")T.or+=12;if(R.brise&&R.j>=75)T.so+=4;T.mange=Math.round(soldats()*MANGE);T.solde=Math.round(soldats()*SOLDE);return{or:Math.round(T.or)-T.solde,solde:T.solde,vi:Math.round(T.vi),so:Math.round(T.so),mange:T.mange,net:Math.round(T.vi)-T.mange};}
+/* Le royaume travaille quand tu n’es pas là : une saison de récolte toutes les deux heures, cinq au plus. */
+function royAbs(){const R=G&&G.roy;if(!R)return[0];const h=(Date.now()-(R.vu||Date.now()))/36e5,n=Math.max(0,Math.min(5,h/2));if(n<.25)return[0];const p=royProd(true);return[n,{or:Math.max(0,Math.round(p.or*n)),vi:Math.max(0,Math.round(p.net*n)),so:Math.round(p.so*n)}];}
+async function royRetour(){const R=G.roy,[n,g]=royAbs();R.vu=Date.now();if(!n||n<.5&&g.or<20)return;
+  G.gold+=g.or;R.vi=Math.min(viMax(),R.vi+g.vi);R.so=Math.min(80,R.so+g.so);const q=Math.floor(n);let ex=0;if(q)for(const o of offs())if(o.L.ex){o.L.ex.fin-=q;if(o.L.ex.fin<=R.t)ex++;}
+  save();sfx("gold");await modal(`${hasArt("l_trone")?`<div class="mban" style="background-image:url(${au("l_trone")});height:130px"></div>`:""}<h3>Pendant ton absence</h3><p>Personne n’a attaqué. On a moissonné, on a compté, on t’a gardé ta part.</p><div class="rgain"><span>🪙<b>+${g.or}</b></span><span>🌾<b>+${g.vi}</b></span><span>⚔️<b>+${g.so}</b></span></div>${ex?`<p class="pos">🎒 Une expédition est sur le chemin du retour.</p>`:""}<p class="hp-txt">Le royaume produit même quand le jeu est fermé, jusqu’à dix heures.</p>`,[{l:"Bien",cls:"primary"}],{dismiss:false});}
+const viMax=()=>300+60*royMine().filter(k=>G.roy.T[k].v==="ferme").length;
+/* =====================================================================
+   LA BATAILLE : trois chocs, quatre cartes, chacune une seule fois.
+   ===================================================================== */
+const CARTE={charge:{n:"Charger",e:"🐎",bat:["harcele"],d:"disperse les archers"},harcele:{n:"Harceler",e:"🏹",bat:["tenir"],d:"use les boucliers"},tenir:{n:"Tenir",e:"🛡️",bat:["charge"],d:"brise les charges"}};
+const CCLS={guerrier:{n:"Percée",e:"⚔️",bat:["tenir","charge"],d:"enfonce boucliers et charges"},gardien:{n:"Muraille",e:"🏰",bat:["charge","harcele"],d:"arrête charges et flèches"},rodeur:{n:"Embuscade",e:"🌲",bat:["harcele","tenir"],d:"surprend archers et boucliers"},mage:{n:"Tempête",e:"⚡",bat:["tenir","charge"],d:"foudroie boucliers et charges"},clerc:{n:"Ferveur",e:"🙏",bat:[],d:"ne perd jamais, et relève les blessés"}};
+const carteDe=(x,cls)=>x==="cls"?CCLS[cls]:CARTE[x];
+/* 1 : le mien l’emporte. −1 : le leur. */
+function issue(x,cls,y){const A=carteDe(x,cls);if(A.bat.includes(y))return 1;if(x==="cls")return cls==="clerc"?0:-1;return CARTE[y].bat.includes(x)?-1:0;}
+const tirage=(aime,n=3)=>{const l=[];while(l.length<n){const c=Math.random()<.46?aime:pick(["charge","harcele","tenir"]);if(l.filter(x=>x===c).length<2)l.push(c);}return l;};
+function choc(B,x,y){const M=B.me,E=B.en,r=issue(x,M.cls,y),A=M.n*M.q,D=E.n*E.q,kE=r>0?1.75:r<0?.6:1,kM=r>0?.55:r<0?1.7:1;
+  let pE=Math.min(E.n,.2*A*kE/E.q),pM=Math.min(M.n,.2*D*kM/M.q);if(x==="cls"&&M.cls==="clerc")pM*=.55;if(B.soin)pM*=B.soin;E.n-=pE;M.n-=pM;return{r,pE,pM};}
+const gagne=B=>B.me.n*B.me.q>B.en.n*B.en.q;
+/* Un général ordinaire : il répond bien à ce qu’il voit, et devine le reste. */
+function autoB(B){const main=["charge","harcele","tenir","cls"];B.pl.forEach((y,i)=>{if(B.me.n<1||B.en.n<1)return;let l=main;if(i<B.vu){const w=main.filter(x=>issue(x,B.me.cls,y)>0),z=main.filter(x=>issue(x,B.me.cls,y)===0);l=w.length?w.sort((a,b)=>(a==="cls")-(b==="cls")).slice(0,1):z.length?z:main;}const x=pick(l);main.splice(main.indexOf(x),1);choc(B,x,y);});return gagne(B);}
+const cloneB=B=>({...B,me:{...B.me},en:{...B.en},pl:tirage(B.aime)});
+function chanceB(B,N=220){let w=0;for(let i=0;i<N;i++)if(autoB(cloneB(B)))w++;return w/N;}
+const chTxt=p=>`<b class="${p>=.75?"pos":p>=.45?"warn":"neg"}">${pct(p)}</b>`;
+/* Prépare une bataille. o : officier à moi, k : peuple d’en face, n : leurs soldats, dq : murs. att : c’est moi qui attaque. */
+function mkB6(o,k,n,att,loc,plus=0){const P=PEUPLES[k],q=o?valeur(o):.82,ps=G.roy.F.sorc.et==="vassal"?.85:1,cn=P.connu();
+  const B={me:{n:(o?o.L.n:0)+plus,q:q*(att?1:murs(loc))*(G.roy.F.nain.et==="vassal"&&!att?1.08:1),cls:o?o.cls:"gardien"},en:{n,q:P.q*(att?murs(loc):1)},aime:P.aime,k,o,att,loc,soin:ps,vu:o&&o.cls==="rodeur"?3:cn?2:1,cn};B.pl=tirage(P.aime);B.n0=B.me.n;B.e0=n;return B;}
+const troupe=(k,size)=>{const t={corb:"c_piquier",inv:"c_piquier",cote:"c_naufrageur",nain:"c_golem",cour:"c_loup",mer:"c_gardealdor",cendre:"c_cultiste",gob:"c_gobelin",sorc:"c_sorciere"}[k],E=EN[PEUPLES[k].tpl];return paint(t,size,E.sp,E.swap||null);};
+function rangs(el,n,n0,f){const m=Math.min(14,Math.max(3,Math.ceil(n0/6))),v=Math.ceil(m*n/n0);let h="";for(let i=0;i<m;i++)h+=`<i class="${i<v?"":"ko"}" style="--d:${(i*.13%1).toFixed(2)}s">${f}</i>`;el.innerHTML=h;}
+function batPlay(B){return new Promise(res=>{const el=$("#bat"),c=chefDe(B.k)||PEUPLES[B.k].ch(),A=G,main=["charge","harcele","tenir","cls"];let i=0,busy=false;el.hidden=false;
+  const bg=B.siege?"l_siege":B.att?"l_bataille":"l_rempart",me=B.o?offImg(B.o,76):img("village",null,64);
+  el.innerHTML=`<div class="bbg" style="background-image:${hasArt(bg)?`url(${au(bg)})`:locBg(B.loc)}"></div><div class="bht"><div><b>${esc(c.n)}</b><small>${esc(PEUPLES[B.k].n)}</small></div><span class="bnb" id="ben"></span></div>
+    <div class="bpl" id="bpl"></div><div class="brg eux" id="brE"></div><div class="bch eux"><span class="spr">${chefImg(c,84)}</span></div>
+    <div class="bmid" id="bmid"><span class="bmsg">${B.att?`${esc(LOCS[B.loc].n)}`:`Ils attaquent ${esc(LOCS[B.loc].n)} !`}</span></div>
+    <div class="bch me"><span class="spr">${me}</span></div><div class="brg me" id="brM"></div><div class="bht me"><div><b>${esc(B.o?B.o.n:"La milice")}</b><small>${B.o?etoiles(valeur(B.o)):"sans chef"}</small></div><span class="bnb" id="bme"></span></div>
+    <div class="bhand" id="bhand"></div>`;
+  const nb6=n=>Math.max(0,Math.round(n)),maj6=()=>{$("#ben").textContent=nb6(B.en.n);$("#bme").textContent=nb6(B.me.n);rangs($("#brE"),B.en.n,B.e0,troupe(B.k,56));rangs($("#brM"),B.me.n,B.n0,paint("c_soldat",56,"chevalier",null));
+    $("#bpl").innerHTML=B.pl.map((y,j)=>`<span class="${j<i?"ps":j===i?"cu":""}">${j<i||j<B.vu?`${CARTE[y].e}<small>${CARTE[y].n}</small>`:"?<small>caché</small>"}</span>`).join("");
+    $("#bhand").innerHTML=main.map(x=>{const K=carteDe(x,B.me.cls),y=i<B.vu?B.pl[i]:null,r=y?issue(x,B.me.cls,y):null;return`<button class="bcard${x==="cls"?" cl":""}${r>0?" up":r<0?" dn":""}" data-x="${x}" ${busy?"disabled":""}><span>${K.e}</span><b>${K.n}</b><small>${K.d}</small></button>`;}).join("");};
+  maj6();if(!tipSeen("bat6")){markTip("bat6");modal(`<h3>⚔️ Mener une bataille</h3><p>Trois chocs. À chaque choc, joue <b>une carte</b>. Chaque carte ne sert qu’une fois.</p><p class="center" style="font-size:1.15rem">🐎 bat 🏹 · 🏹 bat 🛡️ · 🛡️ bat 🐎</p><p>En haut, ce que prépare l’ennemi. Tu vois toujours sa première manœuvre. S’il t’a déjà affronté${ef(hero())} en campagne, tu en vois deux. Un rôdeur les voit toutes.</p><p class="muted">La quatrième carte dépend de la classe de ton lieutenant. Garde-la pour le bon moment.</p>`,[{l:"Compris",cls:"primary"}],{dismiss:false});}
+  const fin=async()=>{const w=gagne(B);el.classList.add(w?"won":"lost");$("#bmid").innerHTML=`<span class="bmsg ${w?"good":"bad"}">${w?(B.att?"La place est prise !":"Ils reculent !"):(B.att?"Il faut reculer…":"La ligne cède…")}</span>`;sfx(w?"epic":"lose");await csl(1500);el.hidden=true;el.className="bat";el.innerHTML="";res(w);};
+  $("#bhand").onclick=async e=>{const b=e.target.closest("[data-x]");if(!b||busy)return;busy=true;const x=b.dataset.x,y=B.pl[i];main.splice(main.indexOf(x),1);const K=carteDe(x,B.me.cls),Y=CARTE[y];
+    sfx("charge");$("#bmid").innerHTML=`<span class="bc a">${K.e}<small>${K.n}</small></span><span class="bc b">${Y.e}<small>${Y.n}</small></span>`;await csl(620);if(G!==A)return;
+    const r=choc(B,x,y);i++;sfx(r.r>0?"crit":r.r<0?"hurt":"hit");for(const s of [".bch.me",".bch.eux"])anim(el.querySelector(s),"lunge");el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake");
+    $("#bmid").innerHTML+=`<span class="bmsg ${r.r>0?"good":r.r<0?"bad":""}">${r.r>0?pick(["Ils plient !","En plein dans leurs rangs !","Bien vu !"]):r.r<0?pick(["Ils t’attendaient…","Mauvaise idée…","Tes rangs se creusent"]):"Mêlée confuse"}</span>`;maj6();flo($("#ben").parentElement,"−"+nb6(r.pE),"d");flo($("#bme").parentElement,"−"+nb6(r.pM),"d");await csl(1050);if(G!==A)return;
+    busy=false;if(i>=3||B.en.n<1||B.me.n<1)return fin();$("#bmid").innerHTML=`<span class="bmsg">Choc ${i+1} sur 3</span>`;maj6();};
+});}
+/* ---------- Attaquer ---------- */
+const dernier=k=>terresDe(k).length===1;
+/* On ne fait pas la guerre partout à la fois : une offensive par saison, deux quand le royaume est grand. */
+const offMax=()=>royMine().length>=9?2:1,offR=()=>offMax()-(G.roy.oft===G.roy.t?G.roy.ofn||0:0);
+/* Les bannières libres au contact de la cible peuvent se joindre à l’assaut. */
+const renf6=(o,to)=>offs().filter(x=>x.id!==o.id&&libreO(x)&&x.L.n>=6&&vois(to).includes(x.L.loc)).sort((a,b)=>b.L.n*valeur(b)-a.L.n*valeur(a)).slice(0,2);
+async function attaque(o,to){const R=G.roy,k=R.T[to].o,F=R.F[k],P=PEUPLES[k],from=o.L.loc,gen=G,der=dernier(k),rf=renf6(o,to);let B=mkB6(o,k,R.T[to].g,true,to);
+  if(offR()<1){await modal(`<h3>Les chevaux soufflent</h3><p>L’intendance ne suit pas : tu as déjà lancé ${offMax()>1?"tes deux offensives":"ton offensive"} cette saison.</p><p class="muted">Une offensive par saison, deux à partir de neuf terres.</p>`,[{l:"Compris"}]);return;}
+  if(F.et==="paix"){const v=await modal(`<h3>Une trêve vous lie</h3><p>Tu as donné ta parole ${esc(P.de.replace(/^des /,"aux ").replace(/^du /,"au ").replace(/^de la /,"à la ").replace(/^de /,"à "))}. Attaquer maintenant, c’est la reprendre.</p><p class="neg">${jIc()} ${jN()} ${R.brise?"−12":"+8"} · −3 honneur</p>`,[{l:"Rompre la trêve",cls:"danger",v:1},{l:"Tenir parole",v:0}],{dismiss:false});if(!v)return;F.et="rival";jauge(R.brise?-12:-8);addHonor(-3);royLog(`${hero().name} rompt la trêve avec ${chefDe(k).n}.`,"mal");}
+  const B2=rf.length?mkB6(o,k,R.T[to].g,true,to,rf.reduce((a,x)=>a+x.L.n*.65,0)):null;if(B2){B2.pl=B.pl;B2.rf=rf;}
+  const p=chanceB(B),v0=await modal(`<h3>⚔️ ${esc(LOCS[to].n)}</h3><div class="vs6"><div>${offImg(o,64)}<b>${Math.round(o.L.n)}</b><small>${etoiles(valeur(o))}</small></div><i>contre</i><div>${chefImg(chefDe(k),64)}<b>${R.T[to].g}</b><small>${etoiles(B.en.q)}</small></div></div><p class="center">Chances d’un général ordinaire : ${chTxt(p)}</p>${B.cn?`<p class="pos center">🧠 Tu connais ${esc(chefDe(k).n)} : tu liras deux de ses manœuvres.</p>`:""}${der?`<p class="warn">👑 Dernière place de ce rival. ${o.roi?`Si tu passes les murs, ${esc(chefDe(k).n)} t’y attend pour un duel : ton équipement et ton groupe comptent.`:`${esc(o.n)} peut briser les murs, mais seul${ef(hero())} ${esc(hero().name)} peut faire plier un chef.`}</p>`:""}`,
+    [{l:"⚔️ Mener la bataille",cls:"primary",v:"go"},...(B2?[{l:`🚩 Appeler aussi ${esc(rf.map(x=>x.n.split(",")[0].split(" ")[0]).join(", "))}<br><small>${Math.round(B2.me.n)} soldats, ${pct(chanceB(B2))} · leurs terres seront dégarnies le temps de l’assaut</small>`,v:"tous"}]:[]),{l:`Laisser faire ${esc(o.roi?"tes capitaines":o.n)}`,v:"auto"},{l:"Renoncer",v:null}],{dismiss:false});
+  if(!v0)return;let v=v0;if(R.oft!==R.t){R.oft=R.t;R.ofn=0;}R.ofn++;if(v0==="tous"){B=B2;for(const x of rf)x.L.u=R.t;v=await modal(`<p class="center">Les bannières se rassemblent devant <b>${esc(LOCS[to].n)}</b>.</p>`,[{l:"⚔️ Mener la bataille",cls:"primary",v:"go"},{l:"Laisser faire les capitaines",v:"auto"}],{dismiss:false});}
+  o.L.u=R.t;const w=v==="go"?await batPlay(B):autoB(B);if(G!==gen)return;await apresAttaque(B,w,from,v==="auto");}
+async function apresAttaque(B,w,from,dit){const R=G.roy,{o,k,loc:to}=B,F=R.F[k],gen=G,pm=Math.round(B.n0-B.me.n),pe=Math.round(B.e0-B.en.n);const rs=B.me.n/B.n0*(w?1:.8);for(const x of [o,...(B.rf||[])])x.L.n=Math.max(2,Math.round(x.L.n*rs));const der=dernier(k),nm=LOCS[to].n;
+  if(!w){R.T[to].g=Math.max(5,Math.round(B.en.n));jauge(-3);if(o.k)loyal(o.k,-4);royLog(`${o.n} échoue devant ${nm}. ${pm} soldats perdus.`,"mal");if(dit)await modal(`<h3>L’assaut a échoué</h3><p>${esc(o.n)} revient de ${esc(nm)} avec ${Math.round(o.L.n)} soldats. En face, il en reste ${R.T[to].g}.</p>`,[{l:"Continuer"}],{dismiss:false});save();return royRender();}
+  if(der&&!o.roi){R.T[to].g=Math.max(5,Math.min(9,Math.round(B.en.n)));R.F[k].brk=R.t;if(o.k)loyal(o.k,4);jauge(1);royLog(`${o.n} brise les murs de ${nm}. ${chefDe(k).n} s’est retranché dans la dernière tour.`,"bon");save();royRender();await modal(`<h3>Les murs sont tombés</h3><p>${esc(chefDe(k).n)} tient encore la dernière tour, avec ${R.T[to].g} fidèles. Un chef ne plie que devant une couronne.</p><p class="warn">👑 Envoie ${esc(hero().name)} avant que les renforts n’arrivent.</p>`,[{l:"Compris",cls:"primary"}],{dismiss:false});return;}
+  if(der&&o.roi){const c=chefDe(k);G.loc=to;save();
+    await scene({art:to,who:[],t:"Le dernier carré",html:`<div class="courh"><span>${chefImg(c,110)}</span></div>`,p:dernierMot(k,c)});const r=await duelRoy(k,c,"siege");if(G!==gen||!hero()||!G.roy)return finRoy();G.loc="village";
+    if(r!=="win"){R.T[to].g=Math.max(10,Math.round(B.en.n)+8);royLog(`${c.n} tient toujours ${nm}.`,"mal");save();renderAll();return royRender();}
+    await prendre(to,k,o);await sortChef(k,c);}
+  else{await prendre(to,k,o);const r=terresDe(k).filter(l=>vois(to).includes(l))[0]||terresDe(k)[0];if(r)R.T[r].g+=Math.round(B.en.n*.6);if(dit)toast(`🚩 ${o.n} prend ${nm}. ${pm} soldats perdus.`);}
+  if(o.k)loyal(o.k,5);jauge(2);for(const x in R.F)if(R.F[x].et==="vassal")loyal(x,1);R.st.vic++;royLog(`${o.n} prend ${nm} ${PEUPLES[k].de.replace(/^de /,"à ").replace(/^des /,"aux ").replace(/^du /,"au ")}.`,"bon");save();renderAll();royRender();
+  if(royMine().length===TERRES.length&&!R.uni)await union6();}
+async function prendre(to,k,o){const R=G.roy,t=R.T[to];t.o="moi";t.g=0;t.rav=R.t+1;if(t.lv>1)t.lv--;R.plan=R.plan.filter(p=>p.from!==to);o.L.loc=to;sfx("legend");
+  const g=40+Math.round((TER[to].or||0)*3);G.gold+=g;toast(`🚩 ${LOCS[to].n} est à toi. Butin : ${g} 🪙`);}
+const dernierMot=(k,c)=>({corb:["Dans la grande salle, tous les portraits ont été retournés contre le mur.",`« Ma famille a cent ans de plus que la tienne, dit ${c.n}. Prouve-moi que ça ne compte pas. »`],
+  gob:grukkAlly()?["Les petits sont cachés derrière la palissade. On voit leurs oreilles.","« Grukk t’avait promis la paix. Toi, tu n’avais rien promis. Grukk aurait dû demander. »"]:["La hache de Grukk est clouée au-dessus de la porte.",`${c.n} la décroche. « Je l’affûte depuis le jour où tu l’as tué. »`],
+  nain:["La dernière porte de Karak fait deux coudées d’épaisseur. Elle s’ouvre toute seule.","« On ne va pas l’abîmer pour si peu, dit Borin. Viens. On règle ça à la main. »"],
+  cote:G.choices.vergue==="barre"?["Vergue-Noire a brûlé ses propres bateaux pour que personne ne fuie.","« Je t’ai mené à Aldor, et tu m’as laissé un quai. Un quai ! »"]:["Au pied du phare, Nolwenn a posé sa lampe et pris son arc.","« Un roi noyé, ça suffisait. Je n’en veux pas d’autre. »"],
+  sorc:["Le marais s’est tu. Même les grenouilles attendent.",G.choices.pact==="accepted"?"« Nous avions un pacte, soupire Mauve. Les héros… »":"« Tu as refusé ma main deux fois, sourit Mauve. La troisième, je ne la tendrai pas. »"],
+  cour:["Au fond de la crypte, un siège taillé dans des côtes. Quelqu’un y est assis, les jambes croisées.",c.lord&&c.lord.k&&c.lord.k.length?`« ${c.lord.k[0]} m’avait dit que tu viendrais. Avec son dernier souffle. J’ai gardé la place. »`:"« Deux couronnes dans une vallée, dit la voix. Il y en a une de trop, et la mienne est plus vieille. »"],
+  cendre:c.dragon?["Le Pic s’ouvre comme un œil.",`« J’ai pris ton or, et j’ai tenu parole, gronde ${c.n}. Viens-tu le reprendre ? »`]:["Autour du crâne du dragon, cent personnes à genoux chantent à voix basse.","« Tu as tué notre dieu, dit Sœur Braise. Il n’est pas fâché. Moi, si. »"],
+  mer:["Dans la salle du trône, Oriane écrit. Elle finit sa ligne avant de lever la tête.","« Mille ans de comptes, et pas une erreur. Je ne rends pas les clés à quelqu’un qui ne sait pas où sont les robinets. »"],
+  inv:[`${c.n} a planté sa tente au milieu de la place, comme si elle avait toujours été là.`,"« Belle vallée. Petite, mais belle. Je la prends quand même. »"]}[k]);
+/* Le sort d’un rival à genoux. */
+async function sortChef(k,c){const R=G.roy,F=R.F[k],P=PEUPLES[k],f=c.g==="f",e=f?"e":"",le=f?"la":"le",drg=c.dragon;
+  const v=await modal(`<div class="lordh"><span class="lg">${chefImg(c,96)}</span><div><small>À genoux devant toi</small><h3>${esc(c.n)}</h3></div></div><p>Toute la salle regarde ta main. C’est la première fois qu’on te laisse décider seul${ef(hero())}.</p>`,
+    [{l:`🤝 Prendre son serment<br><small>Devient ton vassal et mène une bannière. Peut trahir si tu ${le} négliges</small>`,cls:"primary",v:"serment"},{l:`🕊️ L’exiler<br><small>${jIc()} ${R.brise?"+8 légitimité":"−8 brume"}, +2 honneur. Les exilés reviennent parfois</small>`,v:"exil"},{l:`⚖️ L’exécuter<br><small>Un trésor, et la peur. ${jIc()} ${R.brise?"−10 légitimité":"+8 brume"}</small>`,cls:"danger",v:"mort"}],{dismiss:false});
+  if(k==="cour"&&c.lord&&G.cour){G.cour.l=lords().filter(l=>l.id!==c.lord.id);if(G.occ&&G.occ.id===c.lord.id)G.occ=null;if(G.nemesis&&G.nemesis.cour===c.lord.id)toast(avenge()[0]);G.cour.calme=G.an+PAS;CHR.stat=CHR.stat||{};CHR.stat.lords=(CHR.stat.lords||0)+1;if(c.lord.rk===2)CHR.stat.sire=(CHR.stat.sire||0)+1;}
+  CHR.stat=CHR.stat||{};F.ch=c;if(F.sang&&F.sang.length){addHonor(4);toast(`⚖️ ${F.sang.join(" et ")} : la dette est payée. +4 honneur`);fait("⚖️",`${hero().name} venge ${F.sang.join(" et ")}.`);F.sang=null;}
+  if(v==="serment"){F.et="vassal";F.loy=38+(R.brise?Math.round(R.j/10):0)+(R.o==="pain"?6:0);CHR.stat.serment=1;mem(hero(),`Reçoit le serment ${deN(c.n)}.`);royLog(`${c.n} jure fidélité à la couronne.`,"or");fait("🤝",`${c.n} jure fidélité à ${hero().name}.`);
+    await story("Le serment",[{corb:`${c.n} s’incline, juste assez. « Je te hais très loyalement. »`,gob:"« Clan sert. Clan mange. Clan content. »",nain:"« Karak n’a jamais plié. Disons qu’il s’est penché pour mieux voir. »",cote:"« D’accord. Mais le poisson, c’est nous qui fixons le prix. »",sorc:"« Un roi qui écoute les sorcières… On n’a plus vu ça depuis Aldor. Regarde où ça les a menés. »",cour:"« Servir ? Comme c’est nouveau. J’essaierai. Un temps. »",cendre:drg?"« Mille ans qu’on ne m’avait pas demandé mon avis. J’accepte, petit roi. Nourris-moi bien. »":"« Le feu change de forme. Il ne s’éteint pas. »",mer:"Oriane pose les clés sur la table, une par une. Il y en a quatre cent douze. « Je garde le registre. »",inv:"« J’ai perdu une vallée et trouvé un roi. On a vu pire affaire. »"}[k]]);}
+  else if(v==="exil"){F.et=k==="inv"?"loin":"exil";F.ret=R.t+ri(9,15);jauge(8);addHonor(2);royLog(`${c.n} part en exil.`,"");await story("L’exil",[`${c.n} s’en va à pied, sans se retourner. ${f?"Elle":"Il"} compte ses pas. À voix haute.`]);if(k==="inv")F.ch=null;}
+  else{F.et=k==="inv"?"loin":"mort";const g=350+10*R.t;G.gold+=g;jauge(R.brise?-10:-8);royLog(`${c.n} est exécuté${e}.`,"mal");fait("⚖️",`${hero().name} fait exécuter ${c.n}.`);if(k==="corb"){const g2=Math.random()<.5?"m":"f";CHR.rival={gen:(CHR.rival.gen||1)+1,heir:freshName(g2),g:g2};saveChr();}
+    if(k==="gob"&&grukkAlly()){G.choices.grukk="killed";world("grukk","killed");applyLocs();}await story("La sentence",[`C’est vite fait. Personne n’applaudit. Dans ses coffres, on trouve ${g} 🪙.`]);await chest([butin({t:maxTier(),min:2})],`Dans les coffres ${deN(c.n)}, au milieu du reste…`);if(k==="inv")F.ch=null;}
+  if(k!=="inv")deed(`${P.n} : ${v==="serment"?"soumis à la couronne":v==="exil"?"chassés de la vallée":"brisés"}`);saveChr();save();}
+/* ---------- Loyauté ---------- */
+function loyal(k,n){const F=G.roy.F[k];if(!F||F.et!=="vassal")return;F.loy=Math.max(0,Math.min(100,F.loy+n));}
+const coeurs=n=>{const c=Math.max(0,Math.min(5,Math.round(n/20)));return"♥".repeat(c)+"♡".repeat(5-c);};
+function trahison(k){const R=G.roy,F=R.F[k],c=F.ch,s=siegeV(k),o=R.L["f:"+k],n=o?Math.round(o.n):20;delete R.L["f:"+k];F.et="rival";F.loy=0;const loc=s||["bois","camp","marais","ruines"].find(l=>R.T[l].o==="moi"&&!offAt(l).length);if(!loc){F.et="exil";F.ret=R.t+4;return`${c.n} quitte la cour en pleine nuit.`;}
+  for(const x of offAt(loc))x.L.loc="village";R.T[loc].o=k;R.T[loc].g=Math.max(24,n+10);royLog(`${c.n} trahit la couronne et garde ${LOCS[loc].n}.`,"mal");return`${c.n} a trahi. ${LOCS[loc].n} n’est plus à toi.`;}
+/* =====================================================================
+   LA SAISON
+   ===================================================================== */
+let ROCC=false,RS={o:null,k:null};
+async function royFin(){if(ROCC||!G.roy)return;ROCC=true;try{await royFin2();}finally{ROCC=false;}if(G&&G.roy&&hero()&&!$("#roy").hidden)royRender();}
+async function royFin2(){const R=G.roy,gen=G,out=[],mort=()=>G!==gen||!hero()||!G.roy;RS={o:null,k:null};
+  if(G.loc!=="village"){G.loc="village";G.pistes=null;selLoc=null;}
+  if(G.phase==="printemps")startCampagne();
+  /* 1. Ce qui était annoncé arrive. */
+  const plan=R.plan;R.plan=[];
+  for(const p of plan){if(mort())return;await assaut(p,out);}
+  if(mort())return;
+  /* 2. Récoltes, bouches à nourrir, recrues. */
+  const pr=royProd(),sn=sais(),san=anR();G.gold=Math.max(0,G.gold+pr.or);R.vi=Math.min(viMax(),R.vi+pr.net);R.so=Math.min(80,R.so+pr.so);
+  if(R.vi<0){R.vi=0;for(const o of offs())o.L.n=Math.max(2,Math.round(o.L.n*.85));jauge(-3);out.push("🌾 Les greniers sont vides : des soldats désertent.");}
+  for(const o of offs().sort((a,b)=>a.L.n/plafond(a)-b.L.n/plafond(b))){if(o.L.ex||R.so<1)continue;const m=Math.min(R.so,Math.max(0,plafond(o)-o.L.n),o.roi?10:7);o.L.n+=m;R.so-=m;}
+  /* Au bord du gouffre, la vallée se souvient à qui elle doit sa paix. */
+  if(R.t>5&&royMine().length<=3){R.so=Math.min(80,R.so+12);R.vi=Math.max(R.vi,40);out.push("🔔 On sonne la cloche dans tous les hameaux : 12 volontaires rejoignent Valbrume.");}
+  /* 3. Expéditions. */
+  R.t++;R.leve=0;R.pouv=0;
+  for(const o of offs())if(o.L.ex&&o.L.ex.fin<=R.t){const x=o.L.ex.k;o.L.ex=null;if(x==="caravane"){const g=expOr(o);G.gold+=g;out.push(`🐪 ${o.n} ramène ${g} 🪙.`);}else if(x==="recrue"){R.so=Math.min(80,R.so+18);out.push(`📯 ${o.n} revient avec 18 recrues.`);}else{const s=20+4*G.ch;G.shards=(G.shards||0)+s;R.coffre=(R.coffre||0)+1;out.push(`🗝️ ${o.n} rapporte un coffre, et ${s} ⛏️.`);}}
+  /* 4. La couronne, ou ce qu’il en reste. */
+  if(R.brise){R.j+=R.j<45?1:R.j>70?-3:R.j>55?-1:0;}else{R.j=Math.min(100,R.j+3.5+(royMine().length>8?1:0)-(offAt("village").some(o=>o.cls==="clerc")?1.5:0));if(R.j>=40&&Math.random()<.6){const k=pick(royMine().filter(k=>k!=="village"));if(k){R.T[k].rav=R.t;out.push(`🌫️ La brume avale ${LOCS[k].n} : rien n’en sortira cette saison.`);}}}
+  for(const k in R.F){const F=R.F[k];if(F.et!=="vassal")continue;let d=R.o==="pain"?-.9:-1.4;if(R.brise&&R.j<30)d-=2;if(!R.brise&&R.j>=55)d-=1.2;const s=siegeV(k);if(s&&R.T[s].lv>=2)d+=.4;if(!s)d-=1;loyal(k,d);if(F.loy<=12&&Math.random()<.45){const t=trahison(k);sfx("lose");await modal(`<div class="lordh"><span class="lg">${chefImg(F.ch,90)}</span><div><small>Trahison</small><h3>${esc(F.ch.n)}</h3></div></div><p>${esc(t)}</p>`,[{l:"Il me le paiera",cls:"primary"}],{dismiss:false});}}
+  /* 5. Les rivaux grandissent et préparent la suite. */
+  courSync(out);const dv=difR();
+  for(const k of PK){const F=R.F[k];if(F.et==="paix"&&F.paix<=R.t&&!(k==="cendre"&&chefDe(k).dragon)){F.et="rival";out.push(`🏳️ La trêve avec ${chefDe(k).n} est finie.`);}
+    if(F.et==="exil"&&F.ret&&R.t>=F.ret){const s=PEUPLES[k].loc.find(l=>R.T[l].o==="moi");if(s){R.plan.push({k,from:null,to:s,n:Math.round((34+R.t*.9)*dv)});out.push(`🥾 ${F.ch.n} est de retour, et pas ${F.ch.g==="f"?"seule":"seul"}.`);}F.ret=R.t+99;}
+    for(const l of terresDe(k)){const t=R.T[l],mx=(74+Math.min(R.t,60)*1.1)*(l===siege(k)?1.2:1)*dv;if(t.g<mx)t.g=Math.min(Math.round(mx),t.g+Math.round((4+Math.min(R.t,55)*.06)*dv));}}
+  planifier(out);
+  /* 6. Une journée de campagne passe. Au bout de huit, c’est l’hiver. */
+  G.loc="village";passDays(1);R.vu=Date.now();save();
+  if(R.coffre){const n=R.coffre;R.coffre=0;await chest(Array.from({length:n},()=>butin({t:maxTier(),min:Math.random()<.35?2:1})),"Un coffre couvert de terre, rapporté par tes gens.");}
+  await checkProgress();if(mort())return finRoy();
+  if(R.brise&&R.j<=0)await fronde();else if(!R.brise&&R.j>=100)await nuitDuRoi();if(mort())return finRoy();
+  save();renderAll();royRender();
+  if(out.length||pr.or)await modal(`<h3>${sn.ic} Fin ${sn.n==="Printemps"?"du printemps":sn.n==="Hiver"?"de l’hiver":sn.n==="Été"?"de l’été":"de l’automne"}, an ${san}</h3><div class="rgain"><span>🪙<b>${pr.or>=0?"+":""}${pr.or}</b></span><span>🌾<b>${pr.net>=0?"+":""}${pr.net}</b></span><span>⚔️<b>+${pr.so}</b></span></div>${out.map(t=>`<p>${esc(elid(t))}</p>`).join("")}${alertes()}`,[{l:"Continuer",cls:"primary"}],{dismiss:false});
+  if(mort())return finRoy();
+  if(Math.random()<.62)await audience();if(mort())return finRoy();save();}
+const alertes=()=>G.roy.plan.filter(p=>G.roy.T[p.to].o==="moi").map(p=>`<p class="neg al7">⚠️ <span><b>${esc(LOCS[p.to].n)}</b> sera attaqué à la fin de la saison : ${esc(p.br?"la marée des noyés":chefDe(p.k).n)}, ${p.n} ⚔️. ${p.to==="village"||offAt(p.to).length?`Défense : ${Math.round(defense(p.to))}.`:"Personne ne tient la place !"}</span></p>`).join("");
+/* La Cour du royaume est la vraie Cour : un seigneur chassé en campagne manque ici aussi. */
+function courSync(out){const F=G.roy.F.cour;if(F.et!=="rival"||!F.ch||!F.ch.lord)return;const id=F.ch.lord.id;if(lordOf(id)){F.ch=PEUPLES.cour.ch();return;}const old=F.ch.n;F.ch=PEUPLES.cour.ch();for(const l of terresDe("cour"))G.roy.T[l].g=Math.round(G.roy.T[l].g*.6);out.push(`🕸️ ${old} n’est plus. La Cour se déchire : ses places fortes perdent presque la moitié de leurs gens.`);}
+const defense=k=>milice(k)+offAt(k).reduce((a,o)=>a+o.L.n*valeur(o),0);
+function planifier(out){const R=G.roy,hv=saiN()===3,fo=.52+Math.min(R.t,40)*.008,l=[];
+  if(R.uni&&R.t>=R.uni){const b=["pic","mines","cote","bois","palais","camp"].filter(k=>R.T[k].o==="moi"),n=(R.vagues=(R.vagues||0)+1);if(b.length){if(!R.F.inv.ch)R.F.inv.ch=envahisseur();R.F.inv.et="rival";const to=pick(b);R.plan.push({k:"inv",from:null,to,n:Math.round((56+9*n)*difR())});out.push(`🏔️ ${R.F.inv.ch.n} passe le col avec une armée. Vague ${n}.`);}R.uni=R.t+ri(4,6);}
+  if(R.t<3)return;
+  for(const k of PK)if(R.F[k].et==="rival")for(const from of terresDe(k)){const g=R.T[from].g;if(g<22||hv&&!["cour","mer","cendre"].includes(k))continue;for(const to of vois(from)){const t=R.T[to];if(t.o===k)continue;if(t.o!=="moi"){if(Math.random()<.06&&R.F[t.o].et==="rival")l.push({k,from,to,n:Math.round(g*.6),w:.5});continue;}const d=defense(to);l.push({k,from,to,n:Math.round(g*fo),w:Math.max(.1,g*fo/d)});}}
+  const m=royMine().length,nb=R.t<7||m<4?(Math.random()<.65?1:0):1+(Math.random()<(m-4)*.12?1:0)+(m>9&&Math.random()<.4?1:0);
+  for(let i=0;i<nb&&l.length;i++){let s=l.reduce((a,x)=>a+x.w*x.w,0)*Math.random(),x=l[0];for(const y of l)if((s-=y.w*y.w)<=0){x=y;break;}const{w,...p}=x;R.plan.push(p);for(let j=l.length-1;j>=0;j--)if(l[j].from===x.from||l[j].to===x.to)l.splice(j,1);}
+  if(!R.brise&&R.j>=70){const b=royMine().filter(k=>["cote","cite","iles","palais","champs","village"].includes(k));R.plan.push({k:"mer",from:null,to:pick(b),n:Math.round((20+R.t*.6)*difR()),br:1});}}
+/* Une armée arrive. */
+async function assaut(p,out){const R=G.roy,gen=G,t=R.T[p.to],P=PEUPLES[p.k],c=p.br?{...PEUPLES.mer.ch(),n:"La marée des noyés"}:chefDe(p.k),nm=LOCS[p.to].n;
+  if(p.from){const f=R.T[p.from];if(f.o!==p.k||R.F[p.k].et!=="rival")return;p.n=Math.min(p.n,f.g-6);if(p.n<8)return;f.g-=p.n;}
+  if(t.o!=="moi"){const d=t.g*PEUPLES[t.o].q*murs(p.to);if(p.n*P.q*rnd(.8,1.2)>d){const v=t.o;if(dernier(v)){t.g=Math.max(8,Math.round(t.g*.5));return;}out.push(`⚔️ ${P.n} prennent ${nm} ${PEUPLES[v].de.replace(/^de /,"à ").replace(/^des /,"aux ").replace(/^du /,"au ")}.`.replace("Le clan gobelin prennent","Le clan gobelin prend").replace(/(La \S+[^.]*?) prennent/,"$1 prend"));t.o=p.k;t.g=Math.round(p.n*.6);}else t.g=Math.max(6,Math.round(t.g-p.n*.5));return;}
+  const l=offAt(p.to).sort((a,b)=>b.L.n*valeur(b)-a.L.n*valeur(a)),o=l[0]||null,plus=milice(p.to)+l.slice(1).reduce((a,x)=>a+x.L.n*.8,0),B=mkB6(o,p.k,p.n,false,p.to,plus);let w,v="auto";const chf=c;
+  if(o||p.to==="village"){const q=chanceB(B);v=await modal(`<h3>⚠️ ${esc(nm)} est attaqué</h3><div class="vs6"><div>${o?offImg(o,64):img("village",null,64)}<b>${Math.round(B.me.n)}</b><small>${o?etoiles(valeur(o)):"milice"}</small></div><i>contre</i><div>${chefImg(chf,64)}<b>${p.n}</b><small>${etoiles(P.q)}</small></div></div><p class="center">Chances de tenir : ${chTxt(q)}</p>`,[{l:"🛡️ Mener la défense",cls:"primary",v:"go"},{l:"Laisser faire",v:"auto"}],{dismiss:false});}
+  w=v==="go"?await batPlay(B):autoB(B);if(G!==gen)return;
+  const r=B.n0?B.me.n/B.n0:0;for(const x of l)x.L.n=Math.max(2,Math.round(x.L.n*Math.min(1,r*(w?1.08:.8))));
+  if(w){R.st.def++;jauge(1);if(o&&o.k)loyal(o.k,3);out.push(`🛡️ ${nm} a tenu contre ${c.n}${o?`, grâce à ${o.n}`:""}.`);royLog(`${nm} repousse ${c.n}.`,"bon");if(p.from&&R.T[p.from].o===p.k)R.T[p.from].g+=Math.round(B.en.n*.5);else if(!p.from&&R.F[p.k].et==="exil"){R.F[p.k].et="mort";out.push(`${c.n} ne reviendra plus.`);}else if(p.k==="inv"&&!terresDe("inv").length){R.F.inv.et="loin";R.F.inv.ch=null;const g=120+30*(R.vagues||1);G.gold+=g;out.push(`🏔️ L’armée d’au-delà du col se débande, et laisse ${g} 🪙.`);}return;}
+  for(const x of l)x.L.loc="village";
+  if(p.to==="village"){const g=perte(.3);G.gold-=g;R.so=0;jauge(-14);R.T.village.rav=R.t+1;out.push(`🔥 ${c.n} entre dans Valbrume, pille ${g} 🪙 et repart avant l’aube. Le trône est encore là.`);royLog(`${c.n} pille Valbrume.`,"mal");if(p.from&&R.T[p.from].o===p.k)R.T[p.from].g+=Math.round(B.en.n*.7);return;}
+  t.o=p.br&&R.F.mer.et!=="rival"?"mer":p.k;if(p.br&&R.F.mer.et!=="rival"){R.F.mer.et="rival";R.F.mer.ch=PEUPLES.mer.ch();delete R.L["f:mer"];}if(R.F[t.o].et==="exil")R.F[t.o].et="rival";t.g=Math.max(10,Math.round(B.en.n));if(t.lv)t.lv--;if(!t.lv)t.v=null;jauge(-5);for(const x in R.F)if(R.F[x].et==="vassal")loyal(x,PEUPLES[x].loc.includes(p.to)?-10:-2);
+  out.push(`🏴 ${nm} est tombé aux mains ${deN(c.n)}.`);royLog(`${c.n} prend ${nm}.`,"mal");}
+/* ---------- Les deux façons de tout perdre ---------- */
+async function fronde(){const R=G.roy,l=PK.filter(k=>R.F[k].et==="vassal"&&R.F[k].loy<55),t=l.map(trahison);R.j=32;sfx("lose");await scene({art:hasArt("l_siege")?"siege":"camp",who:[],t:"La Fronde",p:["Ce matin, personne n’a sonné la cloche. Sur la porte du château, quelqu’un a peint une couronne barrée.",t.length?t.join(" "):"Tes vassaux ont tenu bon, mais dans les champs on a brûlé ton portrait.","Tu es encore sur le trône. Il faudra le mériter de nouveau."]});}
+async function nuitDuRoi(){const R=G.roy,gen=G,h=hero();await scene({art:hasArt("l_brumeroi")?"brumeroi":"crypte",who:[h],z:96,t:"La Nuit de la Couronne",p:["La brume entre par le trou de la serrure. Elle s’assoit sur le trône, et elle a ton visage.","« Merci de m’avoir gardé la place », dit-elle avec ta voix."]});
+  const c={n:`Le reflet ${deN(h.name)}`,p:"c_roibrume",c:"c_roibrume",sp:"spectre",g:"m"};G.loc="village";const r=await duelRoy("brume",c,"siege");if(G!==gen||!hero()||!G.roy)return;
+  if(r==="win"){R.j=30;addHonor(4);royLog(`${h.name} remet la brume à sa place.`,"or");await story("L’aube",["Le trône est vide, et mouillé. La couronne roule jusqu’à tes pieds.","Elle s’est tue. Pour un temps."]);}
+  else{R.j=60;const p=shuf(royMine().filter(k=>k!=="village")).slice(0,3);for(const k of p){for(const o of offAt(k))o.L.loc="village";const o=PEUPLES.cour.loc.includes(k)||R.F.cour.et==="rival"&&Math.random()<.5?"cour":"mer";if(R.F[o].et!=="rival"){R.F[o].et="rival";R.F[o].ch=PEUPLES[o].ch();delete R.L["f:"+o];}R.T[k]={...R.T[k],o,g:Math.round(24+R.t*.5)};}royLog("La brume règne une nuit entière.","mal");await story("Le matin d’après",[`Quand tu rouvres les yeux, la brume a régné une nuit à ta place. ${p.length?`${p.map(k=>LOCS[k].n).join(", ")} : perdus.`:""}`,"Elle a signé trois décrets. L’écriture est belle."]);}}
+/* ---------- La vallée unie, et ce qui vient après ---------- */
+function envahisseur(){const l=(CHR.legends||[]).filter(x=>!x.slain),x=l.length&&Math.random()<.5?pick(l):null;if(x)return{n:x.n,sp:x.sp,sw:x.swap,g:"m",cls:"guerrier",tpl:x.tpl};const f=Math.random()<.5;return{n:pick(f?["Dame Orsolya la Longue","La Comtesse Ravenne","Yseult Sans-Terre","La Générale Morne"]:["Le Duc Hartmann","Osric le Pâle","Le Prince Vael","Sire Godefroy le Gris"]),p:"c_piquier",c:"c_piquier",sp:"chevalier",sw:{plume:"#8a8f9c"},g:f?"f":"m",cls:"guerrier"};}
+async function union6(){const R=G.roy,h=hero();R.uni=R.t+ri(4,6);CHR.stat=CHR.stat||{};CHR.stat.uni=1;saveChr();addHonor(20);deed("Les treize terres de la vallée réunies sous une seule couronne");fait("🏰",`${h.name} ${R.sur} règne sur toute la vallée.`);mem(h,"Réunit les treize terres de la vallée.");royLog("Les treize terres sont réunies.","or");sfx("legend");flash("#ffd84a");
+  await scene({art:hasArt("l_royaume")?"royaume":"vallee",who:[h],z:100,t:"D’une mer à l’autre",p:["Du balcon, on ne voit plus une seule bannière ennemie. Il a fallu mille ans, une famille entière, et beaucoup de bottes.",`${G.family.history.length?`${G.family.history.length>1?`${G.family.history.length} des tiens ont leur`:"L’un des tiens a son"} nom sur une pierre.`:"Personne des tiens n’est tombé en chemin."} Ce soir, on leur a mis des bougies.`]});
+  if(!R.brise){const v=await modal(`<h3>La couronne d’Aldor</h3><p>Elle est tiède. Elle ronronne presque. Toute la vallée est à elle, maintenant. À toi, pardon.</p><p class="dlg">« Garde-moi, dit-elle. On vient à peine de commencer. »</p>`,[{l:"🌊 La rendre à la mer<br><small>+10 honneur. La Brume devient Légitimité, au plus haut</small>",cls:"primary",v:"mer"},{l:"👑 La garder<br><small>La Brume retombe à 10. Elle remontera</small>",v:"non"}],{dismiss:false});
+    if(v==="mer"){R.brise=true;R.j=80;addHonor(10);G.choices.roi="paix";world("roi","paix");royLog(`${h.name} rend la couronne à la mer.`,"or");await story("Le silence",["Elle coule sans un remous. Très loin en dessous, quelqu’un éteint la dernière lampe.","Le lendemain, Hilda t’en apporte une autre. « Celle-là, elle ne parle pas. »"]);}else R.j=10;}
+  await chest([rollGear({t:maxTier(),min:3,cls:h.cls})],"Au fond du trésor d’Aldor, sous mille ans de poussière.");
+  await story("Et derrière les montagnes",["Une vallée unie, ça se voit de loin.","Au col, des sentinelles ont aperçu des feux. Beaucoup de feux. Ceux-là ne te connaissent pas encore."]);save();}
+/* ---------- Pouvoirs du trône ---------- */
+const POUV=()=>G.roy.brise?{n:"Appeler le peuple",e:"📣",d:"+22 recrues · −9 légitimité",ok:G.roy.j>=25,f(){G.roy.so=Math.min(80,G.roy.so+22);jauge(-9);}}:{n:"Réveiller les noyés",e:"🌊",d:"+30 recrues · +11 brume",ok:G.roy.j<92,f(){G.roy.so=Math.min(80,G.roy.so+30);jauge(-11);}};
+const levPrix=()=>Math.round((130+3*Math.min(40,G.roy.t))/5)*5;
+const royNuit=()=>{const R=G.roy,t=R.T.village;return Math.max(.7,1-(t.v==="fort"?.05*t.lv:0)-(R.F.cour.et!=="rival"?.12:0)-.02*Math.min(6,offs().length));};
+/* Une couronne passe d’une tête à l’autre. */
+async function royHerite(h,x,paix){const R=G.roy;R.L[x.id]=R.L[x.id]||{loc:"village",n:18,u:-1};R.L[x.id].loc="village";R.L[x.id].n=Math.max(R.L[x.id].n,Math.round((R.L[h.id]||{n:20}).n*(paix?1:.6)));delete R.L[h.id];jauge(paix?4:-10);for(const k in R.F)loyal(k,paix?-3:-12);const old=R.sur;
+  sfx("legend");const s=await modal(`<div class="sacre${R.brise?"":" br"}"><div class="rays"></div><span class="scr">${COURONNE_SVG}</span><span class="scp">${charImg(x,140)}</span></div><h3 class="center">${paix?`${maj(leSouv(h))} dépose sa couronne`:`${maj(leSouv(h))} est mort${ef(h)}`}</h3><p class="center">${paix?`${esc(h.name)} ${esc(old)} la pose sur la tête ${esc(deN(x.name))}, et la redresse un peu.`:"La couronne a roulé dans l’herbe. Quelqu’un la ramasse, l’essuie sur sa manche, et la tend."}</p><p class="center"><b>« Vive ${leSouv(x)} ! »</b></p><p class="muted center">Comment l’appellera-t-on ?</p>`,surnoms().slice(0,3).map(n=>({l:`${esc(x.name)} ${esc(n)}`,v:n})),{dismiss:false});
+  R.sur=s&&s!==true?s:surnoms()[0];royLog(`${x.name} ${R.sur} monte sur le trône.`,"or");mem(x,`Monte sur le trône, sous le nom de ${x.name} ${R.sur}.`);save();}
+function royMariage(){const R=G.roy,F=R.F.corb;if(F.et==="vassal"){loyal("corb",25);return;}if(F.et!=="rival"&&F.et!=="paix")return;F.et="vassal";F.loy=78;for(const k of terresDe("corb")){R.T[k].o="moi";R.T[k].g=0;}royLog("Un mariage met fin à la guerre avec les Corbeval.","or");}
+/* =====================================================================
+   LES AUDIENCES : une question, deux réponses, les effets écrits dessous.
+   ===================================================================== */
+const pnj=(k,n)=>({n:n||NPCS[k].n,h:s=>img(NPCS[k].sp,NPCS[k].swap,s)}),pch=k=>({n:chefDe(k).n,h:s=>chefImg(chefDe(k),s)}),ptr=(p,n)=>({n,h:s=>paint(p,s,"villager",null)});
+const vas=k=>G.roy.F[k].et==="vassal",riv=k=>G.roy.F[k].et==="rival"&&terresDe(k).length>0;
+const AUD=[
+  {id:"ble",q:()=>pnj("bran","Bran"),t:()=>"« Les gens des Champs n’ont plus de semence. Ils ne demanderont pas. Moi, je demande. »",a:{l:"Ouvrir les greniers",vi:-30,j:6},b:{l:"Chacun ses comptes",or:60,j:-5}},
+  {id:"impot",q:()=>ptr("p_chancelier","Le chancelier"),t:()=>"« Un impôt sur les fenêtres, Sire. Les gens ont trop de fenêtres. C’est indécent. »",a:{l:"Lever l’impôt",or:160,j:-7},b:{l:"Qu’on leur laisse la lumière",j:4}},
+  {id:"odile",q:()=>pnj("odile"),t:()=>"« Un roi qui ne vient plus boire sa soupe, ça fait causer. Je te garde ta table. »",a:{l:"Offrir une tournée au village",or:-80,j:7},b:{l:"Pas ce soir",j:-2}},
+  {id:"desert",q:()=>ptr("p_garde","Un capitaine"),t:()=>"On a repris six déserteurs. Le plus vieux a seize ans.",a:{l:"Les renvoyer chez eux",so:-6,j:6},b:{l:"Les remettre dans le rang",so:6,j:-4}},
+  {id:"louis",q:()=>ptr("p_louis","Gros-Louis"),t:()=>"« J’ai douze gaillards à l’auberge. Ils boivent mal, mais ils tapent bien. »",a:{l:"Les engager",or:-90,so:16},b:{l:"Les laisser cuver"}},
+  {id:"hilda",q:()=>ptr("p_hilda","Hilda"),t:()=>"« Tes soldats se battent avec des fourches. Donne-moi une saison et des éclats, et j’en fais des soldats. »",w:()=>(G.shards||0)>=40,a:{l:"Donner 40 ⛏️",sh:-40,so:20,j:2},b:{l:"Garder les éclats"}},
+  {id:"tombe",q:()=>ptr("p_fossoyeur","Le fossoyeur"),w:()=>G.family.history.length>0,t:()=>`« La tombe ${deN(G.family.history[G.family.history.length-1].n)} penche. Pour un ancêtre de roi, ça fait désordre. »`,a:{l:"Un vrai tombeau",or:-120,j:9},b:{l:"La redresser soi-même",j:3}},
+  {id:"nav",q:()=>pnj("nolwenn"),w:()=>!!G.choices.navire&&!riv("cote"),t:()=>`« ${G.choices.navire==="hirondelle"?"L’Hirondelle":"La Mouette"} pourrit à quai. Prête-la-nous, on pêchera pour deux. »`,a:{l:"La prêter",vi:45,j:3},b:{l:"La vendre au poids du bois",or:140,j:-3}},
+  {id:"page",q:()=>pnj("page"),w:()=>G.roy.T.cite.o==="moi",t:()=>"« C’est toi, le nouveau roi ? L’autre était plus grand. Il pleurait plus, aussi. »",a:{l:"Lui montrer la mer",j:6,hon:1},b:{l:"Lui demander où est le trésor",or:110,j:-3}},
+  {id:"grukk",q:()=>pch("gob"),w:()=>vas("gob"),t:()=>"« Les petits du clan veulent aller à l’école. Moi, je dis : c’est quoi, l’école ? »",a:{l:"Ouvrir l’école aux gobelins",or:-60,loy:["gob",16],j:-2},b:{l:"Le village n’est pas prêt",loy:["gob",-10],j:3}},
+  {id:"gobv",q:()=>pnj("anselme"),w:()=>riv("gob"),t:()=>`« ${chefDe("gob").n} a brûlé une chapelle. Il reste la cloche. Il ne savait pas qu’elle était dedans. »`,a:{l:"Rebâtir",or:-90,j:7},b:{l:"Fondre la cloche en épées",so:12,j:-4}},
+  {id:"corb1",q:()=>pch("corb"),w:()=>vas("corb"),t:()=>"« Une place au conseil. Une vraie, avec un dossier. Mes gens attendent ce geste depuis trois générations. »",a:{l:"Lui donner la place",loy:["corb",18],j:-5},b:{l:"Lui offrir un tabouret",loy:["corb",-12],j:3}},
+  {id:"nain1",q:()=>pch("nain"),w:()=>vas("nain"),t:()=>"« On creuse profond. Trop, peut-être. On entend chanter, derrière la paroi. »",a:{l:"Continuer à creuser",or:220,j:-6,loy:["nain",4]},b:{l:"Murer la galerie",or:-40,j:4,loy:["nain",4]}},
+  {id:"sorc1",q:()=>pch("sorc"),w:()=>vas("sorc"),t:()=>"« J’ai besoin de trois mèches de cheveux royaux. Ne demande pas. »",a:{l:"Donner ses cheveux",loy:["sorc",15],so:10,j:-3},b:{l:"Demander quand même",loy:["sorc",-8]}},
+  {id:"cour1",q:()=>pch("cour"),w:()=>vas("cour"),t:()=>"« Mes gens ont faim, Majesté. Pas de pain. Vous comprenez. »",a:{l:"Leur céder un troupeau",vi:-35,loy:["cour",18]},b:{l:"Qu’ils apprennent le pain",loy:["cour",-14],j:5}},
+  {id:"verg",q:()=>pch("cote"),w:()=>vas("cote"),t:()=>G.choices.vergue==="barre"?"« Un navire étranger s’est perdu sur mes récifs. Enfin, perdu… Il était plein de soie. »":"« Un navire étranger s’est échoué. On a sauvé tout le monde. Reste la cargaison. »",a:{l:"Garder la cargaison",or:200,j:-6,loy:["cote",5]},b:{l:"La rendre",j:7,loy:["cote",-3]}},
+  {id:"drag",q:()=>pch("cendre"),w:()=>chefDe("cendre")&&chefDe("cendre").dragon&&G.roy.F.cendre.et==="paix",t:()=>"Une ombre se pose sur la tour, et la tour penche. « Roi. J’ai faim d’or. Comme avant. »",a:{l:"Payer le tribut",or:-260,paix:["cendre",9]},b:{l:"L’or est à la vallée",j:8,guerre:"cendre"}},
+  {id:"brume",q:()=>({n:"La couronne",h:s=>`<span class="cbr6">${COURONNE_SVG}</span>`}),w:()=>!G.roy.brise,t:()=>"La nuit, elle te parle. « Dors. Je signerai pour toi. »",a:{l:"L’enfermer dans un coffre",j:12,so:-8},b:{l:"L’écouter",or:180,so:14,j:-12}},
+  {id:"leg",q:()=>pnj("anselme"),w:()=>G.roy.brise,t:()=>"« On raconte que tu as brisé une couronne pour en porter une autre. Les gens cherchent la différence. »",a:{l:"Rendre la justice sur la place",j:9,or:-40},b:{l:"La faire chercher par des gardes",j:-8,so:8}},
+  {id:"enf",q:()=>{const k=kids()[0];return{n:k.name,h:s=>charImg(k,s)};},w:()=>kids().some(k=>!k.cls&&k.age>=4),t:()=>"« C’est vrai que c’est à nous, tout ça ? Même les nains ? »",a:{l:"« C’est à eux. On garde. »",j:5},b:{l:"« Tout. Même les nains. »",hon:1,loy:["nain",-4]}},
+  {id:"conj",q:()=>{const p=conj();return{n:p.name,h:s=>charImg(visage(p),s)};},w:()=>!!G.partner,t:()=>"« Tu règnes sur treize collines et tu n’as pas réparé la porte. »",a:{l:"Réparer la porte",j:4,vi:5},b:{l:"Nommer un ministre de la porte",or:-50,j:6}},
+  {id:"ben",q:()=>ptr("p_ancien","L’Ancien"),t:()=>"« J’ai retrouvé la liste des rois d’Aldor. Il y en a quarante. Trente-neuf ont mal fini. Le dernier, tu le connais. »",a:{l:"Lire la liste en entier",j:5},b:{l:"La brûler",j:-3,hon:-1,so:5}}
+];
+function effT(e){const R=G.roy,l=[],s=(n,i)=>`${n>0?"+":"−"}${Math.abs(n)} ${i}`;if(e.or)l.push(s(e.or,"🪙"));if(e.vi)l.push(s(e.vi,"🌾"));if(e.so)l.push(s(e.so,"⚔️"));if(e.sh)l.push(s(e.sh,"⛏️"));if(e.j)l.push(R.brise?s(e.j,"⚖️"):s(-e.j,"🌫️"));if(e.loy&&vas(e.loy[0])&&typeof e.loy[1]==="number"&&e.loy[1])l.push(`${esc(chefDe(e.loy[0]).n.split(",")[0])} ${e.loy[1]>0?"♥":"💔"}`);if(e.hon)l.push(s(e.hon,"honneur"));if(e.paix)l.push(`trêve de ${e.paix[1]} saisons`);if(e.guerre)l.push("la guerre");return l.join(" · ")||"rien ne change";}
+function effF(e){const R=G.roy;if(e.or)G.gold=Math.max(0,G.gold+e.or);if(e.vi)R.vi=Math.max(0,Math.min(viMax(),R.vi+e.vi));if(e.so)R.so=Math.max(0,Math.min(80,R.so+e.so));if(e.sh)G.shards=Math.max(0,(G.shards||0)+e.sh);if(e.j)jauge(e.j);if(e.loy&&typeof e.loy[1]==="number")loyal(e.loy[0],e.loy[1]);if(e.hon)addHonor(e.hon);if(e.paix){R.F[e.paix[0]].et="paix";R.F[e.paix[0]].paix=R.t+e.paix[1];}if(e.guerre)R.F[e.guerre].et="rival";}
+async function audience(){const R=G.roy;R.aud=R.aud||[];let l=AUD.filter(a=>!R.aud.includes(a.id)&&(!a.w||a.w()));if(R.F.cendre.et==="paix"&&chefDe("cendre").dragon&&R.F.cendre.paix<=R.t)l=AUD.filter(a=>a.id==="drag");if(!l.length)return;const a=pick(l);R.aud.unshift(a.id);R.aud.length=Math.min(R.aud.length,10);const q=a.q(),b=e=>({l:`${e.l}<br><small>${effT(e)}</small>`,dis:e.or<0&&G.gold<-e.or||e.vi<0&&R.vi<-e.vi||e.so<0&&R.so<-e.so});
+  const v=await modal(`${hasArt("l_trone")?`<div class="mban" style="background-image:url(${au("l_trone")});height:120px"></div>`:""}<div class="lordh aud"><span class="lg">${q.h(84)}</span><div><small>Audience</small><h3>${esc(q.n)}</h3></div></div><p class="${/^«/.test(a.t())?"dlg":""}">${esc(a.t())}</p>`,[{...b(a.a),v:"a"},{...b(a.b),v:"b"}],{dismiss:false});
+  effF(a[v]||a.b);sfx("gold");save();renderAll();royRender();}
+/* =====================================================================
+   L’ÉCRAN DU ROYAUME
+   ===================================================================== */
+const royResume=()=>{const m=royMine().length,a=G.roy.plan.filter(p=>G.roy.T[p.to].o==="moi");return `${m} terre${m>1?"s":""} sur 13${a.length?` · <span class="neg">⚠️ ${esc(LOCS[a[0].to].n)} menacé</span>`:""} <span class="muted">· toucher pour régner</span>`;};
+const royCarte=()=>{const [n,g]=royAbs(),h=hero();return `<button class="tcont troy" data-t="roy"><span class="tpx cr">${COURONNE_SVG}</span><span class="tcx"><b>Régner</b><small>${maj(souv())} ${esc(h.name)} ${esc(G.roy.sur)} · ${royMine().length} terres sur 13</small><small>${n>=.5?`🪙 ${g.or} t’attendent au trésor`:`${sais().ic} ${sais().n} · ${jIc()} ${jN()} ${Math.round(G.roy.j)}`}</small></span></button>`;};
+async function openRoy(){if(!G||!G.roy||DAILY||C||traveling)return;const R=G.roy;offs();courSync([]);if($("#title"))$("#title").hidden=true;$("#roy").hidden=false;RS={o:null,k:null};royRender();
+  if(!R.tuto){R.tuto=1;save();await modal(`${hasArt("l_conseil")?`<div class="mban" style="background-image:url(${au("l_conseil")});height:150px"></div>`:""}<h3>Le premier conseil</h3><p>Sur la table, la carte de la vallée. <b class="pos">Doré</b> : c’est à toi. Le reste a encore un nom.</p><p>🚩 <b>Tes bannières.</b> Touche un portrait, puis une terre. Dorée, il s’y installe : elle rapporte plus, et elle est défendue. Voisine et ennemie, il l’attaque.</p><p>🏗️ <b>Tes terres.</b> Touche-en une pour lui donner une vocation : fermes, marché, caserne ou fort.</p><p>⏳ <b>Finir la saison.</b> Tout le monde joue. Une attaque se voit toujours venir une saison avant.</p>`,[{l:"Approcher de la table",cls:"primary"}],{dismiss:false});
+    await modal(`<h3>${jIc()} ${jN()}</h3>${R.brise?`<p>Tu as brisé la couronne d’Aldor. Rien ne t’oblige, et rien ne te protège : tu ne règnes que tant qu’on le veut bien.</p><p>Gagner des batailles et rendre la justice la fait monter. Au plus bas, c’est <b>la Fronde</b>.</p>`:`<p>Tu portes la couronne d’Aldor. Elle te donne une ville sous la mer et des soldats qui ne dorment pas. En échange, la Brume monte un peu chaque saison.</p><p>À cent, elle voudra régner <b>à ta place</b>.</p>`}<p class="muted">L’or est le même qu’en campagne. L’équipement de ton héros aussi. Et tes enfants, dès quatorze ans, portent leur propre bannière.</p>`,[{l:"Régner",cls:"primary"}],{dismiss:false});}
+  await royRetour();royRender();
+  if(R.v0!==1){R.v0=1;save();}}
+function finRoy(){$("#roy").hidden=true;$("#bat").hidden=true;if(G&&hero())renderAll();}
+const cible=o=>o&&libreO(o)?{mv:royMine().filter(k=>k!==o.L.loc),at:offR()>0?vois(o.L.loc).filter(k=>G.roy.T[k].o!=="moi"):[]}:{mv:[],at:[]};
+function royMap(){const R=G.roy,{D}=geo(),o=RS.o&&offOf(RS.o),C6=cible(o),of=offs();let h="",bd="";
+  for(const k of TERRES){const t=R.T[k],me=t.o==="moi",c=me?"#e2a93b":PEUPLES[t.o].c,at=C6.at.includes(k),mv=C6.mv.includes(k);
+    h+=`<path d="${D[k]}" class="rt${me?" me":""}${at?" at":""}${mv?" mv":""}${o&&!at&&!mv&&k!==o.L.loc?" off":""}${RS.k===k?" sel":""}${t.rav>=R.t?" rav":""}" style="--c:${c}" data-k="${k}"/>`;}
+  for(const k of TERRES){const L=LOCS_BASE[k],t=R.T[k],me=t.o==="moi",y=L.y,x=L.x,v=artKey(k),l=of.filter(o=>o.L.loc===k&&!o.L.ex),P=me?null:PEUPLES[t.o],ch=me?null:chefDe(t.o);
+    bd+=`<g class="rn" data-k="${k}"><circle cx="${x}" cy="${y}" r="15.5" class="rr" style="--c:${me?"#e2a93b":P.c}"/>${v?`<image href="${au(v)}" x="${x-14}" y="${y-14}" width="28" height="28" clip-path="url(#rc)"/>`:`<image href="${spr(k)}" x="${x-12}" y="${y-12}" width="24" height="24"/>`}
+      <text x="${x}" y="${y+26}" class="rl" text-anchor="middle">${esc(L.s==="Aldor-la-Noyée"?"Aldor":L.s==="Pic de Cendre"?"Pic":L.s)}</text>
+      ${me?(t.v?`<text x="${x-15}" y="${y-9}" class="rb" text-anchor="middle">${VOC[t.v].e}</text><text x="${x-15}" y="${y+1}" class="rv" text-anchor="middle">${t.lv}</text>`:""):`<g transform="translate(${x+14} ${y-13})"><rect x="-10" y="-7.5" width="24" height="14" rx="7" fill="#1a1016" stroke="${P.c}" stroke-width="1.5"/><text x="2" y="3" class="rg" text-anchor="middle">${t.g}</text></g>${k===siege(t.o)?`<image href="${ch.lord?(q=>q?au(q):spr(ch.sp,ch.sw))(artKey(ch.sp,ch.sw)):hasArt(ch.p)?au(ch.p):spr(ch.sp,ch.sw||null)}" x="${x-27}" y="${y-24}" width="22" height="22" clip-path="url(#rc)"/><circle cx="${x-16}" cy="${y-13}" r="11" fill="none" stroke="${P.c}" stroke-width="1.5"/>`:""}`}
+      ${l.slice(0,4).map((o,i)=>{const ox=x+17+(i%2)*15-(x>300?52:0),oy=y-11+Math.floor(i/2)*15;return `<g class="ro${o.id===RS.o?" on":""}${libreO(o)?"":" us"}" data-o="${o.id}"><circle cx="${ox}" cy="${oy}" r="10"/><image href="${offSrc(o)}" x="${ox-9}" y="${oy-9}" width="18" height="18" clip-path="url(#rc)"/>${o.roi?`<text x="${ox}" y="${oy-8}" class="rk" text-anchor="middle">👑</text>`:""}</g>`;}).join("")}${l.length>4?`<text x="${x+32}" y="${y+22}" class="rv" text-anchor="middle">+${l.length-4}</text>`:""}</g>`;}
+  let fl="";for(const p of R.plan){const b=LOCS_BASE[p.to],a=p.from?LOCS_BASE[p.from]:{x:b.x+(b.x>180?46:-46),y:b.y-38},dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,x1=a.x+dx/d*18,y1=a.y+dy/d*18,x2=b.x-dx/d*21,y2=b.y-dy/d*21,mx=(x1+x2)/2-dy/d*12,my=(y1+y2)/2+dx/d*12,me=R.T[p.to].o==="moi";fl+=`<path d="M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}" class="rf${me?"":" ot"}" marker-end="url(#rm)"/>${me?`<g transform="translate(${mx} ${my})"><circle r="9.5" class="rfn"/><text y="3.5" text-anchor="middle" class="rfx">${p.n}</text></g>`:""}`;}
+  return `<svg id="rmap" viewBox="0 0 360 400" role="group" aria-label="Carte du royaume"><defs><clipPath id="rc" clipPathUnits="objectBoundingBox"><circle cx=".5" cy=".5" r=".5"/></clipPath><marker id="rm" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff5a3c"/></marker></defs>${h}${fl}${bd}</svg>`;}
+const offSrc=o=>o.c?chSrc(o.c):o.ch.lord?(q=>q?au(q):spr(o.ch.sp,o.ch.sw))(artKey(o.ch.sp,o.ch.sw)):hasArt(o.ch.p)?au(o.ch.p):spr(o.ch.sp,o.ch.sw||null);
+function royRender(){const el=$("#roy");if(!G||!G.roy||!hero()||el.hidden)return;const R=G.roy,h=hero(),p=royProd(),of=offs(),j=jTxt6(),sc=el.querySelector(".rsc"),y0=sc?sc.scrollTop:0,reste=G.phase==="campagne"?G.jours:CAMPAGNE,lb=of.filter(libreO).length;
+  el.innerHTML=`<header class="rh"><button class="rback" data-r="out" aria-label="Quitter le trône">‹</button><span class="rme">${charImg(h,42)}<i>${COURONNE_SVG}</i></span><div class="rwho"><b>${esc(h.name)} ${esc(R.sur)}</b><small>${sais().ic} ${sais().n}, an ${anR()} · 🌑 dans ${reste} saison${reste>1?"s":""}</small></div><button class="rback" data-r="log" aria-label="Chronique du règne">📜</button></header>
+    <div class="rres"><span>🪙<b>${G.gold}</b><small class="${p.or<0?"neg":""}">${p.or>=0?"+":""}${p.or}</small></span><span>🌾<b>${Math.round(R.vi)}</b><small class="${p.net<0?"neg":""}">${p.net>=0?"+":""}${p.net}</small></span><span>⚔️<b>${Math.round(R.so)}</b><small>+${p.so}</small></span><button data-r="jauge" class="rj ${R.brise?"lg":"bm"}"><span>${jIc()} ${jN()}</span><i><u style="width:${R.j}%"></u></i></button></div>
+    <div class="rsc"><div class="rmapw" style="--val:${hasArt("l_vallee")?`url(${au("l_vallee")})`:"none"}">${royMap()}</div>
+    <div class="roffs">${of.map(o=>`<button class="roff${o.id===RS.o?" on":""}${libreO(o)?"":" us"}" data-o="${o.id}">${offImg(o,46)}<b>${esc(o.n.split(",")[0].split(" ")[0])}</b><small>${o.L.ex?`🎒 ${Math.max(1,o.L.ex.fin-R.t)}`:`⚔️ ${Math.round(o.L.n)}`}</small></button>`).join("")}</div>
+    <div class="rpan" id="rpan">${royPan()}</div></div>
+    <footer class="rf6"><button class="btn" data-r="trone">🪑 Trône</button><button class="btn" data-r="riv">🏴 Peuples</button><button class="btn primary" data-r="fin">⏳ Finir la saison${lb?`<small>${lb} bannière${lb>1?"s":""} disponible${lb>1?"s":""}</small>`:""}</button></footer>`;
+  const z=el.querySelector(".rsc");z.scrollTop=RS.k?z.scrollHeight:y0;}
+function royPan(){const R=G.roy;
+  if(RS.o){const o=offOf(RS.o);if(o){const c=cible(o),k=o.k&&R.F[o.k];return `<div class="rcard"><div class="rct">${offImg(o,54)}<div><b>${esc(o.n)}</b><small>${o.roi?maj(souv()):o.k?"Vassal · "+coeurs(k.loy):o.fam?"Ta famille":"Compagnon"} · ${CLASSES[o.cls].n.toLowerCase()} <span class="rst">${etoiles(valeur(o))}</span></small><small>⚔️ ${Math.round(o.L.n)} soldats sur ${plafond(o)} · carte ${CCLS[o.cls].e} ${CCLS[o.cls].n}</small></div></div>
+      ${o.L.ex?`<p class="muted">${EXPE[o.L.ex.k].e} ${EXPE[o.L.ex.k].n} : retour dans ${Math.max(1,o.L.ex.fin-R.t)} saison${o.L.ex.fin-R.t>1?"s":""}.</p>`:!libreO(o)?`<p class="muted">A déjà agi cette saison.</p>`:`<p class="rhint">${c.at.length?`Touche une terre <b class="neg">rouge</b> pour l’attaquer, ou une terre à toi pour s’y installer.`:offR()<1?"Offensive déjà lancée cette saison. Touche une de tes terres pour s’y installer.":"Touche une de tes terres pour s’y installer. Aucun ennemi au contact d’ici."}</p>`}
+      <div class="rbt">${!o.L.ex&&libreO(o)?`<button class="btn small" data-r="expe">🎒 Envoyer au loin</button>`:""}${o.k?`<button class="btn small" data-r="don" ${G.gold<DON||R.F[o.k].don===R.t?"disabled":""}>🎁 Honorer · ${DON} 🪙</button>`:""}<button class="btn small" data-r="nul">Fermer</button></div></div>`;}}
+  if(RS.k){const k=RS.k,t=R.T[k],L=LOCS[k];if(t.o==="moi"){const q=prodT(k),n=t.v?VOC[t.v]:null,l=offAt(k);return `<div class="rcard"><div class="rct">${img(k,null,54)}<div><b>${esc(L.n)}</b><small>${[q.or?`🪙 ${Math.round(q.or)}`:"",q.vi?`🌾 ${Math.round(q.vi)}`:"",q.so?`⚔️ ${Math.round(q.so)}`:""].filter(Boolean).join(" · ")||"rien cette saison"} · 🛡️ ${milice(k)}</small><small>${l.length?`${l.map(o=>esc(o.n.split(",")[0].split(" ")[0])).join(", ")} : récoltes +40 %`:"Sans bannière : installe quelqu’un (+40 %)"}</small><small>🏗️ ${chant()?`${chant()} chantier${chant()>1?"s":""} possible${chant()>1?"s":""} cette saison`:"Plus de maçons libres cette saison"}</small></div></div>
+      <div class="rvoc">${Object.entries(VOC).map(([v,V])=>{const on=t.v===v,pr=on?VOC_C[t.lv]:t.v?Math.round(VOC_C[0]*1.5):VOC_C[0],mx=on&&t.lv>=3;return `<button data-v="${v}" class="${on?"on":""}" ${mx||G.gold<pr||chant()<1?"disabled":""}>${hasArt(V.ic)?`<img src="${au(V.ic)}" alt="">`:`<i>${V.e}</i>`}<b>${V.n}${on?" "+"★".repeat(t.lv):""}</b><small>+${Math.round(V.v[on?Math.min(3,t.lv+1):1]*(TER[k].nat===v?1.5:1))} ${V.d}${TER[k].nat===v?" 👍":""}</small><em>${mx?"au plus haut":pr+" 🪙"}</em></button>`;}).join("")}</div></div>`;}
+    const F=R.F[t.o],P=PEUPLES[t.o],c=chefDe(t.o),at=offs().filter(o=>libreO(o)&&vois(k).includes(o.L.loc));return `<div class="rcard"><div class="rct">${chefImg(c,60)}<div><b>${esc(L.n)}</b><small>${esc(P.n)} · ${esc(c.n)}</small><small>⚔️ ${t.g} soldats · <span class="rst">${etoiles(P.q)}</span>${dernier(t.o)?" · 👑 dernière place":""}</small></div></div><p class="rhint">${F.et==="paix"?`Trêve encore ${Math.max(1,F.paix-R.t)} saison${F.paix-R.t>1?"s":""}.`:at.length?`Au contact : ${at.map(o=>esc(o.n.split(",")[0])).join(", ")}. Touche son portrait, puis cette terre.`:"Aucune de tes bannières n’est au contact. Installe-en une sur une terre voisine."}</p></div>`;}
+  const a=alertes();return a?`<div class="rcard al6">${a}</div>`:`<p class="rhint center">${R.t<2?"Touche un portrait, puis une terre.":"Aucune armée en marche contre toi."}</p>`;}
+/* ---------- Actions ---------- */
+/* Les maçons ne sont pas des magiciens : deux chantiers par saison, puis trois, puis quatre. L’or ne fait pas tout. */
+const chantMax=()=>1+Math.floor(royMine().length/5)+(royMine().length<5?1:0),chant=()=>chantMax()-(G.roy.cht===G.roy.t?G.roy.chn||0:0);
+async function royTap(e){if(ROCC||!G||!G.roy)return;const q=s=>e.target.closest(s);let x;
+  if(x=q("[data-r]"))return royAct(x.dataset.r);
+  if(x=q("[data-v]"))return batir(RS.k,x.dataset.v);
+  if(x=q(".roff[data-o]")){RS={o:RS.o===x.dataset.o?null:x.dataset.o,k:null};sfx("tap");return royRender();}
+  const og=q(".ro[data-o]"),kg=q("[data-k]");if(!kg)return;const k=kg.dataset.k,o=RS.o&&offOf(RS.o),c=cible(o);
+  if(o&&c.at.includes(k)){ROCC=true;try{RS={o:null,k:null};await attaque(o,k);}finally{ROCC=false;}return royRender();}
+  if(og&&og.dataset.o!==RS.o){RS={o:og.dataset.o,k:null};return royRender();}
+  if(o&&c.mv.includes(k)){o.L.loc=k;o.L.u=G.roy.t;sfx("equip");toast(`🚩 ${o.n.split(",")[0]} s’installe : ${LOCS[k].n}.`);RS={o:null,k:null};save();return royRender();}
+  RS={o:null,k:RS.k===k?null:k};royRender();}
+async function batir(k,v){const R=G.roy,t=R.T[k];if(!t||t.o!=="moi")return;const on=t.v===v,pr=on?VOC_C[t.lv]:t.v?Math.round(VOC_C[0]*1.5):VOC_C[0];if(on&&t.lv>=3||G.gold<pr||chant()<1)return;
+  if(t.v&&!on&&t.lv>1&&!await modal(`<p>Changer la vocation de ${esc(LOCS[k].n)} ? Les ${VOC[t.v].n.toLowerCase()} seront perdus, et tout repart au niveau 1.</p>`,[{l:"Changer",cls:"danger",v:true},{l:"Garder",v:false}]))return;
+  if(R.cht!==R.t){R.cht=R.t;R.chn=0;}R.chn++;G.gold-=pr;if(on)t.lv++;else{t.v=v;t.lv=1;}const f=PK.find(x=>PEUPLES[x].loc.includes(k)&&R.F[x].et==="vassal");if(f)loyal(f,5);sfx("forge");save();renderAll();royRender();toast(`${VOC[v].e} ${LOCS[k].n} : ${VOC[v].n.toLowerCase()}, niveau ${t.lv}.`);}
+async function royAct(a){const R=G.roy,o=RS.o&&offOf(RS.o);
+  if(a==="out"){finRoy();return;}
+  if(a==="fin"){const l=offs().filter(libreO).length;if(l&&!R.pret){R.pret=1;}return royFin();}
+  if(a==="nul"){RS={o:null,k:null};return royRender();}
+  if(a==="expe"&&o){const v=await modal(`<h3>🎒 Envoyer ${esc(o.n.split(",")[0])} au loin</h3><p class="muted">Pendant ce temps, sa terre n’est plus gardée. Une expédition avance aussi quand le jeu est fermé.</p>`,[...Object.entries(EXPE).map(([k,E])=>({l:`${E.e} ${E.n}<br><small>${E.d(o)} · ${E.t} saison${E.t>1?"s":""}</small>`,v:k})),{l:"Annuler",v:null}]);if(!v||!EXPE[v])return;o.L.ex={k:v,fin:R.t+EXPE[v].t};o.L.u=R.t;RS={o:null,k:null};sfx("equip");save();return royRender();}
+  if(a==="don"&&o&&o.k){if(G.gold<DON||R.F[o.k].don===R.t)return;G.gold-=DON;R.F[o.k].don=R.t;loyal(o.k,12);sfx("gold");save();renderAll();return royRender();}
+  if(a==="jauge"){const j=jTxt6();await modal(`<h3>${jIc()} ${jN()} : ${Math.round(R.j)} sur 100</h3><p class="${j[1]}">${j[0]}.</p>${R.brise?"<p>Monte avec les victoires, la justice et la clémence. Baisse avec les défaites, les exécutions et les impôts. À zéro : la Fronde, et tes vassaux les moins fidèles partent.</p>":"<p>Monte seule, un peu chaque saison. Un clerc installé à Valbrume la ralentit. Les victoires et la clémence la font reculer. À cent : elle prend ta place sur le trône, et il faudra l’en déloger.</p>"}`,[{l:"Compris"}]);return;}
+  if(a==="log"){await modal(`<h3>📜 Chronique du règne</h3><p class="muted">${R.st.vic} terre${R.st.vic>1?"s":""} prise${R.st.vic>1?"s":""}, ${R.st.def} assaut${R.st.def>1?"s":""} repoussé${R.st.def>1?"s":""}.${R.vagues?` ${R.vagues} vague${R.vagues>1?"s":""} venue${R.vagues>1?"s":""} du col.`:""}</p><ul class="carnet">${R.log.slice(0,24).map(x=>`<li class="${{bon:"pos",mal:"neg",or:"warn"}[x.c]||""}"><span class="cd">${SAIS[x.s].ic} an ${x.an}</span>${esc(x.t)}</li>`).join("")}</ul>`,[{l:"Fermer"}]);return;}
+  if(a==="riv")return peuplesPage();
+  if(a==="trone")return tronePage();}
+async function tronePage(){const R=G.roy,P=POUV(),p=royProd(),v=await modal(`${hasArt("l_trone")?`<div class="mban" style="background-image:url(${au("l_trone")});height:150px"></div>`:""}<h3>🪑 Le trône</h3><p class="muted">${esc(SERMENTS[R.o].n)} : ${esc(SERMENTS[R.o].d)}</p><p class="pc">⚔️ ${Math.round(R.so)} recrues en réserve · ${soldats()} soldats en tout coûtent ${p.mange} 🌾 et ${p.solde} 🪙 par saison.</p><p class="hp-txt">Les recrues rejoignent toutes seules les bannières incomplètes, à la fin de chaque saison.</p>`,
+    [{l:`⚔️ Lever 20 recrues · ${levPrix()} 🪙<br><small>${R.leve?"Déjà fait cette saison":"Une fois par saison"}</small>`,v:"lev",dis:!!R.leve||G.gold<levPrix()||R.so>=80},{l:`${P.e} ${P.n}<br><small>${P.d}${R.pouv?" · déjà fait cette saison":""}</small>`,v:"pouv",dis:!P.ok||!!R.pouv||R.so>=80},{l:`🪙 Vendre 40 🌾 · 55 🪙`,v:"vend",dis:R.vi<60},...(R.brise?[]:[{l:"💔 Briser la couronne d’Aldor<br><small>La Brume s’en va pour toujours, et ses soldats avec</small>",cls:"danger",v:"bris"}]),{l:"Fermer",v:null}]);
+  if(!v)return;if(v==="lev"){G.gold-=levPrix();R.leve=1;R.so=Math.min(80,R.so+20);sfx("equip");}
+  if(v==="pouv"){P.f();R.pouv=1;sfx("legend");}
+  if(v==="vend"){R.vi-=40;G.gold+=55;sfx("gold");}
+  if(v==="bris"){if(!await modal("<p>La couronne d’Aldor vibre entre tes mains. Une fois brisée, elle ne se recolle pas.</p><p class=\"muted\">La Brume devient Légitimité. Tes recrues noyées retournent à la mer.</p>",[{l:"La briser",cls:"danger",v:true},{l:"Pas encore",v:false}],{dismiss:false}))return tronePage();R.brise=true;R.j=Math.max(35,60-Math.round(R.j/3));R.so=0;G.choices.roi="paix";world("roi","paix");addHonor(5);sfx("legend");flash("#7fe0ff");royLog(`${hero().name} brise la couronne d’Aldor.`,"or");await story("Le bruit du verre",["Elle se brise comme du verre. Pendant une seconde, toute la vallée entend la mer.","Puis plus rien. Tu te sens plus léger, et beaucoup plus seul.".replace("léger",`lég${hero().g==="f"?"ère":"er"}`).replace("seul",`seul${ef(hero())}`)]);}
+  save();renderAll();royRender();if(v!=="bris")return tronePage();}
+const trevPrix=k=>Math.round((140+45*terresDe(k).length+3*G.roy.t)/5)*5;
+async function peuplesPage(){const R=G.roy,l=PK.filter(k=>k!=="inv"||terresDe("inv").length),ET={vassal:"Vassal",rival:"Rival",paix:"Trêve",exil:"En exil",mort:"Brisé",loin:"Au loin"};
+  const v=await modal(`<h3>🏴 Les peuples de la vallée</h3>${l.map(k=>{const F=R.F[k],P=PEUPLES[k],c=chefDe(k)||P.ch(),T=terresDe(k);return `<div class="card pp6 ${F.et}"><span>${chefImg(c,54)}</span><div><b>${esc(P.n)}</b> <em>${ET[F.et]}</em><small>${esc(c.n)}${F.et==="vassal"?` · <span class="${F.loy<25?"neg":"pos"}">${coeurs(F.loy)}</span>`:""}</small><small class="muted">${esc(souvenir(k))}</small>${F.et==="rival"&&T.length?`<small>${T.map(x=>`${esc(LOCS[x].s)} ⚔️ ${R.T[x].g}`).join(" · ")}</small>${k!=="cour"&&k!=="inv"?`<button class="btn small" data-tr="${k}" ${G.gold<trevPrix(k)||F.don>R.t-8?"disabled":""}>🕊️ Acheter une trêve · ${trevPrix(k)} 🪙</button>`:""}`:""}</div></div>`;}).join("")}`,[{l:"Fermer",v:null}],{dismiss:false,after:(p,res)=>{const old=p.onclick;p.onclick=e=>{const b=e.target.closest("[data-tr]");if(b&&!b.disabled){$("#modal").hidden=true;p.onclick=null;return res({tr:b.dataset.tr});}old(e);};}});
+  if(v&&v.tr){const k=v.tr,F=R.F[k];G.gold-=trevPrix(k);F.et="paix";F.paix=R.t+5;F.don=R.t;R.plan=R.plan.filter(p=>p.k!==k);royLog(`Trêve avec ${chefDe(k).n}, cinq saisons.`,"");sfx("gold");save();renderAll();royRender();return peuplesPage();}}
+/* Pourquoi ils te suivent, ou pas : un rappel de la campagne. */
+function souvenir(k){const v=voix()[k];return{corb:G.rival&&G.rival.allied?"Unis à ta famille par un mariage.":G.rival&&G.rival.beaten?`Battus en duel ${G.rival.beaten} fois sur la place de Valbrume.`:"L’autre grande famille, depuis toujours.",gob:grukkAlly()?"Tu as épargné Grukk.":"Tu as tué leur chef.",nain:questOk("golems")?"Tu as rouvert leurs galeries.":"Ils ont repris Karak derrière toi.",cote:G.choices.vergue==="barre"?"Tu as pris Vergue-Noire à ton bord.":"Tu as rallumé le phare.",sorc:G.choices.pact==="accepted"?"Un pacte vous lie, depuis la crypte.":"Tu as refusé le pacte de la crypte.",cour:(CHR.stat&&CHR.stat.lords)?`Tu as déjà abattu ${CHR.stat.lords} de leurs seigneurs.`:"Ils marchent sur Valbrume à chaque Longue Nuit.",cendre:dragonVif()?"Tu as acheté le départ du dragon.":"Ils pleurent le dragon que tu as tué.",mer:!couronneG()?"Ils ne croient pas à la mort du roi.":"La couronne leur parle. Pas à tous.",inv:"Ils ne savent rien de toi. Pas encore."}[k]||"";}
+$("#roy").addEventListener("click",royTap);
 /* ---------- Écran d’accueil ---------- */
 const TITLE_SVG=`<svg class="tsc" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs>
 <linearGradient id="tsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26315a"/><stop offset=".5" stop-color="#7d6a9c"/><stop offset=".85" stop-color="#e9b98a"/></linearGradient>
@@ -4460,6 +5025,7 @@ function showTitle(){
   let card="";
   if(ok){const h=s.chars[s.heroId],g0=G;G=s;const pic=charImg(h,44);G=g0;let ch="Toutes les épreuves accomplies";if(s.ch<CHAPTERS.length){G=s;try{ch=chap(s.ch).t;}catch(e){ch="";}G=g0;}
     card=`<button class="tcont" data-t="go"><span class="tpx">${pic}</span><span class="tcx"><b>Continuer</b><small>${esc(h.name)} ${esc(s.family.name)} · génération ${s.family.gen} · an ${s.an}</small><small>${esc(ch)}</small></span></button>`;}
+  if(ok&&s.roy){const g0=G;G=s;try{card+=royCarte();}catch(e){}G=g0;}
   el.className="title";el.hidden=false;
   el.innerHTML=`<div class="tscw">${hasArt("l_titre")?`<div class="tpa" style="background-image:url(${au("l_titre")})"></div><div class="tmi"></div><div class="tem">${Array.from({length:16},()=>`<i style="left:${ri(0,98)}%;animation-duration:${rnd(6,13).toFixed(1)}s;animation-delay:-${rnd(0,13).toFixed(1)}s"></i>`).join("")}</div>`:TITLE_SVG}<h1 class="ttl"><span class="t1">La Lignée de</span><span class="t2">Valbrume</span></h1></div>
     <div class="tpanel"><div class="wrap">${card||`<button class="btn primary tbig" data-t="new">Commencer une lignée</button>`}
@@ -4467,6 +5033,7 @@ function showTitle(){
       <p class="tqt">« ${esc(elderWhisper())} »<span>L’Ancien de Valbrume</span></p><p class="hp-txt center" style="margin:8px 0 0">Version ${VERSION} · ${VERSION_N}</p></div></div>`;
   el.onclick=async e=>{const b=e.target.closest("[data-t]");if(!b)return;const v=b.dataset.t;
     if(v==="go"){el.hidden=true;resumeGame(load());}
+    else if(v==="roy"){el.hidden=true;await resumeGame(load());if(G&&G.roy&&hero())openRoy();}
     else if(v==="new"){
       if(ok){const c=await modal(`<p>Fonder une nouvelle lignée ? Celle des ${esc(s.family.name)} s’arrête ici, mais restera inscrite dans les chroniques.</p>`,[{l:"Fonder une nouvelle lignée",cls:"danger",v:true},{l:"Annuler",v:false}]);if(!c)return;
         G=load();endLineage("abandonnée",hero());try{localStorage.removeItem(SAVE);localStorage.removeItem(OLD_SAVE);}catch(err){}}
@@ -4481,7 +5048,7 @@ function showTitle(){
 }
 async function chroniques(){
   const L=(CHR.lineages||[]).slice().reverse(),lg=(CHR.legends||[]).filter(l=>!l.slain),so=(CHR.souls||[]).filter(x=>!x.freed),fr=Object.keys(CHR.fragments||{}).length,v=CHR.village||{};
-  const built=Object.entries(BUILDINGS).filter(([k])=>v[k]>0).map(([k,B])=>`${B.ic} ${B.n} ${"★".repeat(v[k])}`);
+  const built=Object.entries(BUILDINGS).filter(([k])=>v[k]>0).map(([k,B])=>`${B.ic} ${B.n} ${"★".repeat(v[k])}`);if(CHR.roy)built.unshift(`👑 ${CHR.roy.terres} terre${CHR.roy.terres>1?"s":""} sous la couronne des ${esc(CHR.roy.n)}`);
   const html=`<h3>📜 Les chroniques de Valbrume</h3>
     ${L.length?`<ul class="carnet">${L.slice(0,8).map(x=>`<li><span class="cd">${x.gens} génération${x.gens>1?"s":""}</span><b>Lignée ${esc(x.name)}</b> · ${esc(x.end)}<br><span class="muted">${esc(x.reached)}</span></li>`).join("")}</ul>`:`<p class="muted">Aucune lignée ne s’est encore éteinte. Les chroniques n’attendent que la tienne.</p>`}
     <div class="stats-line" style="flex-wrap:wrap"><span>⚱️ ${(CHR.tombs||[]).length} tombe${(CHR.tombs||[]).length>1?"s":""}</span><span>☠️ ${lg.length} légende${lg.length>1?"s":""} vivante${lg.length>1?"s":""}</span><span>👻 ${so.length} âme${so.length>1?"s":""} errante${so.length>1?"s":""}</span><span>📜 ${fr} / 8 secrets d’Aldor</span>${CHR.puits?`<span>🌫️ Puits : étage ${CHR.puits.best} (${esc(CHR.puits.by)})</span>`:""}</div>
@@ -4556,8 +5123,8 @@ function mapTap(k){
   if(selLoc===k){travel(k);return;}
   selLoc=k;renderMap();
 }
-document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)showTab(b.dataset.tab);});
-$("#goal").addEventListener("click",()=>{const p=contrat();if(!p||p.st!=="on")return showTab("journal");modal(`<h3>📌 Le contrat du village</h3>${contratHtml(p)}<p class="muted">Sa piste t’attend sur place, chaque jour, jusqu’au bout du délai.</p>`,[{l:"Compris"}]);});
+document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)b.dataset.tab==="roy"?openRoy():showTab(b.dataset.tab);});
+$("#goal").addEventListener("click",()=>{if(voixDue()&&curStep().k==="voix")return voixListe();if(G.roy&&!curStep())return openRoy();const p=contrat();if(!p||p.st!=="on")return showTab("journal");modal(`<h3>📌 Le contrat du village</h3>${contratHtml(p)}<p class="muted">Sa piste t’attend sur place, chaque jour, jusqu’au bout du délai.</p>`,[{l:"Compris"}]);});
 $("#brs").addEventListener("click",()=>brPage());
 $("#map").addEventListener("click",e=>{const n=e.target.closest(".node");if(n)mapTap(n.dataset.loc);});
 $("#map").addEventListener("keydown",e=>{if(e.key==="Enter"){const n=e.target.closest(".node");if(n)mapTap(n.dataset.loc);}});

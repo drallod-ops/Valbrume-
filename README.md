@@ -13,7 +13,7 @@ RPG mobile multi-générationnel, en français, jouable dans le navigateur (un f
 ## Le jeu
 
 - Carte et voyages, avec quelques embuscades.
-- 4 chapitres dont l’histoire varie selon les Chroniques des lignées précédentes (légendes, âmes errantes, tombes, état du monde, village).
+- 5 chapitres, jusqu’au sacre, dont l’histoire varie selon les Chroniques des lignées précédentes (légendes, âmes errantes, tombes, état du monde, village).
 - 5 classes (guerrier, mage, clerc, rôdeur, gardien), compétences débloquées avec l’expérience, résistances simplifiées.
 - Combat tour par tour : intentions des ennemis visibles, garde à briser, parade à toucher au bon moment, jauge d’élan et coups de maître, mode automatique.
 - Braises : au fond du Puits des Brumes seulement. Une carte sur trois à chaque étage (45 cartes, 7 familles, résonances et alliances) ; elles s’éteignent à la remontée.
@@ -31,6 +31,8 @@ RPG mobile multi-générationnel, en français, jouable dans le navigateur (un f
 - Carnet de souvenirs pour chaque personnage.
 - Chantiers : huit bâtiments à acheter, chacun pour un besoin (la Fosse et ses paris pour l’or, le temple pour les soins, le treuil du Puits pour l’équipement, la ménagerie pour les familiers, la banque pour l’or…), conservés d’une lignée à l’autre.
 - Puits des Brumes : un donjon sans fond, ouvert dès le chapitre I, une descente par campagne (deux avec un meilleur treuil), hanté par les ancêtres tombés.
+- Le Royaume, débloqué au chapitre V : la vallée en treize terres à prendre, bâtir et défendre. Huit saisons valent une campagne. Le héros, ses grands enfants, ses compagnons et ses vassaux portent des bannières ; les rivaux sont ceux de la campagne, avec leurs rancunes. Batailles en trois chocs, duels contre les chefs, audiences, production même jeu fermé (dix heures au plus).
+- La couronne d’Aldor : gardée, la Brume monte et finit par réclamer le trône ; brisée, on règne par la confiance du peuple.
 - Talismans qui gagnent en puissance de génération en génération.
 - Arbre généalogique, exploits conservés d’une lignée à l’autre.
 - Musique et sons générés par le jeu (aucun fichier audio).
@@ -45,6 +47,14 @@ La partie est enregistrée dans le navigateur (localStorage). Utilisez l’expor
 Les peintures du dossier `art/` ont été générées pour ce jeu avec un modèle ouvert de Hugging Face, `Lykon/dreamshaper-xl-lightning` (licence OpenRAIL++), puis détourées avec `ZhengPeng7/BiRefNet_lite` (licence MIT). Si une image manque, le jeu affiche à la place son ancien dessin.
 
 ## Mises à jour
+
+### 6.0 : La Couronne de Valbrume
+
+- Chapitre V, en deux versions selon le sort de la couronne : rallier trois peuples sur cinq, passer la nuit sur le vieux trône, puis le sacre.
+- Nouveau mode, le Royaume : écran d’accueil et onglet dédiés, carte des terres, bannières, chantiers, trêves, vassaux et trahisons.
+- Les chefs rencontrés pendant l’histoire reviennent en alliés ou en rivaux selon ce qu’on leur a fait.
+- La couronne passe à l’héritier en cas de mort ou de retraite.
+- Trois exploits et 29 images de plus.
 
 ### 5.1 : Le sang et les saisons
 

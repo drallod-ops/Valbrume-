@@ -16,21 +16,21 @@ RPG mobile multi-générationnel, en français, jouable dans le navigateur (un f
 - 4 chapitres dont l’histoire varie selon les Chroniques des lignées précédentes (légendes, âmes errantes, tombes, état du monde, village).
 - 5 classes (guerrier, mage, clerc, rôdeur, gardien), compétences débloquées avec l’expérience, résistances simplifiées.
 - Combat tour par tour : intentions des ennemis visibles, garde à briser, parade à toucher au bon moment, jauge d’élan et coups de maître, mode automatique.
-- Braises : une carte sur trois, deux soirs par campagne et après les grandes victoires (45 cartes, 7 familles, résonances et alliances) ; à la retraite du héros, l’une d’elles passe dans le sang de la famille.
+- Braises : au fond du Puits des Brumes seulement. Une carte sur trois à chaque étage (45 cartes, 7 familles, résonances et alliances) ; elles s’éteignent à la remontée.
 - La Cour de la Brume : des ennemis nommés, avec un rang et de la mémoire, qui se déplacent sur la carte, volent les armes et reviennent se venger.
-- La Longue Nuit : tous les trois ou quatre ans, défense du village en temps réel, au doigt.
+- La Longue Nuit : toutes les trois campagnes, défense du village en temps réel, au doigt. Les chances s’affichent dès le printemps ; une défaite laisse un bâtiment en ruine et un seigneur installé sur un lieu.
 - Familiers : œufs à couver, 12 espèces en 3 couleurs. Un familier accompagne le groupe et protège son maître, trois autres travaillent à la ménagerie, une fois bâtie.
 - Les Corbeval, famille rivale : chaque hiver, la première famille de l’année gagne une remise au village, l’autre paie plus cher.
-- Équipement : 10 formes d’armes, 4 armures, 23 propriétés, 18 objets légendaires, forge (renforcer, élever, retremper, baptiser) et mémoire des armes transmises.
-- Campagnes de 8 jours : almanach, météo, une seule page par jour au camp (la nuit, et la piste du lendemain avec sa difficulté), chasses de nuit, un contrat par an disputé aux Corbeval.
-- La Gazette de Valbrume : une seule grande lecture par an, en hiver, avec une seule décision à prendre.
+- Équipement : deux types d’armes par classe, chacun avec sa façon de jouer, un seul pouvoir par objet, des légendaires, une forge, et la mémoire des armes transmises. La carte de butin annonce les chances de victoire avant et après.
+- Campagnes de 8 jours : almanach, météo, et chaque jour un choix sur la carte (voyager, fouiller, se reposer). La nuit rend un tiers des forces, le village rend tout. Un contrat par campagne, disputé aux Corbeval.
+- La Gazette de Valbrume : une seule grande lecture par campagne, en hiver, avec une seule décision à prendre.
 - Défi du jour : une descente tirée de la date, identique pour tous, sans serveur ; résultat à partager.
-- Lignée : mariage, enfants aux talents révélés en grandissant, héritage des traits, vieillissement, retraite, succession. Une défaite laisse une cicatrice, la troisième tue : mieux vaut passer le flambeau à temps.
-- Difficulté au choix (Douce, Normale, Rude), réglée sur la puissance réelle du groupe.
-- Compagnons uniques qui se lient à la famille, lames à louer à l’auberge.
+- Lignée : une campagne dure deux ans. Mariage, naissances, enfance à orienter chaque hiver, choix d’une voie, vieillissement, retraite avec un trait à léguer, succession. Une défaite laisse une cicatrice, la troisième tue.
+- Difficulté fixe par lieu et par boss, avec trois réglages (Douce, Normale, Rude). Un ennemi trop faible s’enfuit en laissant son butin.
+- L’auberge : c’est là que se forme le groupe (famille, renforts, compagnons).
 - Carnet de souvenirs pour chaque personnage.
 - Chantiers : huit bâtiments à acheter, chacun pour un besoin (la Fosse et ses paris pour l’or, le temple pour les soins, le treuil du Puits pour l’équipement, la ménagerie pour les familiers, la banque pour l’or…), conservés d’une lignée à l’autre.
-- Puits des Brumes : un donjon sans fond, une ou deux descentes par an une fois le treuil bâti, hanté par les ancêtres tombés.
+- Puits des Brumes : un donjon sans fond, ouvert dès le chapitre I, une descente par campagne (deux avec un meilleur treuil), hanté par les ancêtres tombés.
 - Talismans qui gagnent en puissance de génération en génération.
 - Arbre généalogique, exploits conservés d’une lignée à l’autre.
 - Musique et sons générés par le jeu (aucun fichier audio).
@@ -45,6 +45,20 @@ La partie est enregistrée dans le navigateur (localStorage). Utilisez l’expor
 Les peintures du dossier `art/` ont été générées pour ce jeu avec un modèle ouvert de Hugging Face, `Lykon/dreamshaper-xl-lightning` (licence OpenRAIL++), puis détourées avec `ZhengPeng7/BiRefNet_lite` (licence MIT). Si une image manque, le jeu affiche à la place son ancien dessin.
 
 ## Mises à jour
+
+### 5.1 : Le sang et les saisons
+
+- Une campagne dure deux ans : les enfants grandissent pendant qu’on joue. Naissance, éducation, choix de la voie, mort et passage de flambeau deviennent de vraies scènes.
+- Difficulté fixe : chaque lieu et chaque boss a sa force. Les étiquettes de danger disent vrai, la fuite peut échouer, et elle est impossible face à un boss.
+- Les ennemis dépassés s’enfuient et laissent leur butin.
+- Braises réservées au Puits des Brumes. À la retraite, on lègue un trait.
+- La Longue Nuit peut être perdue : bâtiment en ruine à relever, lieu occupé à libérer.
+- Le jour seul : voyager, fouiller, se reposer. Plus d’écran de nuit.
+- Équipement refait : deux armes par classe avec chacune un style, un seul pouvoir par objet, moins de butin mais toujours utile, choix de l’arme avant un boss. Les talismans sont une pièce d’équipement comme les autres.
+- L’auberge sert à former le groupe. Onglets Famille et Journal refaits.
+- Début plus rapide : un familier et le Puits dès le chapitre I.
+- Retirés : les Lauriers, la course à part contre les Corbeval (elle se joue sur l’honneur).
+- Les parties de la 5.0 sont converties : talismans, propriétés et braises du sang en trop deviennent des éclats.
 
 ### 5.0 : Huile et ténèbres
 

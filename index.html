@@ -2,7 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
 <title>La Lignée de Valbrume</title>
 <meta name="theme-color" content="#0f0c13">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -624,6 +625,13 @@ details.pli{margin-top:10px;border-top:1px solid var(--line)}details.pli>summary
 .jr{font-weight:700;margin-top:2px}.tjs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .tj{min-width:0;border:1px solid var(--line);border-radius:14px;background:var(--surface2);color:var(--ink);padding:12px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;font-family:inherit}
 .tj i{font-style:normal;font-size:1.9rem;line-height:1.1}.tj b{font-family:"Alegreya SC",Georgia,serif;font-size:1.02rem;line-height:1.1}.tj small{color:var(--muted);font-size:.8rem;line-height:1.15}.tj.cb1{border:2px solid var(--accent)}.tj:active{transform:scale(.97)}
+/* ----- Comme une vraie app : ni zoom, ni sélection, ni menu du navigateur ----- */
+html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior:none}
+body{overscroll-behavior:none}
+*{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+img,svg{-webkit-user-drag:none}
+input,textarea{-webkit-touch-callout:default;-webkit-user-select:text;user-select:text}
+.panel textarea,.panel input[type=text]{font-size:16px}
 </style>
 </head>
 <body>
@@ -1960,7 +1968,7 @@ const visage=p=>({...p,cls:"guerrier",sp:"villager",conj:1,id:"conj"});
 async function naissance(h=hero()){
   const post=!G.chars[h.id];G.expecting=false;const k=birth(false,h),p=conj();sfx("legend");
   await scene({art:"foyer",who:[...(post?[]:[h]),...(p?[visage(p)]:[]),k],t:k.g==="f"?"C’est une fille !":"C’est un garçon !",p:[post?`${h.name} ne l’aura jamais ${k.g==="f"?"tenue":"tenu"} dans ses bras. ${p?p.name+" lui parle":"On lui parle"} déjà de son parent.`:pick(["La neige bloque la porte depuis trois jours. Personne ne s’en plaint.","Gros-Louis a offert une tournée générale. Il pleurait, mais il dira le contraire.","Toute la nuit, le village a gardé une lanterne allumée devant ta maison."]),"Quel sera son nom ?"],
-    html:`<input type="text" id="nn" maxlength="16" value="${esc(k.name)}" autocomplete="off" aria-label="Prénom de l’enfant">`,b:[{l:"C’est son nom",cls:"primary",v:true}],after:pn=>{const i=pn.querySelector("#nn");i.oninput=()=>{k.nn=i.value;};}});
+    html:`<input type="text" id="nn" maxlength="16" value="${esc(k.name)}" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="words" aria-label="Prénom de l’enfant">`,b:[{l:"C’est son nom",cls:"primary",v:true}],after:pn=>{const i=pn.querySelector("#nn");i.oninput=()=>{k.nn=i.value;};}});
   const n=(k.nn||"").trim().slice(0,16);delete k.nn;if(n&&n!==k.name){const o=k.name;k.name=n;for(const c of [k,h])for(const m of c.mem||[])m.t=m.t.replace(o,n);}
   fait("👶",`Naissance ${deN(k.name)}, enfant ${deN(h.name)}.`);save();return k;
 }
@@ -3312,7 +3320,7 @@ async function succession(h,o){
 }
 
 async function askName(cur,title){
-  const v=await modal(`<h3>${esc(title)}</h3><input type="text" id="rn" maxlength="18" value="${esc(cur)}" autocomplete="off">`,[{l:"Valider",cls:"primary",v:"ok"},{l:"Annuler",v:null}],
+  const v=await modal(`<h3>${esc(title)}</h3><input type="text" id="rn" maxlength="18" value="${esc(cur)}" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="words">`,[{l:"Valider",cls:"primary",v:"ok"},{l:"Annuler",v:null}],
     {after:p=>setTimeout(()=>{const i=p.querySelector("#rn");if(i){i.focus();i.select();i.onkeydown=e=>{if(e.key==="Enter")p.querySelector('[data-mb="0"]').click();};}},60)});
   if(v!=="ok")return null;const n=($("#rn").value||"").trim().slice(0,18);return n||null;
 }
@@ -4307,7 +4315,7 @@ async function eclosion(){if(!G||DAILY||!G.eggs||!G.eggs.length||G.eggs[0].d>0||
   CHR.pets=CHR.pets||{};const neuf=!CHR.pets[e.k+e.c];CHR.pets[e.k+e.c]=(CHR.pets[e.k+e.c]||0)+1;saveChr();
   {const tw=pets().find(q=>q.k===e.k);if(tw){const mieux=e.c>(tw.c||0);if(mieux)tw.c=e.c;const a=petStage(tw);tw.xp=(tw.xp||0)+20;const b=petStage(tw);save();renderAll();
     await modal(`<div class="lootc r${tw.c===2?3:tw.c?2:1}"><span class="rays"></span><span class="popin">${petImg(tw,104)}</span></div><h3 class="center">${esc(tw.n)} n’est plus seul</h3><p class="center">Un bébé de la même espèce est sorti de la coquille. ${esc(tw.n)} l’a pris sous son aile, et a grandi d’un coup${b>a?` : le voilà ${PET_ST[b].toLowerCase()}`:""}.</p>${mieux?`<p class="center pos">Sa robe est devenue ${["","argentée","dorée"][e.c]}.</p>`:""}${neuf?'<p class="center pos">Nouveau dans l’album</p>':""}`,[{l:"Bienvenue !",cls:"primary"}],{dismiss:false});return 1;}}
-  const r=await modal(`<div class="lootc r${e.c===2?3:e.c?2:1}"><span class="rays"></span><span class="popin">${petImg(P,104)}</span></div><h3 class="center">${petKind(P)}${e.c===2?" ✨":""}</h3><p class="center muted">${e.c===2?"Une couleur que même le vieux Cade n’avait jamais vue.":e.c?"Son pelage accroche la lumière. C’est rare.":"Il éternue, te regarde, et décide que tu es sa famille."}${neuf?"<br><b class=\"pos\">Nouveau dans l’album</b>":""}</p><p class="center">Il ${PETS[e.k].d}.</p><label class="center" style="display:block">Comment l’appelles-tu ?<br><input type="text" id="rn" maxlength="14" value="${esc(n0)}" autocomplete="off"></label>`,[{l:"Bienvenue !",cls:"primary",v:1},...(pets().some(q=>q.k===e.k&&q.c===e.c)?[{l:"Le confier au vieux Cade<br><small>+18 éclats · ton familier grandit</small>",v:2}]:[])],{dismiss:false});
+  const r=await modal(`<div class="lootc r${e.c===2?3:e.c?2:1}"><span class="rays"></span><span class="popin">${petImg(P,104)}</span></div><h3 class="center">${petKind(P)}${e.c===2?" ✨":""}</h3><p class="center muted">${e.c===2?"Une couleur que même le vieux Cade n’avait jamais vue.":e.c?"Son pelage accroche la lumière. C’est rare.":"Il éternue, te regarde, et décide que tu es sa famille."}${neuf?"<br><b class=\"pos\">Nouveau dans l’album</b>":""}</p><p class="center">Il ${PETS[e.k].d}.</p><label class="center" style="display:block">Comment l’appelles-tu ?<br><input type="text" id="rn" maxlength="14" value="${esc(n0)}" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="words"></label>`,[{l:"Bienvenue !",cls:"primary",v:1},...(pets().some(q=>q.k===e.k&&q.c===e.c)?[{l:"Le confier au vieux Cade<br><small>+18 éclats · ton familier grandit</small>",v:2}]:[])],{dismiss:false});
   if(r===2){G.shards=(G.shards||0)+18;const t=petGain(12);save();renderAll();toast(t||`Cade l’appelle déjà « ${P.n} ». Tu en as un tout pareil à la maison.`);return r;}
   const v=($("#rn")&&$("#rn").value||"").trim().slice(0,14);if(v)P.n=v;pets().push(P);if(!petOn()||petStage(petOn())<1&&!petOn().xp)G.petId=P.id;if(pets().length===1)G.petId=P.id;if(bld("menagerie")&&maison().length>PANIERS){const z=P.id===G.petId?maison().slice(-1)[0]:P;z.cade=1;save();setTimeout(()=>toast(`🛖 La maison est pleine : ${z.n} s’installe chez le vieux Cade.`),900);}mem(hero(),`Adopte ${P.n}, un ${petKind(P).toLowerCase()}.`);save();renderAll();return r;}
 /* L’expérience vient des combats, des jours passés ensemble et des jeux. */
@@ -4581,6 +4589,10 @@ function sfx(n){if(!SND.s||!AC||AC.state!=="running")return;const t=AC.currentTi
 function sndSave(){try{localStorage.setItem(SND_KEY,JSON.stringify(SND));}catch(e){}if(busM)busM.gain.value=SND.m?.17:0;audioInit();}
 ["pointerup","click","touchend"].forEach(ev=>document.addEventListener(ev,audioInit,{passive:true}));
 document.addEventListener("click",e=>{if(e.target.closest("button"))sfx("tap");},{passive:true});
+/* Gestes de page web coupés partout, sauf là où l’on écrit ou copie du texte. */
+{const libre=e=>e.target&&e.target.closest&&e.target.closest("input,textarea"),non=e=>{if(e.cancelable)e.preventDefault();};
+  for(const t of ["gesturestart","gesturechange","gestureend"])document.addEventListener(t,non,{passive:false});
+  for(const t of ["contextmenu","selectstart","dragstart","dblclick"])document.addEventListener(t,e=>{if(!libre(e))non(e);});}
 document.addEventListener("visibilitychange",()=>{if(!AC)return;if(document.hidden)AC.suspend().catch(()=>{});else AC.resume().catch(()=>{});});
 
 /* ---------- Saisons sur la carte ---------- */

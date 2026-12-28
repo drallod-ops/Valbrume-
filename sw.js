@@ -1,6 +1,6 @@
 /* La Lignée de Valbrume : cache hors ligne. Changer CACHE à chaque mise à jour.
    Un fichier manquant n’empêche plus le mode hors ligne de s’installer. */
-const CACHE="valbrume-v11";
+const CACHE="valbrume-v12";
 /* Les peintures ont leur propre réserve : une mise à jour du jeu ne les retélécharge pas. Changer ART si des images changent. */
 const ART="valbrume-art-1";
 const FILES=["./","index.html","manifest.webmanifest","apple-touch-icon.png?2","icon-192.png?2","icon-512.png?2","favicon-32.png?2"];
